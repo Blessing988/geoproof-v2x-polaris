@@ -1,0 +1,153 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "v2v4real_integrity_v1",
+  "dataset_id": "V2V4Real",
+  "variant": "opv2v_format_lidar_only_observed",
+  "raw_dataset_mutation": false,
+  "leakage_quarantine": {
+    "scenario_id": "testoutput_CAV_data_2022-03-15-09-54-40_0",
+    "observed_splits": [
+      "train",
+      "test"
+    ],
+    "action": "exclude both copies from every training, validation, and evaluation sample set",
+    "classification": "quarantined",
+    "local_evidence": {
+      "bounded_yaml_and_pcd_comparison": "byte-identical",
+      "full_tree_comparison": {
+        "pbs_job_id": "8744230.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "method": "relative-path inventory, exact size, then complete SHA-256 content comparison",
+        "train_files": 588,
+        "test_files": 588,
+        "common_files": 588,
+        "train_only": 0,
+        "test_only": 0,
+        "byte_identical_files": 588,
+        "size_mismatches": 0,
+        "hash_mismatches": 0,
+        "identical_bytes_per_copy": 640585413,
+        "result": "complete trees are byte-identical"
+      }
+    },
+    "authoritative_release_origin": "still unresolved: the official UCLA Box pages expose archive metadata but deny anonymous range access to ZIP central directories, and the official repository contains no scenario manifest",
+    "rationale": "Quarantining both copies is leakage-safe regardless of whether duplication arose upstream or during acquisition."
+  },
+  "validation_tail_policy": {
+    "scenario_id": "testoutput_CAV_data_2022-03-15-15-20-01_0",
+    "reference_agent_id": "0",
+    "reference_agent_frames": 409,
+    "other_agent_id": "1",
+    "other_agent_frames": 427,
+    "agent_1_only_tail_frames": [
+      "000409",
+      "000410",
+      "000411",
+      "000412",
+      "000413",
+      "000414",
+      "000415",
+      "000416",
+      "000417",
+      "000418",
+      "000419",
+      "000420",
+      "000421",
+      "000422",
+      "000423",
+      "000424",
+      "000425",
+      "000426"
+    ],
+    "action": "mask the 18 single-agent tail frames from cooperative validation and preserve frames 000000-000408",
+    "classification": "safe to mask during training",
+    "official_loader_semantics": "V2V4Real/OpenCOOD defines scenario length from the first/reference agent and therefore does not sample this tail."
+  },
+  "rotation_derivation_policy": {
+    "policy_version": "1.0.1",
+    "census_evidence": {
+      "pbs_job_id": "8745031.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "result_sha256": "bbd160530b4884c28f7b8d73be198f5b52f9dfbbe3960c24623e2509692ae3c1",
+      "record_set_sha256": "67eab5dbf754c4acbd23ee2813967bf8b9bee5365787dde23764004861413231",
+      "strict_validator": "Dataset Contract v1.4.1 absolute rotation/determinant tolerance 1e-6 and homogeneous-row tolerance 1e-9; rtol=0",
+      "native_pose_records": 19710,
+      "strict_se3_accepted": 16760,
+      "strict_se3_rejected": 2950,
+      "eligible_non_strict_pose_records": 2815,
+      "eligible_non_strict_scenes": 2606,
+      "decode_or_shape_failures": 0,
+      "observed_outliers": 0
+    },
+    "bounded_approximation_maxima": {
+      "determinant_abs_deviation": 2e-06,
+      "rrt_identity_max_abs": 2e-06,
+      "rrt_identity_frobenius": 2.5e-06,
+      "rrt_identity_spectral": 2e-06,
+      "singular_value_max_abs_deviation": 1e-06,
+      "nearest_so3_distance_max_abs": 7.5e-07,
+      "nearest_so3_distance_frobenius": 1.1e-06,
+      "nearest_so3_distance_spectral": 1e-06,
+      "homogeneous_last_row_max_abs_deviation": 0.0
+    },
+    "derivation": {
+      "method": "svd_nearest_proper_rotation_det_correction",
+      "method_version": "1.0.0",
+      "determinant_correction": "U diag(1,1,sign(det(UV^T))) V^T",
+      "require_positive_native_determinant": true,
+      "translation_policy": "copy native translation exactly",
+      "canonical_rotation_decimal_places": 12,
+      "transform_graph_supervision_origin": "derived_geometry",
+      "outlier_action": "fail closed; quarantine rather than project"
+    },
+    "classification": "All 19,710 native pose records form one bounded decimal-serialization approximation regime: every determinant is positive, every homogeneous last row is exact, every nearest-SO(3) determinant correction is +1, and no outlier population was observed. Strict classification uses the Dataset Contract v1.4.1 absolute tolerances with rtol=0. The 16,760 strictly accepted matrices remain native. The 2,950 strict rejections are eligible for bounded derivation: 134 are inside the already quarantined duplicate, one is in the non-reference validation tail, and 2,815 records across 2,606 scenes occur in the eligible universe.",
+    "raw_data_policy": "Never overwrite a native matrix or widen the global SE(3) validator. Preserve the exact native 4x4 and YAML URI/SHA in provenance outside the strict TransformGraph."
+  },
+  "native_annotation_extent_integrity_policy": {
+    "policy_version": "1.0.0",
+    "physical_validity_rule": "all three native extent components must be finite and > 0",
+    "census_evidence": {
+      "pbs_job_id": "8745351.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "result_sha256": "1205d2e49a26e5891f763d3b8e2c6a67c43c6d27ffa58c2ee5bfbbfff40b43a9",
+      "complete_row_record_set_sha256": "7a6f8dbf57e41d8862da363a9ee98bf07c0f558a56e1a93b234c089f582aa14b",
+      "native_yaml_candidates": 19710,
+      "total_raw_native_annotation_rows": 213731,
+      "valid_native_annotation_rows": 213681,
+      "malformed_non_positive_annotation_rows": 50,
+      "other_malformed_extent_annotation_rows": 0,
+      "yaml_or_row_decode_failures": 0,
+      "malformed_class_counts": {
+        "Pedestrian": 49,
+        "Truck": 1
+      }
+    },
+    "canonical_action": {
+      "validity_rule": "every native extent component must be finite and > 0",
+      "invalid_row_disposition": "exact row-level IntegrityException; preserve raw row provenance; omit LocalObjectAnnotation and canonical geometry",
+      "scene_disposition": "retain scene, LiDAR, poses, transforms, and independently valid rows",
+      "forbidden_repairs": [
+        "abs",
+        "clamp",
+        "replace",
+        "synthesize"
+      ],
+      "training_disposition": "exclude from geometric targets and losses; never background, negative supervision, intentional missingness, or modality dropout"
+    },
+    "pinned_upstream_behavior": {
+      "repository": "ucla-mobility/V2V4Real",
+      "commit": "5a821e13753bafc611f95c47bc1a306acdcb0f7c",
+      "raw_loader": "opencood/data_utils/datasets/basedataset.py:reform_param",
+      "box_generation": "opencood/utils/box_utils.py:project_world_objects -> create_bbx -> corner_to_center",
+      "behavior": "Pedestrian rows are filtered before box creation. Other extents are passed unchanged into create_bbx; there is no explicit validation, clamp, or abs(extent), while corner distances/height abs indirectly produce positive size magnitudes."
+    },
+    "integrity_safe_evaluation_route": "GeoProof integrity-safe canonical evaluation: physically invalid native extent rows are explicitly quarantined and excluded from canonical ground truth; metrics must be labeled integrity-filtered/corrected",
+    "official_reference_evaluation_route": "Official V2V4Real reference evaluation: export predictions to the pinned ucla-mobility/V2V4Real evaluator at 5a821e13753bafc611f95c47bc1a306acdcb0f7c, which retains its native ground-truth behavior; this is the only official-comparability route"
+  },
+  "source_evidence": [
+    {
+      "repository": "ucla-mobility/V2V4Real",
+      "commit": "5a821e13753bafc611f95c47bc1a306acdcb0f7c"
+    },
+    {
+      "official_download_page": "https://mobility-lab.seas.ucla.edu/v2v4real/"
+    }
+  ]
+}

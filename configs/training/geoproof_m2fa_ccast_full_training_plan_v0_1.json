@@ -1,0 +1,209 @@
+{
+  "schema_version": "geoproof.m2fa_ccast_full_training_plan.v0.1",
+  "status": "design_complete_submission_blocked_by_systems_and_medium_pilots",
+  "purpose": "Fail-closed design for a restartable two-H100 CCAST M2F-A campaign. This artifact records the intended production shape but does not authorize or submit training.",
+  "cluster": "ndsu_ccast",
+  "scheduler": "pbs",
+  "submission": {
+    "authorized": false,
+    "automatic_submission_allowed": false,
+    "production_launcher_present": false,
+    "full_training_job_submitted": false,
+    "blocking_reason": "The qualified two-update run did not exercise gradient accumulation 12, all 16 eligible components, steady-state throughput, production checkpoint cadence, or the required medium pilot."
+  },
+  "qualified_evidence": {
+    "dataset_catalog_gate": {
+      "pbs_job_id": "779497.bright04",
+      "terminal_receipt_sha256": "a26c5765b4f89ad7c0c896d2c6b28a47c4160f6073eae1f3a817e444bc69e12e",
+      "training_ready_after_policy": true,
+      "residual_error_count": 0,
+      "raw_dataset_mutation": false
+    },
+    "siglip2_offline_cache": {
+      "pbs_job_id": "779505.bright04",
+      "sha256sums_sha256": "207de176c12288904cb7f8569cdd5bd15a31289a5037c76baae95514c273e0ce",
+      "model_id": "google/siglip2-so400m-patch14-384",
+      "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+      "local_files_only_required": true
+    },
+    "two_h100_calibration": {
+      "pbs_job_id": "779622.bright04",
+      "git_commit": "597a6a091eee7e8060fd5b4dfebf4d436af887fd",
+      "terminal_receipt_sha256": "d11cdfe9907666ed7a0a3a2d325111c180342761a14ebc4ff0726ab0bc6af4cb",
+      "manifest_sha256": "f49954c219e56b8b1de3b6411c44cbbd65ade14b5e78afaba30738d3acd68b3b",
+      "scheduler_exit_status": 0,
+      "completed_optimizer_steps": 2,
+      "fresh_process_checkpoint_restore_verified": true,
+      "rank_shard_size_bytes": 2447875621,
+      "aggregate_checkpoint_payload_bytes": 4895751242,
+      "steady_state_throughput_measured": false
+    }
+  },
+  "scientific_lineage": {
+    "lineage_id": "ccast_cuda_nccl_m2fa_full_training_v0_1",
+    "new_independent_lineage": true,
+    "aurora_checkpoint_loaded": false,
+    "aurora_step_250_exact_resume_allowed": false,
+    "reason": "The CUDA/NCCL two-rank optimizer, sampler ownership, and RNG topology differs from Aurora's 24-rank XPU/XCCL topology.",
+    "automatic_learning_rate_scaling": false
+  },
+  "resource_profile": {
+    "profile_id": "ccast_h100_w2_b1_ga12_v0_1",
+    "nodes": 1,
+    "h100_count": 2,
+    "world_size": 2,
+    "ranks_per_node": 2,
+    "rank_local_microbatch_size": 1,
+    "gradient_accumulation_steps": 12,
+    "nominal_global_batch_capacity": 24,
+    "precision": "bf16_with_fp32_sensitive_islands",
+    "device_type": "cuda",
+    "backend": "nccl",
+    "nccl_p2p_disable": 1,
+    "nccl_cumem_enable": 0,
+    "minimum_cuda_memory_headroom_fraction": 0.15,
+    "four_h100_fallback_authorized": false
+  },
+  "dataset_policy": {
+    "selection_config": "configs/training/geoproof_m2fa_ccast_dataset_selection_v0_1.json",
+    "mixture_config": "configs/training/geoproof_dataset_mixture_v0_1.yaml",
+    "dataset_root": "/mmfs1/scratch/blessing.agyeikyem/CoVLA/datasets",
+    "raw_dataset_mutation_allowed": false,
+    "eligible_component_count": 16,
+    "physical_component_count": 13,
+    "trajectory_component_count": 3,
+    "excluded_components": [
+      "dair_c_camera_train"
+    ],
+    "sampling_policy": "task_balanced_v0_1",
+    "all_eligible_components_must_be_exercised_before_medium_pilot": true
+  },
+  "objective_policy": {
+    "registry": "configs/training/geoproof_pretraining_objectives_v0_1.yaml",
+    "model_objectives_and_loss_accounting_preserved": true,
+    "large_scale_recipe_freeze_required": true,
+    "silent_objective_drop_allowed": false,
+    "finite_loss_and_gradient_required": true,
+    "per_objective_valid_count_and_gradient_norm_required": true
+  },
+  "provisional_full_campaign": {
+    "optimizer_steps": 100000,
+    "warmup_steps": 1000,
+    "nominal_training_samples": 2400000,
+    "schedule_source": "configs/training/geoproof_m2fa_full_training_w24_b1_fallback_v0_1.yaml",
+    "schedule_is_frozen": false,
+    "freeze_requires_systems_and_medium_pilot_evidence": true,
+    "validation_runs_in_training_allocation": false,
+    "full_deep_ood_evaluation_during_recipe_selection": false
+  },
+  "checkpoint_policy": {
+    "format": "immutable_rank_shards_then_authenticated_global_manifest_last",
+    "bootstrap_checkpoint_step": 10,
+    "candidate_recovery_intervals_optimizer_steps": [
+      100,
+      250
+    ],
+    "selected_recovery_interval_optimizer_steps": null,
+    "selection_requires_measured_save_time_and_preemption_risk": true,
+    "rolling_recovery_generations": 2,
+    "retained_best_model_checkpoints": 1,
+    "retained_terminal_last_model_checkpoints": 1,
+    "best_requires_authenticated_read_only_validation": true,
+    "fresh_process_restore_required": true,
+    "optimizer_scheduler_rng_sampler_ownership_and_world_ledger_required": true,
+    "successor_must_authenticate_before_reclaiming_older_generation": true
+  },
+  "queue_policy": {
+    "preferred_queue": "gpus",
+    "preemptible_queue_allowed": true,
+    "preemptible_requires_frequent_authenticated_checkpoints": true,
+    "queue_selected_at_owner_authorized_submission": true,
+    "automatic_continuation_allowed": false
+  },
+  "required_systems_pilot": {
+    "authorized": true,
+    "authorization_scope": "one bounded two-H100 100-step systems pilot only; no medium or full-training submission",
+    "optimizer_steps": 100,
+    "hard_walltime_hours": 168,
+    "walltime_basis": "Use the owner-established CCAST maximum walltime for training jobs so slow multimodal steps and authenticated checkpoint publications are not truncated by an unnecessarily short scheduler limit.",
+    "world_size": 2,
+    "gradient_accumulation_steps": 12,
+    "nominal_global_batch_capacity": 24,
+    "deterministic_schedule_covers_all_16_eligible_components": true,
+    "minimum_exposure_per_eligible_component": 1,
+    "checkpoint_steps": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100
+    ],
+    "rolling_checkpoint_generations": 20,
+    "pilot_checkpoint_retention_reason": "Preserve all twenty five-step bounded-pilot recovery publications for terminal authentication; the production campaign still uses two rolling recovery generations.",
+    "fresh_process_resume_boundaries": [
+      40,
+      80
+    ],
+    "required_measurements": [
+      "maximum_rank_end_to_end_step_seconds",
+      "samples_per_second",
+      "maximum_cuda_peak_allocated_bytes",
+      "maximum_host_peak_rss_bytes",
+      "input_wait_seconds",
+      "forward_seconds",
+      "backward_seconds",
+      "collective_seconds",
+      "optimizer_seconds",
+      "checkpoint_save_seconds",
+      "checkpoint_restore_seconds",
+      "per_component_sample_count",
+      "per_objective_valid_count",
+      "per_objective_gradient_norm",
+      "rank_consensus_digest"
+    ],
+    "pass_requires_no_cpu_fallback": true,
+    "pass_requires_finite_loss_and_gradients": true,
+    "pass_requires_checkpoint_restore_equivalence": true,
+    "pass_requires_raw_dataset_mutation_false": true,
+    "full_training_authorized_on_pass": false
+  },
+  "required_medium_pilot": {
+    "authorized": false,
+    "minimum_optimizer_steps": 2000,
+    "maximum_optimizer_steps": 5000,
+    "exact_step_count_selected_after_systems_pilot": true,
+    "minimum_validation_events": 5,
+    "minimum_authenticated_resume_boundaries": 2,
+    "full_schedule_shape_exercised": true,
+    "best_and_last_checkpoint_publication_required": true,
+    "full_training_authorized_on_pass": false
+  },
+  "promotion_gates": {
+    "two_h100_calibration_passed": true,
+    "gradient_accumulation_12_qualified": false,
+    "all_component_schedule_qualified": false,
+    "systems_pilot_passed": false,
+    "medium_pilot_passed": false,
+    "validation_interval_selected": false,
+    "checkpoint_interval_selected": false,
+    "walltime_segment_projection_accepted": false,
+    "large_scale_objective_recipe_frozen": false,
+    "owner_full_training_authorization_recorded": false,
+    "full_training_authorized": false
+  }
+}

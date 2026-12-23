@@ -1,0 +1,51 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "v2x_seq_integrity_v1",
+  "dataset_id": "V2X-Seq",
+  "raw_dataset_mutation": false,
+  "spd": {
+    "split_overlay": "../split_overrides/v2x_seq_spd_official_v1.json",
+    "misplaced_tree": {
+      "path": "Sequential-Perception-Dataset/Full Dataset (train & val)/cooperative-vehicle-infrastructure-infrastructure-side-image/V2X-Seq-SPD-infrastructure-side-image",
+      "file_count": 3488,
+      "disjoint_from_trainval_frame_ids": true,
+      "all_frame_ids_belong_to_test": true,
+      "byte_identical_to_canonical_test_tree": 3488,
+      "missing_in_canonical_test_tree": 0,
+      "size_mismatches": 0,
+      "sha256_mismatches": 0,
+      "pbs_job_id": "8744198.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "classification": "quarantined",
+      "action": "ignore this misplaced partial duplicate; resolve test images only through the canonical V2X-Seq-SPD-test root"
+    },
+    "test_ground_truth": {
+      "availability": "hidden_or_unreleased",
+      "classification": "expected release behavior",
+      "action": "never create negative labels from absent test label paths"
+    }
+  },
+  "tfd": {
+    "map_resolution": {
+      "native_map_file_count": 28,
+      "native_map_files": "yizhuang_hdmap1.json through yizhuang_hdmap28.json",
+      "policy": "merge the native map files using the official maps_merge.py semantics and query the merged/global vector map by position",
+      "forbidden_policy": "do not interpret the numeric suffix of trajectory intersect_id as a native map-file suffix",
+      "audit_false_positive_counts": {
+        "train": 11,
+        "val": 5
+      },
+      "classification": "resolved"
+    },
+    "trajectory_manifest_policy": "preserve one scene-level trajectory manifest with its exact published timestamp array; do not expand or resample it during remediation"
+  },
+  "source_evidence": [
+    {
+      "repository": "AIR-THU/DAIR-V2X-Seq",
+      "commit": "8a5b4f82da5ab5c6eeacbf961aafbf2c883f437c"
+    },
+    {
+      "split_manifest_repository": "AIR-THU/DAIR-V2X",
+      "commit": "c885c54af0c34bc515fa9ca8b5e8fda76a15462c"
+    }
+  ]
+}

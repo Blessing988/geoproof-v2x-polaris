@@ -1,0 +1,122 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "v2x_seq_tfd_duplicate_state_identity_collisions_v1",
+  "dataset_id": "V2X-Seq",
+  "variant": "TFD",
+  "raw_dataset_mutation": false,
+  "duplicate_native_state_identities": {
+    "classification": "quarantined_source_integrity",
+    "canonical_status": "integrity_dispositioned_not_canonical",
+    "relations": [
+      "exact_decoded_field_lexeme_duplicate_at_native_track_timestamp",
+      "conflicting_decoded_field_lexemes_at_native_track_timestamp"
+    ],
+    "policy": "Fail closed before canonical scene construction. Preserve every published row and its raw lexemes. Do not select, drop, merge, average, interpolate, or otherwise alter any colliding row.",
+    "allowed_uses": [
+      "raw_integrity_audit"
+    ],
+    "blocked_uses": [
+      "canonical_ingestion",
+      "trajectory_training",
+      "trajectory_validation",
+      "trajectory_evaluation"
+    ],
+    "counts": {
+      "train": 41,
+      "val": 14,
+      "total": 55
+    },
+    "selectors": [
+      {
+        "product": "single_vehicle",
+        "split": "train",
+        "scene_ids": [
+          "102",
+          "11143",
+          "11144",
+          "11145",
+          "11146",
+          "11147",
+          "11149",
+          "11150",
+          "11152",
+          "12713",
+          "13489",
+          "13491",
+          "22207",
+          "22210",
+          "22899",
+          "22900",
+          "22901",
+          "22902",
+          "22903",
+          "22905",
+          "2952",
+          "29877",
+          "31581",
+          "32883",
+          "57942",
+          "58162",
+          "6105",
+          "63475",
+          "63477",
+          "6568",
+          "68052",
+          "68053",
+          "68056",
+          "7339",
+          "76208",
+          "76209",
+          "76210",
+          "76211",
+          "76212",
+          "76213",
+          "79289"
+        ]
+      },
+      {
+        "product": "single_vehicle",
+        "split": "val",
+        "scene_ids": [
+          "11151",
+          "12709",
+          "22209",
+          "22904",
+          "31580",
+          "32881",
+          "32884",
+          "57943",
+          "6344",
+          "74918",
+          "74919",
+          "76206",
+          "76207",
+          "89626"
+        ]
+      }
+    ],
+    "discovery_evidence": {
+      "identity_collision_population": {
+        "pbs_job_id": "8745696.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "git_sha": "717ab7af1e6c46c6d7ccbd126c7a4aaa9a7fa552",
+        "manifest_disposition_sha256": "eda5bb226cf1969df2a9785dbea1885134f08a0e2f2cbd2348cab20a356c5988",
+        "raw_inventory_digest": "938f6fad5132983247c7880c36026359fda5b392bc89814e4d11851c606698c4",
+        "unresolved_train_records": 41,
+        "unresolved_val_records": 14
+      },
+      "relation_correction": {
+        "pbs_job_id": "8745748.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "git_sha": "1ad6e4189b377b79318f44c7bacba3c506f04e07",
+        "manifest_disposition_sha256": "cc1d701b395f2aa89fb8c8b90ed4341744207f8b2332ad3ba6b091697ab2832d",
+        "finding": "All 55 selected scenes contain at least one conflicting decoded-field row at a repeated native track/timestamp identity; some also contain exact duplicates. The earlier exact-only relation was therefore insufficient.",
+        "raw_inventory_digest": "938f6fad5132983247c7880c36026359fda5b392bc89814e4d11851c606698c4"
+      }
+    },
+    "upstream_evidence": {
+      "repository": "AIR-THU/DAIR-V2X-Seq",
+      "commit": "8a5b4f82da5ab5c6eeacbf961aafbf2c883f437c",
+      "implementation": "projects/HiVT_plugin/datasets/tfd_dataset.py::process_argoverse",
+      "behavior": "Repeated actor time indices are assigned into the same tensor index; this model-loader behavior is not adopted as canonical ingestion semantics."
+    }
+  }
+}

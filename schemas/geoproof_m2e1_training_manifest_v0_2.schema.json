@@ -1,0 +1,483 @@
+{
+  "$defs": {
+    "git_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_sha": {
+          "$ref": "#/$defs/git_sha"
+        },
+        "tracked_worktree_clean": {
+          "const": true
+        }
+      },
+      "required": [
+        "commit_sha",
+        "tracked_worktree_clean"
+      ],
+      "type": "object"
+    },
+    "git_sha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "predecessor_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "checkpoint_binding": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minProperties": 1,
+              "type": "object"
+            }
+          ]
+        },
+        "git_commit_sha": {
+          "$ref": "#/$defs/git_sha"
+        },
+        "payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "stage_id": {
+          "$ref": "#/$defs/stable_id"
+        }
+      },
+      "required": [
+        "absolute_path",
+        "raw_sha256",
+        "payload_sha256",
+        "stage_id",
+        "git_commit_sha",
+        "checkpoint_binding"
+      ],
+      "type": "object"
+    },
+    "profile_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "m2e1_accepted_m2e_boundary": {
+          "minProperties": 1,
+          "type": "object"
+        },
+        "m2e1_association_revision": {
+          "properties": {
+            "cross_version_checkpoint_resume_allowed": {
+              "const": false
+            },
+            "dataset_specific_branches": {
+              "const": false
+            },
+            "evidence_skipping_or_substitution": {
+              "const": false
+            },
+            "policy_id": {
+              "const": "authenticated-source-grouped-real-column-capacity-v1"
+            },
+            "world_slot_capacity_changed": {
+              "const": false
+            }
+          },
+          "required": [
+            "policy_id",
+            "dataset_specific_branches",
+            "world_slot_capacity_changed",
+            "evidence_skipping_or_substitution",
+            "cross_version_checkpoint_resume_allowed"
+          ],
+          "type": "object"
+        },
+        "m2e1_camera_qualification_boundary": {
+          "minProperties": 1,
+          "type": "object"
+        },
+        "m2e1_full_pretraining_allowed": {
+          "const": false
+        },
+        "m2e1_mandatory_gate_count": {
+          "const": 20
+        },
+        "m2e1_owner_seed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "m2e1_profile_id": {
+          "const": "geoproof-m2e1-multinode-qualification-v0.2"
+        },
+        "m2e1_profile_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "m2e1_profile_version": {
+          "const": "0.2.0"
+        },
+        "m2e1_scientific_stack": {
+          "properties": {
+            "model_input_interface": {
+              "const": "1.1.0"
+            },
+            "world_ledger_interface": {
+              "const": "0.1.2"
+            },
+            "world_ledger_snapshot": {
+              "const": "0.1.2"
+            },
+            "world_slot_capacity_M": {
+              "const": 512
+            }
+          },
+          "required": [
+            "model_input_interface",
+            "world_ledger_interface",
+            "world_ledger_snapshot",
+            "world_slot_capacity_M"
+          ],
+          "type": "object"
+        },
+        "m2e1_scope": {
+          "const": "post_m2e_model_input_1_1_source_grouped_world_two_node_qualification_only"
+        },
+        "m2f_a_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "m2e1_profile_version",
+        "m2e1_profile_id",
+        "m2e1_profile_sha256",
+        "m2e1_scope",
+        "m2e1_scientific_stack",
+        "m2e1_accepted_m2e_boundary",
+        "m2e1_camera_qualification_boundary",
+        "m2e1_association_revision",
+        "m2e1_owner_seed",
+        "m2e1_mandatory_gate_count",
+        "m2e1_full_pretraining_allowed",
+        "m2f_a_allowed"
+      ],
+      "type": "object"
+    },
+    "rank_summary": {
+      "properties": {
+        "binding": {
+          "minProperties": 1,
+          "type": "object"
+        },
+        "elapsed_seconds": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "final_optimizer_state_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "final_trainable_state_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "outcome": {
+          "const": "pass"
+        },
+        "rank": {
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rank",
+        "outcome",
+        "binding",
+        "final_trainable_state_sha256",
+        "final_optimizer_state_sha256",
+        "elapsed_seconds"
+      ],
+      "type": "object"
+    },
+    "selected_stage": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "training_correctness",
+            "checkpoint_control",
+            "checkpoint_split_save",
+            "checkpoint_resume",
+            "scaling_measurement"
+          ]
+        },
+        "local_batch_size": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "optimizer_steps": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "stage_id": {
+          "enum": [
+            "w24_physical_multimodal_correctness",
+            "w24_trajectory_correctness",
+            "w24_mixed_component_stability",
+            "w24_checkpoint_control",
+            "w24_checkpoint_split_save",
+            "w24_checkpoint_resume",
+            "w12_strong_scaling_reference",
+            "w24_strong_scaling_measurement",
+            "w24_scaled_batch_measurement"
+          ]
+        },
+        "world_size": {
+          "enum": [
+            12,
+            24
+          ]
+        }
+      },
+      "required": [
+        "stage_id",
+        "kind",
+        "world_size",
+        "optimizer_steps",
+        "local_batch_size"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "stable_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "type": "string"
+    }
+  },
+  "$id": "urn:geoproof-v2x:m2e1-training-manifest:0.2.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Canonical self-bound global evidence for the ordered Model Input 1.1 / World Ledger 0.1.2 M2E.1 qualification ladder. Diagnostic association replays are intentionally excluded.",
+  "properties": {
+    "catalog_plan_stage_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "checkpoint_binding": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minProperties": 1,
+          "type": "object"
+        }
+      ]
+    },
+    "checkpoint_published": {
+      "type": "boolean"
+    },
+    "component_occurrence_counts": {
+      "additionalProperties": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "type": "object"
+    },
+    "cumulative_active_objectives": {
+      "items": {
+        "$ref": "#/$defs/stable_id"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "elapsed_seconds_maximum": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "format_id": {
+      "const": "geoproof.m2e1_training_qualification.v0.2"
+    },
+    "git": {
+      "$ref": "#/$defs/git_identity"
+    },
+    "global_unique_sample_count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "global_unique_sample_uids_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "logical_execution_range": {
+      "additionalProperties": false,
+      "properties": {
+        "end_optimizer_step_exclusive": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "full_schedule_optimizer_steps": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_optimizer_step_inclusive": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_optimizer_step_inclusive",
+        "end_optimizer_step_exclusive",
+        "full_schedule_optimizer_steps"
+      ],
+      "type": "object"
+    },
+    "logical_optimizer_steps_completed": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "m2f_a_started": {
+      "const": false
+    },
+    "optimizer_steps_executed": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "outcome": {
+      "const": "pass"
+    },
+    "payload_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "policy_id": {
+      "const": "ordered-w24-owner-affine-source-grouped-empty-rank-ddp-validation-v2"
+    },
+    "predecessor_evidence": {
+      "$ref": "#/$defs/predecessor_evidence"
+    },
+    "pretraining_campaign_started": {
+      "const": false
+    },
+    "profile": {
+      "$ref": "#/$defs/profile_identity"
+    },
+    "qualification_disposition": {
+      "const": "formal_ordered_m2e1_gate"
+    },
+    "rank_count": {
+      "enum": [
+        12,
+        24
+      ]
+    },
+    "rank_summaries": {
+      "items": {
+        "$ref": "#/$defs/rank_summary"
+      },
+      "maxItems": 24,
+      "minItems": 12,
+      "type": "array"
+    },
+    "raw_dataset_mutated": {
+      "const": false
+    },
+    "replicated_trainable_and_optimizer_state_consensus": {
+      "const": true
+    },
+    "required_active_objectives": {
+      "items": {
+        "$ref": "#/$defs/stable_id"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "resume_equivalence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minProperties": 1,
+          "type": "object"
+        }
+      ]
+    },
+    "scaling_measurement": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minProperties": 1,
+          "type": "object"
+        }
+      ]
+    },
+    "scaling_predecessor_comparison": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minProperties": 1,
+          "type": "object"
+        }
+      ]
+    },
+    "schedule": {
+      "items": {
+        "$ref": "#/$defs/stable_id"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "selected_stage": {
+      "$ref": "#/$defs/selected_stage"
+    },
+    "topology": {
+      "minProperties": 1,
+      "type": "object"
+    }
+  },
+  "required": [
+    "format_id",
+    "policy_id",
+    "outcome",
+    "qualification_disposition",
+    "git",
+    "profile",
+    "selected_stage",
+    "predecessor_evidence",
+    "topology",
+    "schedule",
+    "component_occurrence_counts",
+    "logical_execution_range",
+    "catalog_plan_stage_id",
+    "rank_count",
+    "rank_summaries",
+    "global_unique_sample_count",
+    "global_unique_sample_uids_sha256",
+    "required_active_objectives",
+    "cumulative_active_objectives",
+    "replicated_trainable_and_optimizer_state_consensus",
+    "optimizer_steps_executed",
+    "logical_optimizer_steps_completed",
+    "checkpoint_published",
+    "checkpoint_binding",
+    "scaling_measurement",
+    "scaling_predecessor_comparison",
+    "resume_equivalence",
+    "pretraining_campaign_started",
+    "m2f_a_started",
+    "raw_dataset_mutated",
+    "elapsed_seconds_maximum",
+    "payload_sha256"
+  ],
+  "title": "GeoProof-V2X M2E.1 Distributed Training Manifest v0.2.0",
+  "type": "object"
+}

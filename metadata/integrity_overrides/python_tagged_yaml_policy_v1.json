@@ -1,0 +1,95 @@
+{
+  "schema_version": "geoproof.metadata_encoding_policy.v1",
+  "overlay_id": "python_tagged_yaml_policy_v1",
+  "applies_to": [
+    "OPV2V",
+    "V2XSet",
+    "V2V4Real"
+  ],
+  "raw_dataset_mutation": false,
+  "classification": "expected release behavior",
+  "allowed_python_tags": [
+    "tag:yaml.org,2002:python/tuple",
+    "tag:yaml.org,2002:python/name:numpy.ndarray",
+    "tag:yaml.org,2002:python/object/apply:numpy.dtype",
+    "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray.scalar",
+    "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray._reconstruct"
+  ],
+  "standard_safe_tag_used_inside_nodes": "tag:yaml.org,2002:binary",
+  "complete_python_tag_census": {
+    "pbs_job_id": "8744230.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "method": "complete byte scan of every .yaml/.yml file under each affected dataset root; tag counts are per file containing the tag",
+    "datasets": {
+      "OPV2V": {
+        "yaml_files": 37552,
+        "python_tagged_files": 931,
+        "tag_file_counts": {
+          "tag:yaml.org,2002:python/tuple": 931,
+          "tag:yaml.org,2002:python/object/apply:numpy.dtype": 931,
+          "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray.scalar": 931
+        }
+      },
+      "V2V4Real": {
+        "yaml_files": 19710,
+        "python_tagged_files": 19710,
+        "tag_file_counts": {
+          "tag:yaml.org,2002:python/tuple": 19710,
+          "tag:yaml.org,2002:python/name:numpy.ndarray": 19710,
+          "tag:yaml.org,2002:python/object/apply:numpy.dtype": 19710,
+          "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray.scalar": 17376,
+          "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray._reconstruct": 19710
+        }
+      },
+      "V2XSet": {
+        "yaml_files": 31939,
+        "python_tagged_files": 508,
+        "tag_file_counts": {
+          "tag:yaml.org,2002:python/tuple": 508,
+          "tag:yaml.org,2002:python/object/apply:numpy.dtype": 508,
+          "tag:yaml.org,2002:python/object/apply:numpy.core.multiarray.scalar": 508
+        }
+      }
+    },
+    "total_yaml_files": 89201,
+    "unexpected_python_tags": []
+  },
+  "decoder_design": {
+    "base_loader": "yaml.SafeLoader subclass with constructors registered only for the exact allowlist",
+    "global_python_multi_constructor": "must raise ConstructorError for every unknown python tag; never delegate to import/name lookup",
+    "tuple": "construct only a YAML sequence and return tuple",
+    "numpy_name": "accept only the empty-scalar representation of numpy.ndarray and return a private non-callable sentinel",
+    "numpy_dtype": "accept only primitive numeric or boolean dtypes; reject object, void, structured, subarray, datetime, and user-defined dtypes; bound itemsize to 8 bytes and validate byte order",
+    "numpy_scalar": "require exactly [validated_dtype, binary_payload], require payload length == dtype.itemsize, decode with numpy.frombuffer(..., count=1)[0]",
+    "numpy_reconstruct": "require the exact ndarray sentinel and reconstruct tuple shape; validate state version, rank, positive dimensions, maximum element count/byte count, primitive dtype, Fortran-order boolean, and exact raw-byte length before frombuffer/reshape",
+    "resource_bounds": {
+      "max_yaml_bytes": 16777216,
+      "max_aliases": 10000,
+      "max_nesting_depth": 128,
+      "max_ndarray_rank": 8,
+      "max_ndarray_elements": 1000000,
+      "max_binary_bytes_per_node": 67108864
+    },
+    "unknown_or_malformed_behavior": "fail explicitly with file path, YAML tag, and node location; never coerce to null or a generic mapping"
+  },
+  "reference_equivalence_plan": {
+    "oracle": "authoritative upstream yaml.Loader behavior executed only in an isolated, offline test subprocess over pinned local fixtures",
+    "production_prohibition": "yaml.Loader, FullLoader, UnsafeLoader, unsafe_load, object construction, and dynamic import are forbidden in production adapters",
+    "fixture_matrix": "bounded tagged and untagged files from every affected dataset and split, including dtype aliases and V2V4Real ndarray anchors",
+    "comparisons": [
+      "mapping/list/tuple structure",
+      "NumPy dtype, shape, order, and scalar type",
+      "exact integer/boolean values",
+      "float equality with explicit NaN handling",
+      "anchor/alias semantic equality"
+    ],
+    "negative_tests": [
+      "unknown python tag",
+      "object dtype",
+      "structured dtype",
+      "oversized shape",
+      "payload length mismatch",
+      "invalid ndarray sentinel",
+      "excessive aliases or nesting"
+    ]
+  }
+}

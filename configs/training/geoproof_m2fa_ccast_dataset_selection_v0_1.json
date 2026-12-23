@@ -1,0 +1,247 @@
+{
+  "schema_version": "geoproof.m2fa_ccast_dataset_selection.v0.1",
+  "status": "aurora_policy_replay_requires_ccast_catalog_census_before_calibration",
+  "purpose": "Authenticate the CCAST raw audit and replay Aurora's exact split, row, scenario, camera, and integrity dispositions. Unaffected records remain eligible; this receipt does not itself authorize calibration or full training.",
+  "cluster": "ndsu_ccast",
+  "paths": {
+    "dataset_root": "/mmfs1/scratch/blessing.agyeikyem/CoVLA/datasets",
+    "audit_directory": "/mmfs1/scratch/blessing.agyeikyem/GeoProof-V2X/logs/ccast/dataset-audit/779449.bright04",
+    "mixture_config": "configs/training/geoproof_dataset_mixture_v0_1.yaml",
+    "camera_eligibility_config": "configs/training/geoproof_camera_training_eligibility_v0_1.yaml"
+  },
+  "source_authentication": {
+    "audit_job_id": "779449.bright04",
+    "dataset_summary_sha256": "f65e9ca86f42eb885cce3d9f21c5c459e3291989c517483aa7180a843c62b892",
+    "dataset_issues_sha256": "6ac3795ce3f75fef919d4faf12a4f869064705e10fe44d75f3eb325da465758e",
+    "baseline_comparison_sha256": "ca35128f693130f539040fc9c23252124a44dee46029d146419628db1c4eade5",
+    "committed_baseline_sha256": "aa4ea19e60ebd7019376402bc2dadb6043bde9b517521226aafa3e82625c9db6",
+    "mixture_config_sha256": "a80e052c502558aedeea7be2d42655421c85d5614e4960fb7963d5389b1e67c0",
+    "camera_eligibility_config_sha256": "9f4bb390d35c78a3d16d75206779054ffa054bbd7de8f573b3b9ae86808c9e9f",
+    "candidate_record_count": 31,
+    "unchanged_record_count": 30,
+    "changed_record_count": 1,
+    "candidate_handler_errors": 0,
+    "issue_counts": {
+      "critical": 1,
+      "error": 12,
+      "warning": 20,
+      "total": 33
+    },
+    "raw_dataset_mutation": false
+  },
+  "authenticated_changed_record": {
+    "dataset_id": "V2X-Real",
+    "release": "official_lidar_cameras",
+    "variant": "full_lidar_cameras",
+    "split": "train",
+    "required_integrity_status": "pass",
+    "observed_counts": {
+      "num_agents": 169,
+      "num_annotations": 882090,
+      "num_camera_observations": 66536,
+      "num_frames": 6213,
+      "num_lidar_observations": 22108,
+      "num_scenes": 48,
+      "num_sequences": 48
+    }
+  },
+  "eligible_components": [
+    "v2xset_multimodal_train",
+    "opv2v_multimodal_train",
+    "v2v4real_lidar_train",
+    "v2x_real_vc_train",
+    "v2x_real_ic_train",
+    "v2x_real_v2v_train",
+    "v2x_real_i2i_train",
+    "dair_c_lidar_train",
+    "dair_c_multimodal_train",
+    "dair_i_multimodal_train",
+    "dair_v_multimodal_train",
+    "spd_multimodal_train",
+    "tumtraf_multimodal_train",
+    "tfd_cooperative_train",
+    "tfd_single_infrastructure_train",
+    "tfd_single_vehicle_train"
+  ],
+  "excluded_components": {
+    "dair_c_camera_train": "Camera-only training remains ineligible under the authenticated Aurora camera policy until its pixel domain, distortion, and projective calibration are accepted."
+  },
+  "bounded_catalog_replay_order": [
+    "v2xset_multimodal_train",
+    "opv2v_multimodal_train",
+    "v2v4real_lidar_train",
+    "v2x_real_vc_train",
+    "v2x_real_ic_train",
+    "v2x_real_v2v_train",
+    "v2x_real_i2i_train",
+    "dair_c_lidar_train",
+    "dair_c_multimodal_train",
+    "dair_i_multimodal_train",
+    "dair_v_multimodal_train",
+    "spd_multimodal_train",
+    "tumtraf_multimodal_train",
+    "tfd_cooperative_train",
+    "tfd_single_infrastructure_train",
+    "tfd_single_vehicle_train"
+  ],
+  "policy_artifacts": {
+    "metadata/integrity_overrides/dair_v2x_c_integrity_v1.json": "101ee34099f6d05d18e4faabaf9d7c44b852612a0a03a77dbc90e58f81d256a8",
+    "metadata/split_overrides/dair_v2x_c_official_v1.json": "a852b12d80aaa4b694d0272b31671a7b6ca14877afd06e056fb09ab2a4b9d3c1",
+    "metadata/integrity_overrides/opv2v_integrity_v1.json": "10bc2ce76ea66197da4a7ef73c5cef45ee7b68b06824bfd072192ecee986f209",
+    "metadata/integrity_overrides/v2v4real_integrity_v1.json": "8fc321a3a5756df3d9570d2be6e2ea4459646ca6244b5f63ab111a878b988917",
+    "metadata/integrity_overrides/v2x_real_integrity_v1.json": "4157faf91716a5af81d6aff654f05a4bddf7a00e5549290940d1c65ba9924664",
+    "metadata/integrity_overrides/v2x_seq_integrity_v1.json": "7edf056f366595710d48395a57350fb0caf400ca628d0f7732b24233ee59b29e",
+    "metadata/split_overrides/v2x_seq_spd_official_v1.json": "c36d18bf032b03b68e6aa36430b15bb8295c4f04c9ed4ef4f644020113fb7bee",
+    "metadata/integrity_overrides/v2xset_camera_exception_v1.json": "d9b0e01279ba91463f5387214bc69aa11fbd511d1bf120c7ad8e32d250fb5521",
+    "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json": "6bda3bf5ee9f0790e066d7c39271d38fa4372dff250adc04842c32e06b2083e3",
+    "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json": "6ca76265dc95b507fc836bd2783cfc716f1164b32e01d95d6b6eaf2fca3e03d7",
+    "metadata/integrity_overrides/release_ground_truth_availability_v1.json": "58a81cd5f67502ad7bc127eaa80c0d2f222cc3de58fe912f8e0863745cd00c42",
+    "metadata/integrity_overrides/geoproof_tumtraf_empty_native_object_key_nullable_identity_v1.json": "8d45434eaa1a4f42e193fe2583f1079b561415d45b55ef9aeb453088a1938054",
+    "metadata/integrity_overrides/geoproof_tumtraf_literal_slash_p_native_object_key_nullable_identity_v1.json": "dc968f6cad0f7c0ed3ffe1110dc1777c16e1f19a093d6d0ee4841ac03c0fb769",
+    "metadata/integrity_overrides/geoproof_tumtraf_impossible_cuboid_quarantine_v1.json": "3707f983b776fcbeda6efd665873a0697f10635bdc73e8a48c7df57b18927bac"
+  },
+  "material_issue_dispositions": [
+    {
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "train|test",
+      "severity": "critical",
+      "code": "representative_split_payloads_byte_identical",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Exclude both copies of the authenticated duplicate scenario from all sample sets.",
+      "artifacts": ["metadata/integrity_overrides/v2v4real_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "severity": "error",
+      "code": "cooperative_pair_missing_side_metadata",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Fail closed for pairs lacking either required cooperative side; retain valid pairs.",
+      "artifacts": ["metadata/integrity_overrides/dair_v2x_c_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "severity": "error",
+      "code": "missing_referenced_file",
+      "expected_occurrences": 1,
+      "expected_affected_count": 3847,
+      "action": "Exclude rows whose referenced payload is absent; do not discard intact cooperative rows.",
+      "artifacts": ["metadata/integrity_overrides/dair_v2x_c_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "severity": "error",
+      "code": "native_split_manifest_missing",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Use only the authenticated official split overlay and reject unassigned identities.",
+      "artifacts": ["metadata/split_overrides/dair_v2x_c_official_v1.json"]
+    },
+    {
+      "dataset_id": "OPV2V",
+      "variant": "full",
+      "split": "all",
+      "severity": "error",
+      "code": "official_scenario_count_mismatch",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Use the authenticated observed-release inventory and preserve the count discrepancy in provenance.",
+      "artifacts": ["metadata/integrity_overrides/opv2v_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "train|test",
+      "severity": "error",
+      "code": "scenario_identifier_split_overlap",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Exclude both copies of the overlapping scenario; preserve all non-overlapping scenarios.",
+      "artifacts": ["metadata/integrity_overrides/v2v4real_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "test",
+      "severity": "error",
+      "code": "zero_byte_file",
+      "expected_occurrences": 2,
+      "expected_affected_count": 2,
+      "action": "Exclude the exact zero-byte test payloads; the authenticated train record remains eligible.",
+      "artifacts": ["metadata/integrity_overrides/v2x_real_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "trainval",
+      "severity": "error",
+      "code": "native_split_manifest_missing",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1,
+      "action": "Use only the authenticated SPD official split overlay.",
+      "artifacts": ["metadata/split_overrides/v2x_seq_spd_official_v1.json"]
+    },
+    {
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "trainval",
+      "severity": "error",
+      "code": "unexpected_duplicate_or_cross_dataset_extraction_tree",
+      "expected_occurrences": 1,
+      "expected_affected_count": 3488,
+      "action": "Select the authenticated canonical extraction tree and reject duplicate/cross-dataset copies.",
+      "artifacts": ["metadata/integrity_overrides/v2x_seq_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2X-Seq",
+      "variant": "TFD_cooperative",
+      "split": "train",
+      "severity": "error",
+      "code": "missing_referenced_file",
+      "expected_occurrences": 1,
+      "expected_affected_count": 11,
+      "action": "Exclude only trajectory scenes with missing referenced files under the exact integrity disposition.",
+      "artifacts": ["metadata/integrity_overrides/v2x_seq_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2X-Seq",
+      "variant": "TFD_cooperative",
+      "split": "val",
+      "severity": "error",
+      "code": "missing_referenced_file",
+      "expected_occurrences": 1,
+      "expected_affected_count": 5,
+      "action": "Exclude only trajectory scenes with missing referenced files under the exact integrity disposition.",
+      "artifacts": ["metadata/integrity_overrides/v2x_seq_integrity_v1.json"]
+    },
+    {
+      "dataset_id": "V2XSet",
+      "variant": "full",
+      "split": "train",
+      "severity": "error",
+      "code": "unexpected_camera_count",
+      "expected_occurrences": 1,
+      "expected_affected_count": 1884,
+      "action": "Exclude the exact three-camera scenario from multimodal sampling; preserve unaffected scenarios and forbid synthetic-dropout relabeling.",
+      "artifacts": ["metadata/integrity_overrides/v2xset_camera_exception_v1.json"]
+    }
+  ],
+  "policy": {
+    "raw_dataset_mutation_allowed": false,
+    "every_raw_material_issue_requires_exact_disposition": true,
+    "unaffected_records_remain_eligible": true,
+    "all_frozen_components_must_be_partitioned": true,
+    "post_overlay_catalog_census_required": true,
+    "full_training_authorized": false,
+    "automatic_job_submission_allowed": false,
+    "new_cuda_nccl_lineage_required": true
+  }
+}

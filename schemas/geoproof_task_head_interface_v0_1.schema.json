@@ -1,0 +1,277 @@
+{
+  "$id": "urn:geoproof-v2x:task-head-interface:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "availability_contract": {
+    "native_availability": {
+      "codes": [
+        "VALID",
+        "NOT_ANNOTATED",
+        "HIDDEN",
+        "UNRELEASED",
+        "NOT_APPLICABLE",
+        "QUARANTINED",
+        "UNKNOWN"
+      ],
+      "meaning": "Authoritative source/contract status. Only VALID permits supervised target use.",
+      "missing_target_is_negative": false
+    },
+    "orthogonal_channels": true,
+    "training_mask": {
+      "codes": [
+        "UNMASKED",
+        "MASKED_FOR_PRETRAINING"
+      ],
+      "meaning": "Synthetic training intervention applied without changing native availability."
+    }
+  },
+  "defaults": {
+    "D_w": 512,
+    "K_h": 3,
+    "K_traj_default_study": 3,
+    "M": 512,
+    "canonical_unknown_class_id": 0,
+    "forecast_horizon_count": "runtime_configurable",
+    "forecast_horizon_is_fixed_universal_axis": false,
+    "semantic_dim": 256,
+    "tracking_embedding_dim": 128
+  },
+  "heads": {
+    "detection": {
+      "input": "WorldLedgerBatchState.valid_world_hypotheses",
+      "outputs": {
+        "center_xyz": [
+          "B",
+          "M",
+          "K_h",
+          3
+        ],
+        "dimensions_lwh": [
+          "B",
+          "M",
+          "K_h",
+          3
+        ],
+        "objectness_logits": [
+          "B",
+          "M",
+          "K_h"
+        ],
+        "orientation_quaternion_xyzw": [
+          "B",
+          "M",
+          "K_h",
+          4
+        ]
+      },
+      "role": "Lightweight world-state readout; never the persistent representation."
+    },
+    "forecasting": {
+      "forecast_query": {
+        "horizon_count_symbol": "H_query",
+        "horizon_values_shape": [
+          "B",
+          "H_query"
+        ],
+        "query_metadata_only": true,
+        "runtime_configurable": true,
+        "time_basis": [
+          "PRECISE_SECONDS",
+          "ORDINAL_STEPS"
+        ],
+        "universal_fixed_axis": false
+      },
+      "input": "WorldLedgerBatchState.valid_world_hypotheses",
+      "outputs": {
+        "mode_logits": [
+          "B",
+          "M",
+          "K_h",
+          "K_traj"
+        ],
+        "trajectory_cholesky_xy": [
+          "B",
+          "M",
+          "K_h",
+          "K_traj",
+          "H_query",
+          3
+        ],
+        "trajectory_mean_xy": [
+          "B",
+          "M",
+          "K_h",
+          "K_traj",
+          "H_query",
+          2
+        ]
+      },
+      "trajectory_mode_count": {
+        "configurable": true,
+        "default_study": 3,
+        "minimum": 1,
+        "symbol": "K_traj"
+      }
+    },
+    "semantic": {
+      "input": "WorldLedgerBatchState.valid_world_hypotheses",
+      "ontology": "Canonical versioned ontology with future open-vocabulary compatibility.",
+      "outputs": {
+        "semantic_embedding": [
+          "B",
+          "M",
+          "K_h",
+          "semantic_dim"
+        ],
+        "semantic_logits": [
+          "B",
+          "M",
+          "K_h",
+          "C_configured"
+        ]
+      }
+    },
+    "tracking": {
+      "input": "WorldLedgerBatchState.valid_world_hypotheses",
+      "outputs": {
+        "lifecycle_logits": [
+          "B",
+          "M",
+          "K_h",
+          5
+        ],
+        "persistence_logit": [
+          "B",
+          "M",
+          "K_h"
+        ],
+        "tracking_embedding": [
+          "B",
+          "M",
+          "K_h",
+          "D_track"
+        ]
+      },
+      "published_track_identity_role": "supervision_or_evaluation_target_only"
+    }
+  },
+  "interface_version": "0.1.0",
+  "normative_rules": {
+    "availability": "Native target availability and intentional training masking are independent channels and must never be collapsed.",
+    "background": "Background is an explicit detection/matching concept and is never represented by canonical unknown class ID 0.",
+    "detection_frame": "Every output sample carries its authoritative WorldLedgerState.ledger_frame_id. Every detection target row carries an exact coordinate-frame table index, and matching/export must require exact agreement rather than trust caller-supplied strings.",
+    "forecast_frame": "Each forecast target row carries an exact coordinate-frame table index; history and future rows must resolve to the same canonical frame, and per-target evaluation records must preserve that exact frame identity.",
+    "forecast_timing": "Forecast horizons are runtime task queries in authoritative precise-seconds or ordinal-step time; no universal fixed H is part of this interface.",
+    "future_leakage": "Trajectory production inference accepts only a factory-issued HistoryOnlyTrajectoryInput bound to the original full-window history/future partition; raw batches and future-target windows fail closed.",
+    "ground_truth": "Canonical ground truth is supplied only through loss/evaluation sidecars and never enters M2A, M2B, M2C, ledger association, or task-head inference.",
+    "head_input": "The only learned perception-state input to every task head is WorldLedgerBatchState; raw observations, M2A tokens, M2B evidence, canonical annotations, and GT identities are forbidden.",
+    "identity": "Physical annotation/GT track identities are supervision/evaluation-only and never production association input. Published trajectory-native track UID is an approved observed-source continuation constraint in M2C; annotation identity and source-row identity remain forbidden association inputs.",
+    "missing": "A target with any native status other than VALID contributes no supervised loss and is never interpreted as a negative.",
+    "persistence": "Task-head outputs are readouts; WorldLedgerState remains the persistent representation.",
+    "persistence_targets": "Persistence is true only when an authoritative track was observed at an earlier distinct selected history timestamp. M2D derives only NEW or ACTIVE lifecycle supervision from this observable history and never fabricates temporarily-unobserved, dormant, or terminated targets.",
+    "physical_annotation_scope": "At each sample's latest valid target time, canonical world-scope annotations are selected when present; otherwise local-scope annotations are selected. World/local scopes are never mixed, and selected/discarded source UIDs plus provenance indices are retained under geoproof-physical-world-preferred-annotation-scope-v1.",
+    "semantic_frame": "Every semantic target row carries an exact coordinate-frame table index. Physical semantic frames must equal their detection frames; trajectory-native semantic frames must equal their forecast frames; matching and loss must reject disagreement with WorldTaskHeadOutput.ledger_frame_ids.",
+    "supervision_matching": "Prediction-to-GT supervision matching is separate in code and terminology from M2C evidence-to-world association.",
+    "tracking_embedding_scope": "M2D v0.1 supervises tracking embeddings only with authoritative same/different identity relations available among matched targets inside one canonical sequence state. The batch contract permits one current state per sequence, so this interface does not claim positive cross-time embedding consistency; such supervision requires a separately specified prior-readout or temporal-memory contract.",
+    "unknown": "Canonical unknown or unmapped class ID 0 is a valid semantic class and is not background."
+  },
+  "output_identity": {
+    "dense_slot_index_is_identity": false,
+    "ephemeral_index_scope": "SupervisionMatches slot/hypothesis indices are valid only for the exact current WorldTaskHeadOutput call and may not be cached across ledger updates or slot recycling.",
+    "hypothesis_uid_table_shape": [
+      "B",
+      "M",
+      "K_h"
+    ],
+    "ledger_frame_ids": {
+      "meaning": "exact authoritative coordinate frame for every task-head sample and all of its geometric readouts",
+      "shape": [
+        "B"
+      ],
+      "source": "WorldLedgerState.ledger_frame_id"
+    },
+    "persisted_export_identity": [
+      "sequence_uid",
+      "stable_world_entity_uid",
+      "stable_world_hypothesis_uid",
+      "dense_slot_index",
+      "slot_generation",
+      "hypothesis_index"
+    ],
+    "slot_generation_shape": [
+      "B",
+      "M"
+    ],
+    "slot_uid_table_shape": [
+      "B",
+      "M"
+    ],
+    "stale_generation_policy": "fail_closed"
+  },
+  "requires": {
+    "composed_evidence_interface_version": "0.1.0",
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.0.2",
+    "world_ledger_interface_version": "0.1.1",
+    "world_ledger_snapshot_version": "0.1.1"
+  },
+  "supervision_sidecars": {
+    "detection": [
+      "canonical target UID",
+      "3D center",
+      "dimensions",
+      "orientation",
+      "coordinate_frame_index [N] into a unique exact coordinate_frame_id_table",
+      "class ID",
+      "annotation completeness",
+      "world-preferred annotation-scope selection accounting with selected/discarded source UIDs and provenance indices",
+      "native availability",
+      "training mask"
+    ],
+    "forecasting": [
+      "future-only target positions",
+      "target validity",
+      "authoritative horizon value",
+      "time basis",
+      "coordinate frame",
+      "coordinate_frame_index [N] into a unique exact coordinate_frame_id_table",
+      "track identity when authoritative",
+      "native availability",
+      "training mask"
+    ],
+    "semantic": [
+      "canonical class ID",
+      "canonical target UID",
+      "coordinate_frame_index [N] into a unique exact coordinate_frame_id_table",
+      "native availability",
+      "training mask"
+    ],
+    "tracking": [
+      "authoritative native track identity when published",
+      "persistence target",
+      "lifecycle target",
+      "native availability",
+      "training mask"
+    ]
+  },
+  "title": "GeoProof-V2X Task Head Interface v0.1.0",
+  "trajectory_inference_boundary": {
+    "accepted_root": "HistoryOnlyTrajectoryInput",
+    "evaluation_frame_identity_preserved": true,
+    "factory_issued_role_proof_required": true,
+    "future_target_window_rejected": true,
+    "future_targets_remain_loss_sidecars": true,
+    "history_only_input_version": "0.1.0",
+    "proof_fields": [
+      "source root UID",
+      "source window sample UID",
+      "source selected timestamp indices",
+      "history timestamp indices",
+      "excluded future timestamp indices",
+      "selected native timestamp identities",
+      "packed timestamp-axis length"
+    ],
+    "raw_trajectory_batch_rejected": true
+  },
+  "type": "object"
+}

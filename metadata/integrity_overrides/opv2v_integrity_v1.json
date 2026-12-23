@@ -1,0 +1,42 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "opv2v_integrity_v1",
+  "dataset_id": "OPV2V",
+  "variant": "full",
+  "raw_dataset_mutation": false,
+  "scenario_inventory": {
+    "official_documented_total": 73,
+    "on_disk_total": 72,
+    "on_disk_by_split": {
+      "train": 43,
+      "validate": 9,
+      "test": 16,
+      "test_culver_city": 4
+    },
+    "official_paper_frame_total": 11464,
+    "on_disk_logical_frame_total": 11074,
+    "classification": "still unresolved",
+    "action": "do not invent a scenario or split assignment; block claims that this is the complete 73-scenario release until the official archive can be enumerated or reacquired",
+    "blocker": "The official repository states the aggregate count but publishes no scenario manifest, and its linked Google Drive is unavailable as of 2026-08-08."
+  },
+  "missing_protocol_files": {
+    "classification": "recoverable acquisition defect",
+    "scenarios": [
+      "2021_08_18_09_02_56",
+      "2021_08_18_18_33_56",
+      "2021_08_18_19_11_02"
+    ],
+    "detection_training_and_evaluation": "allowed because the official OpenCOOD detector loader does not consume data_protocol.yaml",
+    "log_replay_or_simulation_provenance": "blocked until the official files are recovered",
+    "action": "reacquire from the authoritative archive; never synthesize protocol contents"
+  },
+  "source_evidence": [
+    {
+      "repository": "DerrickXuNu/OpenCOOD",
+      "commit": "31ba16025da27ffe4e336f011290dfbc66f9a1f1"
+    },
+    {
+      "official_documentation": "https://github.com/DerrickXuNu/OpenCOOD/blob/main/docs/md_files/data_intro.md"
+    }
+  ]
+}

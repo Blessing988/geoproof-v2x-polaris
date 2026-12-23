@@ -1,0 +1,135 @@
+{
+  "$id": "urn:geoproof-v2x:world-ledger-snapshot:0.1.2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "compatibility_revision": {
+    "association_semantics_changed": true,
+    "cross_version_resume_allowed": false,
+    "historical_schema_repository_relative_path": "schemas/geoproof_world_ledger_snapshot_v0_1_1.schema.json",
+    "state_tensor_layout_changed": false,
+    "supersedes_world_ledger_snapshot": "0.1.1"
+  },
+  "encoding": {
+    "byte_order_mark": false,
+    "character_encoding": "UTF-8",
+    "json_keys": "Unicode code-point sorted",
+    "line_ending": "LF",
+    "tensor_encoding": "dtype + shape + exact contiguous bytes in base64"
+  },
+  "exact_v0_1_1_bindings": {
+    "active_generation_state": [
+      "WorldLedgerState.slot_generation",
+      "WorldLedgerState.slot_birth_step",
+      "WorldLedgerState.slot_birth_time_seconds",
+      "WorldLedgerState.slot_birth_time_valid",
+      "WorldLedgerState.slot_uid_table",
+      "WorldLedgerState.hypothesis_uid_table",
+      "WorldLedgerState.native_track_uid_table"
+    ],
+    "archive": [
+      "WorldLedgerState.retired_generation_count",
+      "WorldLedgerState.slot_reuse_count",
+      "WorldLedgerState.retired_entities"
+    ],
+    "context": "WorldLedgerState.context_memory",
+    "generation_safe_reference_types": [
+      "WorldEntityReference",
+      "WorldHypothesisReference"
+    ],
+    "lifecycle_and_time": [
+      "WorldLedgerState.lifecycle",
+      "WorldLedgerState.last_update_time_seconds",
+      "WorldLedgerState.last_update_time_valid",
+      "WorldLedgerState.last_update_step",
+      "WorldLedgerState.age_steps",
+      "WorldLedgerState.step_index",
+      "WorldLedgerState.latest_time_seconds",
+      "WorldLedgerState.latest_time_valid",
+      "WorldLedgerState.latest_ordinal_index"
+    ],
+    "lineage": "WorldLedgerState.support_graph",
+    "reusable_free_state": [
+      "WorldLedgerState.slot_valid",
+      "WorldLedgerState.hypothesis_valid",
+      "WorldLedgerState.slot_generation"
+    ],
+    "sequence_global_deduplication": "WorldLedgerState.consumed_evidence_uids"
+  },
+  "exact_v0_1_2_bindings": {
+    "active_generation_state": [
+      "WorldLedgerState.slot_generation",
+      "WorldLedgerState.slot_birth_step",
+      "WorldLedgerState.slot_birth_time_seconds",
+      "WorldLedgerState.slot_birth_time_valid",
+      "WorldLedgerState.slot_uid_table",
+      "WorldLedgerState.hypothesis_uid_table",
+      "WorldLedgerState.native_track_uid_table"
+    ],
+    "archive": [
+      "WorldLedgerState.retired_generation_count",
+      "WorldLedgerState.slot_reuse_count",
+      "WorldLedgerState.retired_entities"
+    ],
+    "association_capacity_identity": "EvidenceLineageRecord.source_agent_uid with exact leaf-agent-set fallback and conservative unresolved group",
+    "association_capacity_policy": "authenticated-source-grouped-real-column-capacity-v1",
+    "context": "WorldLedgerState.context_memory",
+    "generation_safe_reference_types": [
+      "WorldEntityReference",
+      "WorldHypothesisReference"
+    ],
+    "lifecycle_and_time": [
+      "WorldLedgerState.lifecycle",
+      "WorldLedgerState.last_update_time_seconds",
+      "WorldLedgerState.last_update_time_valid",
+      "WorldLedgerState.last_update_step",
+      "WorldLedgerState.age_steps",
+      "WorldLedgerState.step_index",
+      "WorldLedgerState.latest_time_seconds",
+      "WorldLedgerState.latest_time_valid",
+      "WorldLedgerState.latest_ordinal_index"
+    ],
+    "lineage": "WorldLedgerState.support_graph",
+    "reusable_free_state": [
+      "WorldLedgerState.slot_valid",
+      "WorldLedgerState.hypothesis_valid",
+      "WorldLedgerState.slot_generation"
+    ],
+    "sequence_global_deduplication": "WorldLedgerState.consumed_evidence_uids"
+  },
+  "memory_accounting": {
+    "active_state_bytes": "dense active tensor state only",
+    "archive_bytes": "immutable retired-generation history only",
+    "growth_semantics": "active neural state is bounded by M and K_h; lossless archive metadata may grow with sequence history and must not be described as constant-size",
+    "snapshot_bytes": "complete canonical serialized payload"
+  },
+  "required_state": [
+    "sequence/dataset/split identity",
+    "ledger frame and derivation",
+    "timestep/time identity",
+    "slot/hypothesis identities",
+    "typed belief tensors",
+    "source-support and update graph",
+    "evidence-consumption identities",
+    "typed context history/current index",
+    "slot generation and per-generation birth time identity",
+    "deterministic reusable/free dense-slot state",
+    "stable logical entity and hypothesis UIDs",
+    "immutable retired entity generations",
+    "retired generation count",
+    "slot reuse counter"
+  ],
+  "requires_world_ledger_interface": "0.1.2",
+  "rules": {
+    "archive": "RetiredWorldEntity records remain immutable, canonically ordered, queryable, and excluded from active neural tensors.",
+    "association_semantics": "The snapshot interface identity binds source-grouped hypothesis-column capacity even though the dense state tensor layout is unchanged.",
+    "canonical_bytes": "Decode followed by encode must reproduce identical bytes.",
+    "continuation": "Reloaded state is sufficient for deterministic same-sequence continuation without hidden Python state.",
+    "cross_version_resume": "v0.1.0 and v0.1.1 snapshots fail closed under v0.1.2; changing association semantics across a persisted recurrence is forbidden.",
+    "deduplication": "Sequence-global consumed evidence is restored unchanged across archive, reuse, snapshot, and continuation.",
+    "generation_safety": "Reload restores generation counters and stable UIDs exactly; a stale WorldEntityReference fails rather than resolving to a recycled occupant.",
+    "paths": "Machine-specific absolute filesystem paths are forbidden; canonical provenance references use stable repository-relative POSIX paths or path-independent canonical source identities.",
+    "versioning": "v0.1.2 supersedes Snapshot v0.1.1 for source-grouped cooperative association and binds World Ledger v0.1.2 to Model Input v1.1.0."
+  },
+  "snapshot_version": "0.1.2",
+  "title": "GeoProof-V2X World Ledger Snapshot v0.1.2",
+  "type": "object"
+}

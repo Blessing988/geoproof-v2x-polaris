@@ -1,0 +1,18 @@
+{
+  "schema_version": "geoproof.m2fa_full_training.v0.1",
+  "plan_raw_sha256": "c6014f04e555625584b2e250b797c75ef4392dd09a312dab92ac67a05463d81a",
+  "plan_sha256": "f296d558fb63f9c017304fee7dddd314c767d18783ba7b4e25efdd74ba54cefc",
+  "component_schedule_sha256": "11dc8032fdef50bf62ed7362ed75f8531b845b00276cf9f292cbfb8e03e80b09",
+  "world_size": 24,
+  "rank_local_batch_size": 2,
+  "sequential_singleton_microbatches": 2,
+  "gradient_accumulation_steps": 1,
+  "nominal_global_batch_capacity": 48,
+  "precision": "bf16",
+  "optimizer_steps": 100000,
+  "warmup_steps": 1000,
+  "recovery_checkpoint_interval": 250,
+  "lightweight_validation_interval": 250,
+  "full_validation_interval": 1000,
+  "validation_runs_in_training_allocation": false
+}

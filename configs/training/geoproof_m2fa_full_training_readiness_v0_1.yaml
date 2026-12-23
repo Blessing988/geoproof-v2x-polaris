@@ -1,0 +1,186 @@
+{
+  "schema_version": "geoproof.m2fa_full_training_readiness.v0.1",
+  "profile_version": "0.1.0",
+  "profile_id": "geoproof-m2fa-full-training-readiness-v0.1",
+  "status": "owner_requested_preparation_no_training_authorization",
+  "scope": "systems_scaling_validation_checkpoint_validation_and_medium_pilot_planning_only",
+  "accepted_diagnostic_evidence": {
+    "checkpoint_screen_job_id": "8841115.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "checkpoint_screen_commit_sha": "35df8d3d63e35a1ef1d5a2f2c9846dc92f9ccbae",
+    "checkpoint_screen_report_sha256": "099384041ebe440e4634c70751aeab2fe0168b63badf4c760938986decb00f1e",
+    "checkpoint_screen_log_sha256": "14ba665b3a963d858da50ac1206cfe48f1f4805fce7816f1b4f4f0c4cdfa51a0",
+    "checkpoint_screen_artifact_manifest_sha256": "5b2abc364e31fb43458549b49525b19051deb1c2db12cc880e9fa7c5a3977c3b",
+    "outcome": "pass",
+    "screened_checkpoint_steps": [100, 140, 180, 220, 240],
+    "selected_diagnostic_checkpoint_steps": [220, 180],
+    "selected_checkpoints_are_full_training_initializers": false,
+    "generalization_established": false
+  },
+  "scientific_boundary": {
+    "architecture_changed": false,
+    "objective_recipe_changed": false,
+    "dataset_mixture_changed": false,
+    "raw_dataset_mutation_allowed": false,
+    "full_training_authorized": false,
+    "deep_ood_evaluation_authorized": false,
+    "purpose": "measure_the_real_training_system_before_freezing_the_medium_and_full_training_recipes"
+  },
+  "planning_census": {
+    "source": "accepted_m2e1_production_catalog_census",
+    "canonical_rows": 172739,
+    "persistence_streams": 132992,
+    "rows_are_not_declared_to_be_one_statistically_independent_epoch": true,
+    "fresh_full_recipe_sample_census_required": true
+  },
+  "scaling_measurement": {
+    "policy_id": "m2fa-real-workload-warmup1-measured5-v1",
+    "warmup_optimizer_steps": 1,
+    "measured_optimizer_steps": 5,
+    "checkpoint_during_timed_window": false,
+    "full_m2fa_forward_backward_optimizer_required": true,
+    "same_ordered_sample_uids_across_equivalent_global_batch_candidates": true,
+    "separate_authenticated_checkpoint_timing_required": true,
+    "separate_restartable_finalization_timing_required": true,
+    "candidates": [
+      {
+        "candidate_id": "w24-b1-ga1",
+        "aurora_nodes": 2,
+        "world_size": 24,
+        "ranks_per_node": 12,
+        "rank_local_microbatch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "nominal_global_batch_capacity": 24,
+        "role": "real_workload_baseline"
+      },
+      {
+        "candidate_id": "w24-b2-ga1",
+        "aurora_nodes": 2,
+        "world_size": 24,
+        "ranks_per_node": 12,
+        "rank_local_microbatch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "nominal_global_batch_capacity": 48,
+        "role": "preferred_two_node_memory_candidate"
+      },
+      {
+        "candidate_id": "w24-b1-ga2",
+        "aurora_nodes": 2,
+        "world_size": 24,
+        "ranks_per_node": 12,
+        "rank_local_microbatch_size": 1,
+        "gradient_accumulation_steps": 2,
+        "nominal_global_batch_capacity": 48,
+        "role": "accumulation_equivalence_and_memory_candidate"
+      },
+      {
+        "candidate_id": "w48-b1-ga1",
+        "aurora_nodes": 4,
+        "world_size": 48,
+        "ranks_per_node": 12,
+        "rank_local_microbatch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "nominal_global_batch_capacity": 48,
+        "role": "four_node_strong_scaling_candidate"
+      },
+      {
+        "candidate_id": "w48-b2-ga1",
+        "aurora_nodes": 4,
+        "world_size": 48,
+        "ranks_per_node": 12,
+        "rank_local_microbatch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "nominal_global_batch_capacity": 96,
+        "role": "four_node_scaled_batch_candidate"
+      }
+    ],
+    "required_measurements": [
+      "maximum_rank_end_to_end_step_seconds",
+      "samples_per_second",
+      "samples_per_second_per_node",
+      "maximum_xpu_peak_allocated_bytes",
+      "maximum_host_peak_rss_bytes",
+      "input_wait_seconds",
+      "forward_seconds",
+      "backward_seconds",
+      "optimizer_seconds",
+      "collective_seconds",
+      "checkpoint_seconds",
+      "finalization_seconds"
+    ],
+    "promotion_gates": {
+      "finite_losses_and_gradients": true,
+      "exact_sample_accounting": true,
+      "replicated_state_consensus": true,
+      "world_ledger_and_ownership_consistency": true,
+      "minimum_xpu_memory_headroom_fraction": 0.15,
+      "checkpoint_resume_equivalence_required": true,
+      "maximum_candidate_selected_by_average_throughput_alone": false,
+      "seven_day_segment_projection_required": true
+    }
+  },
+  "validation_policy": {
+    "policy_id": "m2fa-separate-read-only-validation-v1",
+    "training_split_may_not_select_checkpoints": true,
+    "validation_split_disjoint_at_sequence_route_site_and_time_where_available": true,
+    "test_and_deep_ood_splits_untouched_until_recipe_freeze": true,
+    "candidate_validation_intervals_optimizer_steps": [250, 500, 1000],
+    "selected_interval_requires_measured_validation_cost": true,
+    "validation_runs_as_separate_restartable_read_only_stage": true,
+    "checkpoint_selection_policy": "integrity_then_worst_group_reliability_then_mean_validation_metric_v1",
+    "validation_loss_only_selection_allowed": false,
+    "required_metric_families": [
+      "per_objective_validation_losses",
+      "objectness_ap_auroc_brier_nll_ece",
+      "semantic_accuracy_and_calibration",
+      "tracking_and_forecasting_when_eligible",
+      "worst_dataset_component_modality_metrics",
+      "cooperative_harm_rate",
+      "risk_coverage"
+    ]
+  },
+  "checkpoint_retention": {
+    "policy_id": "rolling_recovery_two_plus_best_plus_last-v1",
+    "rolling_recovery_generations": 2,
+    "retained_best_model_checkpoints": 1,
+    "retained_terminal_last_model_checkpoints": 1,
+    "periodic_archival_model_checkpoints": 0,
+    "recovery_checkpoint_is_a_scientific_best_checkpoint": false,
+    "best_checkpoint_must_have_authenticated_validation_evidence": true,
+    "successor_must_be_authenticated_before_reclaiming_older_recovery_generation": true,
+    "active_or_only_recovery_generation_may_be_deleted": false,
+    "best_or_last_checkpoint_may_be_overwritten": false,
+    "optimizer_scheduler_rng_sampler_ownership_and_world_ledger_required_for_recovery": true
+  },
+  "finalization": {
+    "policy_id": "restartable-read-only-rank-progress-v1",
+    "separate_from_training_allocation": true,
+    "read_only": true,
+    "restartable_from_completed_rank_evidence": true,
+    "idempotent": true,
+    "training_reexecution_allowed": false,
+    "checkpoint_payload_mutation_allowed": false,
+    "rank_level_health_saved_during_checkpoint_publication": true,
+    "actual_last_checkpoint_to_report_rehearsal_required": true
+  },
+  "medium_scale_pilot": {
+    "authorized": false,
+    "fresh_lineage_required": true,
+    "minimum_optimizer_steps": 2000,
+    "maximum_optimizer_steps": 5000,
+    "exact_optimizer_steps_selected_after_scaling_and_sample_census": true,
+    "minimum_validation_events": 5,
+    "minimum_authenticated_resume_boundaries": 2,
+    "full_schedule_shape_exercised": true,
+    "best_and_last_checkpoint_publication_required": true,
+    "full_deep_ood_evaluation": false,
+    "small_ood_sentinel_for_regression_only": true
+  },
+  "decision_gates": {
+    "scaling_candidate_selected": false,
+    "gradient_accumulation_qualified": false,
+    "validation_interval_selected": false,
+    "sample_budget_and_scheduler_refrozen": false,
+    "medium_scale_pilot_authorized": false,
+    "full_training_authorized": false
+  }
+}

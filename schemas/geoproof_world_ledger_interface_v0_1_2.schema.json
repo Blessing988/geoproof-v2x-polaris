@@ -1,0 +1,466 @@
+{
+  "$id": "urn:geoproof-v2x:world-ledger:0.1.2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "codes": {
+    "assignment_route": {
+      "context_only": 5,
+      "duplicate_suppressed": 4,
+      "existing_hypothesis": 1,
+      "new_birth": 2,
+      "unmatched_dustbin": 3
+    },
+    "candidate_relation": {
+      "camera_constrains_cartesian": 3,
+      "cartesian_compatible": 1,
+      "cartesian_conflict": 2,
+      "frustum_compatible": 4,
+      "trajectory_native_identity": 5
+    },
+    "candidate_strategy": {
+      "all_type_compatible": 1,
+      "geometry_time_gated": 2,
+      "geometry_time_uncertainty_gated": 3,
+      "typed_sparse": 4
+    },
+    "conflict_state": {
+      "compatible_multi_source": 1,
+      "merged_compatible": 4,
+      "none": 0,
+      "split_alternative": 3,
+      "unresolved": 2
+    },
+    "context_kind": {
+      "map": 1,
+      "traffic_signal": 2,
+      "trajectory_scene_summary": 3
+    },
+    "evidence_origin": {
+      "sensor_observation": 1,
+      "trajectory_native": 2
+    },
+    "geometry_kind": {
+      "camera_frustum": 1,
+      "cartesian_region": 2,
+      "map_spatial_region": 5,
+      "nonmetric_unresolved": 4,
+      "reference_only_context": 7,
+      "signal_point": 6,
+      "trajectory_point_state": 3
+    },
+    "ledger_frame_source": {
+      "authoritative_global": "authoritative_global",
+      "authoritative_sequence_local": "authoritative_sequence_local_global",
+      "canonical_graph_stable": "canonical_transform_graph_stable",
+      "derived_scene_local_anchor": "derived_scene_local_anchor",
+      "trajectory_native": "trajectory_native"
+    },
+    "lifecycle": {
+      "active": 2,
+      "dormant": 4,
+      "new": 1,
+      "temporarily_unobserved": 3,
+      "terminated": 5
+    },
+    "motion_origin": {
+      "derived_finite_difference": 3,
+      "learned_model": 2,
+      "source_published": 1,
+      "unknown": 0
+    },
+    "motion_time_basis": {
+      "ordinal_steps": 2,
+      "precise_seconds": 1,
+      "unknown": 0
+    },
+    "uncertainty_kind": {
+      "camera_ray_depth": 1,
+      "cartesian_model_covariance": 2,
+      "nonmetric": 4,
+      "trajectory_state_2p5d": 3
+    },
+    "update_event": {
+      "birth": 1,
+      "context_update": 8,
+      "dormant": 6,
+      "merge": 4,
+      "missed": 5,
+      "split": 3,
+      "terminated": 7,
+      "update": 2
+    }
+  },
+  "compatibility_revision": {
+    "association_semantics_changed": true,
+    "checkpoint_resume_compatible": false,
+    "dataset_contract_changed": false,
+    "distributed_checkpoint_identity_changed": true,
+    "downstream_compatibility_basis": "WorldLedgerState fields and tensor layout are unchanged; task heads and objectives consume the resulting state, while the complete M2E.1 scientific ladder must be rerun under the new association and snapshot identities",
+    "historical_schema_repository_relative_path": "schemas/geoproof_world_ledger_interface_v0_1_1.schema.json",
+    "m2a_interface_changed": false,
+    "m2b_interface_changed": false,
+    "model_input_change_scope": {
+      "from_version": "1.0.2",
+      "role": "post-M2E.1 camera-geometry-qualified input boundary",
+      "to_version": "1.1.0"
+    },
+    "objective_registry_interface_changed": false,
+    "reason": "source-grouped real-hypothesis transport capacity permits many-agent-to-one cooperative fusion without weakening same-source competition or strict world-slot capacity",
+    "state_tensor_layout_changed": false,
+    "supersedes_world_ledger_interface": "0.1.1",
+    "task_head_interface_changed": false
+  },
+  "defaults": {
+    "D_w": 512,
+    "K_h": 3,
+    "M": 512,
+    "association_capacity_policy": "authenticated-source-grouped-real-column-capacity-v1",
+    "association_normalization_dtype": "float32",
+    "candidate_strategy": "TYPED_SPARSE",
+    "hypothesis_capacity_study": [
+      1,
+      3,
+      5
+    ],
+    "semantic_dim": 256,
+    "sinkhorn_iterations": 64,
+    "sinkhorn_temperature": 0.2,
+    "slot_capacity_study": [
+      128,
+      256,
+      512
+    ]
+  },
+  "interface_version": "0.1.2",
+  "interfaces": {
+    "AlignedEvidenceSet": {
+      "geometry": [
+        "original_geometry",
+        "ledger_geometry",
+        "transform_valid"
+      ],
+      "learned": [
+        "embeddings",
+        "semantic",
+        "evidence_strength"
+      ],
+      "lineage": "one exact EvidenceLineageRecord per aligned M2B token",
+      "time": [
+        "source_time_kind",
+        "source_time_index",
+        "source_time_seconds",
+        "ledger_time_seconds",
+        "signed_time_offset_seconds",
+        "precise_offset_valid",
+        "evidence_age_steps"
+      ],
+      "uncertainty": [
+        "source_physical_known",
+        "original_source_parameters",
+        "ledger_source_parameters",
+        "original_learned_parameters",
+        "ledger_learned_parameters",
+        "alignment_covariance",
+        "alignment_covariance_known"
+      ]
+    },
+    "AssociationResult": {
+      "capacity_group_identity": {
+        "fallback": "exact sorted nonempty LeafSourceLineage.agent_id set when the M2B root has no source_agent_uid",
+        "forbidden_inputs": [
+          "dataset_id",
+          "adapter_id",
+          "component_id",
+          "sensor brand or dataset-specific branch"
+        ],
+        "primary": "EvidenceLineageRecord.source_agent_uid",
+        "unresolved": "all evidence with no authenticated root or leaf agent identity shares one conservative unresolved group"
+      },
+      "column_behavior": "for each authenticated source group and existing hypothesis, real-column mass <= 1; independent groups may jointly support one hypothesis; slack is unbounded",
+      "diagnostics": [
+        "learned_logit",
+        "assignment_weight",
+        "selected_route",
+        "candidate_construction_latency",
+        "association_scoring_latency",
+        "sinkhorn_assignment_latency",
+        "real_column_capacity_group_index",
+        "real_column_capacity_group_table"
+      ],
+      "slack": [
+        "new_birth",
+        "unmatched_dustbin"
+      ],
+      "transport": "rectangular source-grouped unbalanced FP32 Sinkhorn"
+    },
+    "CandidateGraph": {
+      "diagnostics": [
+        "candidate_relation",
+        "deterministic_cost",
+        "geometry_distance",
+        "time_delta_seconds"
+      ],
+      "inputs": [
+        "typed geometry",
+        "time",
+        "uncertainty",
+        "modality/type"
+      ],
+      "storage": "CSR evidence rows to persistent-hypothesis identities"
+    },
+    "LedgerSampleDescriptor": {
+      "frame": [
+        "ledger_frame_id",
+        "ledger_frame_source",
+        "ledger_frame_valid",
+        "frame_derivation",
+        "transforms"
+      ],
+      "identity": [
+        "sample_uid",
+        "sequence_uid",
+        "dataset_id",
+        "split"
+      ],
+      "transform_lineage": [
+        "scene_uid",
+        "time_index",
+        "source_frame_id",
+        "canonical_source_frame_id",
+        "target_frame_id",
+        "transform_4x4",
+        "covariance_6x6",
+        "covariance_known",
+        "edge_ids",
+        "derivation"
+      ]
+    },
+    "RetiredWorldEntity": {
+      "hypotheses": "complete immutable RetiredWorldHypothesis tuple",
+      "identity": [
+        "entity_uid",
+        "dense_slot_index",
+        "slot_generation",
+        "sequence_uid"
+      ],
+      "lifecycle": [
+        "birth_step",
+        "birth_time_seconds",
+        "birth_time_valid",
+        "termination_step",
+        "termination_time_seconds",
+        "termination_time_valid",
+        "final_lifecycle"
+      ],
+      "lineage": [
+        "supporting_evidence_uids",
+        "source_agent_uids",
+        "supporting_modality_mask",
+        "update_event_uids"
+      ],
+      "ordering": "canonical retirement order; ties use ascending dense slot then generation and stable entity UID"
+    },
+    "RetiredWorldHypothesis": {
+      "final_state": [
+        "final_lifecycle",
+        "belief_logit",
+        "semantic_belief",
+        "geometry_kind",
+        "geometry_parameters",
+        "geometry_parameter_valid",
+        "uncertainty_kind",
+        "model_uncertainty_parameters",
+        "model_uncertainty_parameter_valid",
+        "model_covariance",
+        "model_covariance_valid",
+        "source_physical_covariance",
+        "source_physical_covariance_known",
+        "motion",
+        "motion_valid",
+        "motion_origin",
+        "motion_time_basis",
+        "last_update_step",
+        "last_update_time_seconds",
+        "last_update_time_valid"
+      ],
+      "identity": [
+        "hypothesis_uid",
+        "native_track_uid"
+      ],
+      "lineage": [
+        "supporting_evidence_uids",
+        "source_agent_uids",
+        "supporting_modality_mask",
+        "update_event_uids"
+      ],
+      "storage": "immutable compact values and stable provenance identities only; no live dense tensor or autograd graph"
+    },
+    "WorldEntityReference": {
+      "durability": "long-lived reference; entity UID and generation must both match the current dense-row occupant",
+      "fields": [
+        "entity_uid",
+        "dense_slot_index",
+        "slot_generation"
+      ],
+      "validation": "fail closed on an invalid slot, free slot, stale generation, or logical-entity UID mismatch"
+    },
+    "WorldHypothesisReference": {
+      "durability": "long-lived hypothesis reference qualified by both stable logical UIDs and the exact dense-row generation",
+      "fields": [
+        "entity_uid",
+        "hypothesis_uid",
+        "dense_slot_index",
+        "local_hypothesis_index",
+        "slot_generation"
+      ],
+      "validation": "fail closed on an invalid slot/local index, free slot, stale generation, entity UID mismatch, or hypothesis UID mismatch"
+    },
+    "WorldLedgerState": {
+      "belief": [
+        "belief_logits",
+        "semantic",
+        "geometry",
+        "uncertainty_kind",
+        "motion",
+        "lifecycle",
+        "conflict_state"
+      ],
+      "context": "typed WorldContextMemory separate from dynamic entity slots",
+      "identity": [
+        "sequence_uid",
+        "ledger_frame_id",
+        "slot_uid_table",
+        "hypothesis_uid_table",
+        "slot_generation",
+        "slot_birth_step",
+        "slot_birth_time_seconds",
+        "slot_birth_time_valid"
+      ],
+      "lifecycle_storage": {
+        "retired_entities": "immutable compact RetiredWorldEntity records ordered by retirement event",
+        "retired_generation_count": "nonnegative sequence-scoped count exactly equal to len(retired_entities)",
+        "reusable_free_state": "slot_valid=false and every hypothesis_valid=false after the complete logical entity is terminated, archived, and slot-local state is reset",
+        "slot_birth_step": "int64 [M]; reset and rewritten for each allocated generation",
+        "slot_birth_time_seconds": "float64 [M] storage paired with slot_birth_time_valid",
+        "slot_birth_time_valid": "bool [M]",
+        "slot_generation": "int64 [M]; generation 0 is the initial allocation generation, the counter increments after every archive, and its nonnegative value is retained while the dense row is free",
+        "slot_reuse_count": "nonnegative sequence-scoped count incremented only when a free dense row whose generation is greater than zero receives a new birth"
+      },
+      "persistence": [
+        "last_update_time_seconds",
+        "last_update_step",
+        "age_steps",
+        "consumed_evidence_uids",
+        "retired_generation_count",
+        "slot_reuse_count",
+        "retired_entities"
+      ],
+      "shape": {
+        "embeddings": [
+          "M",
+          "K_h",
+          "D_w"
+        ],
+        "geometry.parameters": [
+          "M",
+          "K_h",
+          "16"
+        ],
+        "hypothesis_valid": [
+          "M",
+          "K_h"
+        ],
+        "model_covariance": [
+          "M",
+          "K_h",
+          "3",
+          "3"
+        ],
+        "model_uncertainty_parameters": [
+          "M",
+          "K_h",
+          "12"
+        ],
+        "motion": [
+          "M",
+          "K_h",
+          "3"
+        ],
+        "slot_birth_step": [
+          "M"
+        ],
+        "slot_birth_time_seconds": [
+          "M"
+        ],
+        "slot_birth_time_valid": [
+          "M"
+        ],
+        "slot_generation": [
+          "M"
+        ],
+        "slot_valid": [
+          "M"
+        ]
+      },
+      "structural_support": [
+        "support_count",
+        "supporting_agent_count",
+        "supporting_modality_mask",
+        "temporal_support_span_seconds",
+        "support_graph"
+      ]
+    }
+  },
+  "normative_rules": {
+    "archive_before_reuse": "The complete retiring generation and its evidence/update lineage is serialized as an immutable RetiredWorldEntity before slot reset or reuse.",
+    "archive_traceability": "Retired entity and hypothesis records resolve by update_event_uids and supporting_evidence_uids through the retained WorldSupportGraph and EvidenceLineageRecord route to M2B, M2A, canonical source, and raw artifact provenance without storing execution-machine paths.",
+    "archived_inactive": "Retired generations are queryable historical provenance but are never association candidates, neural world-state participants, update targets, or implicit resurrection targets.",
+    "association_capacity": "One authenticated source group contributes at most unit transport mass to each existing hypothesis per update. Distinct agents may jointly update that hypothesis, matching cooperative fusion semantics.",
+    "association_inputs": "Physical association uses aligned M2B embeddings/geometry/time/type/uncertainty/source descriptors, never annotation object or track identities.",
+    "birth": "Every public birth has at least one authoritative M2B support edge; learned empty queries cannot become entities.",
+    "camera": "Camera evidence remains frustum/ray typed until metric evidence supports a Cartesian belief.",
+    "capacity_non_solution": "World-slot capacity M remains 512 and strict. This revision neither raises M nor skips, truncates, substitutes, or migrates evidence.",
+    "checkpoint_boundary": "A v0.1.1 checkpoint cannot resume under v0.1.2 association semantics; the interface and snapshot identities must differ and fail closed.",
+    "complete_reset": "Reuse clears every current-occupant UID, slot- and hypothesis-local tensor, lifecycle, support, conflict, timing, uncertainty, motion, lineage pointer, cache, and autograd reference before a new generation is born; only the monotonic slot-generation counter is retained.",
+    "conflict": "Incompatible evidence splits, births separately, or remains unresolved; it is not blindly averaged.",
+    "context": "Map and signal evidence never occupies ordinary dynamic entity slots.",
+    "dataset_neutrality": "Capacity grouping is derived only from authenticated M2C lineage and must not branch on dataset, adapter, cooperative mode, or modality.",
+    "deduplication": "Sequence-global consumed_evidence_uids survive slot retirement and reuse; overlapping windows cannot recreate evidence as a false birth.",
+    "deterministic_reuse": "Canonical birth-component order is allocated to eligible free rows in ascending dense-slot order, independent of agent/evidence/filesystem order.",
+    "device": "Portable PyTorch only; association uses native-device FP32 normalization, 3x3 covariance validation uses the equivalent symmetric Sylvester criterion, and covariance rotation uses analytic 2x2/3x3 Cholesky scalar tensor operations without backend host-fallback or CUDA-only APIs.",
+    "frame": "No public ledger without an exact stable canonical-derived frame route; receiver designation is not a persistent frame.",
+    "generation_reuse": "A dense slot is reusable only after every hypothesis of its complete logical entity is fully terminated; active, temporarily unobserved, dormant, partially terminated, and unresolved entities are never recycled.",
+    "gradient_boundary": "Retired generations retain no live tensor view or autograd graph; a new generation cannot receive numerical or gradient influence from the prior dense-row occupant.",
+    "hypothesis_identity": "Every hypothesis UID is generation safe and cannot collide with a hypothesis later stored at the same dense slot/local coordinates.",
+    "identity": "Dense array position is reusable storage only. Stable sequence-scoped logical entity and hypothesis UIDs plus monotonic slot generation prevent ABA identity collisions.",
+    "overflow": "M=512 remains a strict bound on simultaneously retained nonterminated logical entities. Reuse is not eviction; genuine active-state overflow fails closed and entities are never terminated early to create capacity.",
+    "same_source_competition": "Rows from the same authenticated source group retain one-to-one competition for each existing hypothesis and cannot multiply support by emitting duplicate or fragmented evidence.",
+    "scope": "No VLM, language claim, physical/causal verifier, resurrection/re-ID mechanism, or large-scale pretraining campaign is part of v0.1.2.",
+    "terminology": "belief_logit, existence score, and assignment weight are uncalibrated model quantities.",
+    "trajectory_exception": "Published TFD native track identity is allowed only for the trajectory_native route and hard-constrains continuation away from different published track identities.",
+    "uncertainty": "Learned model uncertainty and source physical covariance remain non-interchangeable; unknown physical covariance remains unknown.",
+    "unresolved_source_capacity": "Evidence without authenticated root or leaf agent identity is never granted independent capacity; it shares one conservative group.",
+    "untransformable_evidence": "Evidence lacking a valid ledger transform retains its exact original geometry/frame and lineage, exposes transform_valid=false plus NONMETRIC_UNRESOLVED ledger geometry, and is eligible only for unmatched_dustbin, never public birth."
+  },
+  "reference_lifetimes": {
+    "durable": "Persist stable entity/hypothesis UIDs, a validated WorldEntityReference, or a validated WorldHypothesisReference; a bare dense slot or local hypothesis index is never an identity.",
+    "ephemeral_scope": "valid only against the exact immutable state used to construct the same association or supervision operation; never cache across recycle",
+    "ephemeral_step_local": [
+      "CandidateGraph.hypothesis_slot_index",
+      "CandidateGraph.hypothesis_local_index",
+      "CandidateGraph.candidate_hypothesis_index",
+      "AssociationResult.selected_hypothesis_index",
+      "SupervisionMatches.slot_index",
+      "SupervisionMatches.hypothesis_index"
+    ],
+    "stale_reference_behavior": "fail_closed_generation_or_uid_mismatch"
+  },
+  "requires": {
+    "canonical_ledger_sample_descriptor": true,
+    "composed_evidence_interface_version": "0.1.0",
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.1.0"
+  },
+  "title": "GeoProof-V2X World Ledger Interface v0.1.2",
+  "type": "object"
+}

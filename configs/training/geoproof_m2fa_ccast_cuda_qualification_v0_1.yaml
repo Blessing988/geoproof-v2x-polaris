@@ -1,0 +1,67 @@
+{
+  "schema_version": "geoproof.m2fa_ccast_cuda_qualification.v0.1",
+  "status": "qualification_only_not_full_training_authorization",
+  "source_repository_identity": {
+    "commit": "876c80c3c3cbf63a0c819ff6a132adef1c6a1a7c",
+    "tree": "459571a72ba8322113a661f1616e70ed7643ffcf",
+    "parent": "bf63a8ec544ba18618761195d50306429eb53166",
+    "bundle_sha256": "be4a06fa6b92bfa3c51df363e42c398259edd88d3a3763aa15e9bd4bac717544"
+  },
+  "execution_identity": {
+    "cluster": "ndsu_ccast",
+    "scheduler": "pbs",
+    "backend": "nccl",
+    "device_type": "cuda",
+    "launcher_policy_id": "pbs_torchrun_one_process_per_cuda_device_v1",
+    "precision": "bf16_with_fp32_sensitive_islands"
+  },
+  "paths": {
+    "project_root": "/mmfs1/scratch/blessing.agyeikyem/GeoProof-V2X",
+    "dataset_root": "/mmfs1/scratch/blessing.agyeikyem/CoVLA/datasets"
+  },
+  "dataset_policy": {
+    "raw_dataset_mutation_allowed": false,
+    "copy_required": false,
+    "metadata_audit_required": true,
+    "baseline": "metadata/dataset_summary.json"
+  },
+  "resource_profiles": {
+    "h100_w2_b1_ga12": {
+      "world_size": 2,
+      "h100_count": 2,
+      "rank_local_batch_size": 1,
+      "gradient_accumulation_steps": 12,
+      "nominal_global_batch_capacity": 24
+    },
+    "h100_w4_b1_ga6": {
+      "world_size": 4,
+      "h100_count": 4,
+      "rank_local_batch_size": 1,
+      "gradient_accumulation_steps": 6,
+      "nominal_global_batch_capacity": 24
+    }
+  },
+  "lineage_policy": {
+    "aurora_step_250_exact_resume_allowed": false,
+    "reason": "world_size_backend_device_and_rng_topology_change",
+    "model_weight_transfer_may_be_qualified_separately": true,
+    "optimizer_scheduler_rng_exact_continuation_allowed": false,
+    "new_independent_run_id_required": true,
+    "new_checkpoint_root_required": true
+  },
+  "qualification_gates": [
+    "authenticated_project_checkout",
+    "python_3_11_or_newer",
+    "torch_2_6_or_newer_with_cuda_and_nccl",
+    "dataset_metadata_audit_without_raw_mutation",
+    "two_rank_h100_cuda_nccl_ddp_bf16_canary",
+    "four_rank_h100_canary_before_four_gpu_training",
+    "bounded_representative_training_validation_before_full_training"
+  ],
+  "queue_policy": {
+    "preferred_queue": "gpus",
+    "preemptible_queue_allowed": true,
+    "preemptible_requires_frequent_authenticated_checkpoints": true,
+    "automatic_job_submission_allowed": false
+  }
+}

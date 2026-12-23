@@ -1,0 +1,82 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "geoproof-tumtraf-literal-slash-p-native-object-key-nullable-identity-v1",
+  "policy_id": "geoproof-tumtraf-literal-slash-p-native-object-key-nullable-identity-v1",
+  "implementation_version": "1.0.0",
+  "status": "owner_approved",
+  "dataset_id": "TUMTraf-V2X",
+  "release_id": "R4",
+  "variant": "full_raw_openlabel",
+  "adapter_id": "geoproof.adapters.tumtraf_v2x.TUMTrafV2XAdapter",
+  "minimum_adapter_version": "1.1.0",
+  "raw_dataset_mutation": false,
+  "selector": {
+    "native_object_map_key_exact_lexeme": "/p",
+    "dataset_root_relative_source_artifact": "train/labels_point_clouds/s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered/1688626665_840824028_s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered.json",
+    "raw_file_sha256": "83e869de87ef27563abba1130cdb75c988529c2be6c76fbaeb412de9cd40057d",
+    "openlabel_frame_key": "28",
+    "json_member_location_rfc6901_uri_fragment": "#/openlabel/frames/28/objects/~1p",
+    "native_class": "TRAILER",
+    "native_name": "TRAILER_/p"
+  },
+  "canonical_action": {
+    "dataset_object_id": null,
+    "track_id": null,
+    "source_annotation_id": null,
+    "retain_detection_geometry": true,
+    "retain_semantic_class": true,
+    "canonical_bookkeeping_uid": {
+      "native": false,
+      "scope": "scene-local",
+      "persistent": false,
+      "is_track_id": false,
+      "is_dataset_object_id": false,
+      "derivation_inputs": [
+        "dataset/release/variant identity",
+        "scene UID",
+        "dataset-root-relative source artifact",
+        "complete raw-file SHA-256",
+        "RFC 6901 URI-fragment JSON Pointer",
+        "exact raw native object-map key lexeme"
+      ],
+      "opaque_addressing_semantics": "scene UID, source-artifact and member-pointer strings are hashed opaquely; embedded timestamp-looking lexemes are not parsed and no chronological or neighboring-time relation is used",
+      "forbidden_derivation_inputs": [
+        "decoded identity inferred from the literal /p native key lexeme",
+        "native name TRAILER_/p",
+        "geometry or cuboid values",
+        "parsed timestamp values, neighboring-frame time relations or chronology",
+        "native class TRAILER",
+        "LiDAR support, point count or appearance",
+        "model prediction"
+      ]
+    }
+  },
+  "provenance_requirements": [
+    "exact raw key lexeme /p",
+    "dataset-root-relative source artifact",
+    "complete raw-file SHA-256",
+    "OpenLABEL frame key 28",
+    "RFC 6901 URI-fragment JSON Pointer",
+    "complete native object member including class, name, cuboid, support and attributes",
+    "policy ID and implementation version"
+  ],
+  "supervision_semantics": {
+    "detection_and_semantic": "retained when independently valid",
+    "tracking_identity_and_persistence": "masked for this row only",
+    "bookkeeping_uid_promotion_to_native_identity": false
+  },
+  "fail_closed": [
+    "any other literal /p occurrence",
+    "source artifact, SHA-256, frame, member, class or name mismatch",
+    "any other slash-containing object-map key",
+    "any future nonconforming object-map key not separately owner approved"
+  ],
+  "discovery_evidence": {
+    "matching_rows": 1,
+    "matching_native_names": 1,
+    "native_class": "TRAILER",
+    "native_num_points": 64,
+    "native_score": -1,
+    "cuboid_valid": true
+  }
+}

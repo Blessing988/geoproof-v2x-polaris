@@ -1,0 +1,53 @@
+"""Dependency-light visual quality-assurance helpers."""
+
+from geoproof.visualization.checkpoint_evaluation import (
+    ASSOCIATION_COLOR,
+    EvaluationCameraView,
+    EvaluationPath,
+    FORECAST_COLORS,
+    HISTORY_COLOR,
+    PREDICTION_COLOR,
+    RENDERER_ID,
+    TARGET_COLOR,
+    render_checkpoint_evaluation_dashboard,
+)
+from geoproof.visualization.projection import (
+    BOX_EDGE_INDICES,
+    Box3DOverlay,
+    CameraOriginBoxContainment,
+    PointProjection,
+    ProjectedBox,
+    box_corners_3d,
+    camera_origin_box_containment,
+    class_color,
+    clip_segment_to_viewport,
+    project_box_3d,
+    project_points_to_image,
+    render_bev_overlay,
+    render_camera_overlay,
+)
+
+__all__ = [
+    "ASSOCIATION_COLOR",
+    "BOX_EDGE_INDICES",
+    "Box3DOverlay",
+    "CameraOriginBoxContainment",
+    "EvaluationCameraView",
+    "EvaluationPath",
+    "FORECAST_COLORS",
+    "HISTORY_COLOR",
+    "PointProjection",
+    "PREDICTION_COLOR",
+    "ProjectedBox",
+    "RENDERER_ID",
+    "TARGET_COLOR",
+    "box_corners_3d",
+    "camera_origin_box_containment",
+    "class_color",
+    "clip_segment_to_viewport",
+    "project_box_3d",
+    "project_points_to_image",
+    "render_bev_overlay",
+    "render_camera_overlay",
+    "render_checkpoint_evaluation_dashboard",
+]

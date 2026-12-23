@@ -1,0 +1,175 @@
+{
+  "policy_version": "0.1.0",
+  "policy_id": "geoproof-camera-training-eligibility-v0.1",
+  "model_input_interface_version": "1.1.0",
+  "preprocessing_policy_id": "geoproof-camera-rgb-letterbox-v1+camera-eligibility-v0.1",
+  "default_action": "reject_unlisted_component",
+  "qa_evidence": {
+    "aurora_job_id": "8766615.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "source_git_commit": "b1c9cb6f46d34d59a16a99fee0cdc9d28c517aad",
+    "closure_raw_sha256": "b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47",
+    "closure_semantic_sha256": "453a02f565c5da81f6aa3961b86dd663970d4b3d5ac5ab7779a3c183e9f156fd",
+    "component_count": 17,
+    "physical_sample_count": 112,
+    "trajectory_sample_count": 24,
+    "referenced_artifact_count": 1128,
+    "formal_physical_review_row_count": 1104,
+    "formal_physical_review_unreviewed_count": 1104,
+    "formal_review_disposition": "pending_per_artifact_signoff; representative owner inspection is not promoted to exhaustive formal review"
+  },
+  "components": [
+    {
+      "component_id": "v2xset_multimodal_train",
+      "camera_action": "include_pinhole_ready",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Authenticated OpenCOOD optical basis and ideal pinhole domain are eligible for the bounded camera-validation ladder; exhaustive formal per-artifact visual signoff remains pending."
+    },
+    {
+      "component_id": "opv2v_multimodal_train",
+      "camera_action": "include_pinhole_ready",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Authenticated OpenCOOD optical basis and ideal pinhole domain are eligible for the bounded camera-validation ladder; exhaustive formal per-artifact visual signoff remains pending."
+    },
+    {
+      "component_id": "v2v4real_lidar_train",
+      "camera_action": "require_no_camera",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "The frozen component is LiDAR-only."
+    },
+    {
+      "component_id": "v2x_real_vc_train",
+      "camera_action": "exclude_camera_preserve_lidar",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Native extrinsics are corrected, but released pixel-domain and distortion semantics remain unresolved."
+    },
+    {
+      "component_id": "v2x_real_ic_train",
+      "camera_action": "exclude_camera_preserve_lidar",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Native extrinsics are corrected, but released pixel-domain and distortion semantics remain unresolved."
+    },
+    {
+      "component_id": "v2x_real_v2v_train",
+      "camera_action": "exclude_camera_preserve_lidar",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Native extrinsics are corrected, but released pixel-domain and distortion semantics remain unresolved."
+    },
+    {
+      "component_id": "v2x_real_i2i_train",
+      "camera_action": "exclude_camera_preserve_lidar",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Native extrinsics are corrected, but released pixel-domain and distortion semantics remain unresolved."
+    },
+    {
+      "component_id": "dair_c_lidar_train",
+      "camera_action": "require_no_camera",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "The frozen component is LiDAR-only."
+    },
+    {
+      "component_id": "dair_c_camera_train",
+      "camera_action": "exclude_component",
+      "component_training_eligible": false,
+      "required_lidar_for_training": false,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Camera-only training is blocked until the released pixel domain, distortion, and projective calibration are accepted."
+    },
+    {
+      "component_id": "dair_c_multimodal_train",
+      "camera_action": "include_qa_accepted_dair_full_subset",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Use both DAIR-C vehicle and infrastructure cameras only in the bounded validation ladder. Proper-SE(3) views retain their released calibration; an authenticated non-SE(3) direct map is admitted only after exact K[A|t] factorization and reconstruction into an effective K and proper camera pose. Automated Aurora QA closure b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47 passes; exhaustive formal visual signoff remains pending."
+    },
+    {
+      "component_id": "dair_i_multimodal_train",
+      "camera_action": "include_qa_accepted_dair_full_subset",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Use the full DAIR-I camera route only in the bounded validation ladder. Its authenticated direct LiDAR-to-camera map is admitted only after exact K[A|t] factorization and reconstruction into an effective K and proper camera pose. Automated Aurora QA closure b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47 passes; exhaustive formal visual signoff remains pending."
+    },
+    {
+      "component_id": "dair_v_multimodal_train",
+      "camera_action": "include_qa_accepted_dair_full_subset",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "The proper-SE(3) vehicle camera is eligible only for the bounded validation ladder. Automated Aurora QA closure b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47 passes and official DAIR/QuantV2X image pipelines load the released JPEG and K without an undistortion stage; exhaustive formal visual signoff remains pending."
+    },
+    {
+      "component_id": "spd_multimodal_train",
+      "camera_action": "include_qa_accepted_se3_subset",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Include only SPD cameras with a proper released camera-to-side-LiDAR SE(3), and only in the bounded validation ladder. Automated Aurora QA closure b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47 passes; exhaustive formal visual signoff remains pending. Camera-time labels remain authenticated and separate; default detection supervision remains the temporally explicit LiDAR-time stream."
+    },
+    {
+      "component_id": "tumtraf_multimodal_train",
+      "camera_action": "include_qa_accepted_tumtraf_direct_p_subset",
+      "component_training_eligible": true,
+      "required_lidar_for_training": true,
+      "disabled_objectives": [],
+      "explicitly_unavailable_camera_sensor_ids": ["s110_camera_basler_east_8mm"],
+      "reason": "Exclude the east camera because no R4 projection is published. Admit South1, South2, North, and vehicle views only to the bounded validation ladder, using an exact RQ decomposition of their pinned CoopDet3D 3x4 projections into K and a proper camera-to-agent SE(3). Automated Aurora QA closure b2eeef402dfbc6f5d94e38da2710794a60b6d851019392556c2d9b382568df47 passes; exhaustive formal visual signoff remains pending."
+    },
+    {
+      "component_id": "tfd_cooperative_train",
+      "camera_action": "not_applicable",
+      "component_training_eligible": true,
+      "required_lidar_for_training": false,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Trajectory-native component has no deferred camera payload."
+    },
+    {
+      "component_id": "tfd_single_infrastructure_train",
+      "camera_action": "not_applicable",
+      "component_training_eligible": true,
+      "required_lidar_for_training": false,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Trajectory-native component has no deferred camera payload."
+    },
+    {
+      "component_id": "tfd_single_vehicle_train",
+      "camera_action": "not_applicable",
+      "component_training_eligible": true,
+      "required_lidar_for_training": false,
+      "disabled_objectives": ["cross_modal_local_consistency"],
+      "explicitly_unavailable_camera_sensor_ids": [],
+      "reason": "Trajectory-native component has no deferred camera payload."
+    }
+  ]
+}

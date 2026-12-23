@@ -1,0 +1,269 @@
+{
+  "profile_version": "0.1.0",
+  "profile_id": "geoproof-m2e1-multinode-qualification-v0.1",
+  "scope": "post_m2e_model_input_1_1_two_node_systems_qualification_only",
+  "historical_boundaries": {
+    "accepted_m2e": {
+      "reporting_commit_sha": "6eb0a03587590184155bc153868e6a0b282ee973",
+      "final_job_id": "8766564.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "world_size": 12,
+      "optimizer_steps": 100,
+      "manifest_outcome": "pass",
+      "pretraining_started": false,
+      "report_repository_relative_path": "docs/Milestone_2E_Distributed_Training_and_Persistence_Validation_Report.md",
+      "report_raw_sha256": "d759dda2cf1cace685fcedba4e62a0fd86e21db84fd694c71e5ddb429e1f38c8",
+      "manifest_raw_sha256": "12f8242510616808167ddc4d8f54839b93fc5d7476f47ca78e09cc2e0494d4aa",
+      "manifest_semantic_sha256": "b1b22dc7d7f286018d154e183a55daa70ea65c7616b0ab8ed11de21e5d91780e",
+      "immutable_and_not_reopened": true
+    },
+    "post_m2e_camera_qualification": {
+      "validation_commit_sha": "eb5edecbfc0d0bf866650ae9d9765077c22c2a5a",
+      "final_job_id": "8767552.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "world_size": 12,
+      "optimizer_steps": 3,
+      "outcome": "pass",
+      "global_evidence_raw_sha256": "7b96fd8825858f0e5a6a0abcfc6ca5639e3f4d30bb2184ce90cd691c87790993",
+      "validation_profile_repository_relative_path": "configs/training/geoproof_camera_training_validation_v0_1.yaml",
+      "validation_profile_raw_sha256": "48d922b618583f4b57bb9932f7a3ad3beb46ffe1ec3ddcfa1ce34cdf7aa8d400",
+      "eligibility_profile_repository_relative_path": "configs/training/geoproof_camera_training_eligibility_v0_1.yaml",
+      "eligibility_profile_raw_sha256": "9f4bb390d35c78a3d16d75206779054ffa054bbd7de8f573b3b9ae86808c9e9f",
+      "checkpoint_published": false,
+      "pretraining_started": false
+    }
+  },
+  "scientific_stack": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.1",
+    "world_ledger_snapshot": "0.1.1",
+    "task_head_interface": "0.1.0",
+    "objective_registry": "0.1.0",
+    "training_interface": "0.1.0",
+    "world_slot_capacity_M": 512,
+    "hypotheses_per_entity_K_h": 3,
+    "evidence_dimension_D_e": 512,
+    "world_dimension_D_w": 512
+  },
+  "topology": {
+    "backend": "xccl",
+    "device_type": "xpu",
+    "aurora_nodes": 2,
+    "world_size": 24,
+    "ranks_per_node": 12,
+    "one_rank_per_xpu": true,
+    "exact_distinct_host_count_required": 2,
+    "exact_local_rank_set_per_host": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  },
+  "sampling": {
+    "owner_seed": 8102031,
+    "ownership_policy_id": "sha256_persistence_stream_affinity_mod_world_size_v1",
+    "persistence_stream_policy_id": "geoproof-m2e-component-scoped-persistent-stream-v1",
+    "last_batch_policy": "exact_denominator_aware_uneven",
+    "duplicate_global_samples_allowed": false,
+    "cross_rank_stream_migration_allowed": false,
+    "sample_padding_or_repetition_allowed": false,
+    "empty_owner_rank_supported": true
+  },
+  "stages": [
+    {
+      "stage_id": "w24_ownership_census",
+      "kind": "ownership_census",
+      "world_size": 24,
+      "optimizer_steps": 0,
+      "local_batch_size": 1,
+      "components": [
+        "v2xset_multimodal_train",
+        "opv2v_multimodal_train",
+        "v2v4real_lidar_train",
+        "v2x_real_vc_train",
+        "v2x_real_ic_train",
+        "v2x_real_v2v_train",
+        "v2x_real_i2i_train",
+        "dair_c_lidar_train",
+        "dair_c_camera_train",
+        "dair_c_multimodal_train",
+        "dair_i_multimodal_train",
+        "dair_v_multimodal_train",
+        "spd_multimodal_train",
+        "tumtraf_multimodal_train",
+        "tfd_cooperative_train",
+        "tfd_single_infrastructure_train",
+        "tfd_single_vehicle_train"
+      ]
+    },
+    {
+      "stage_id": "w24_physical_multimodal_correctness",
+      "kind": "training_correctness",
+      "world_size": 24,
+      "optimizer_steps": 3,
+      "local_batch_size": 1,
+      "components": ["opv2v_multimodal_train"]
+    },
+    {
+      "stage_id": "w24_trajectory_correctness",
+      "kind": "training_correctness",
+      "world_size": 24,
+      "optimizer_steps": 3,
+      "local_batch_size": 1,
+      "components": ["tfd_cooperative_train"]
+    },
+    {
+      "stage_id": "w24_mixed_component_stability",
+      "kind": "training_correctness",
+      "world_size": 24,
+      "optimizer_steps": 20,
+      "local_batch_size": 1,
+      "components": [
+        "opv2v_multimodal_train",
+        "tfd_cooperative_train",
+        "spd_multimodal_train",
+        "v2x_real_vc_train",
+        "dair_c_multimodal_train",
+        "tfd_single_vehicle_train",
+        "tumtraf_multimodal_train",
+        "v2x_real_ic_train",
+        "opv2v_multimodal_train",
+        "tfd_cooperative_train",
+        "v2xset_multimodal_train",
+        "v2x_real_v2v_train",
+        "spd_multimodal_train",
+        "tfd_single_infrastructure_train",
+        "dair_i_multimodal_train",
+        "v2x_real_i2i_train",
+        "tumtraf_multimodal_train",
+        "tfd_cooperative_train",
+        "dair_v_multimodal_train",
+        "opv2v_multimodal_train"
+      ]
+    },
+    {
+      "stage_id": "w24_checkpoint_control",
+      "kind": "checkpoint_control",
+      "world_size": 24,
+      "optimizer_steps": 8,
+      "local_batch_size": 1,
+      "components": [
+        "opv2v_multimodal_train",
+        "v2x_real_vc_train",
+        "tfd_cooperative_train",
+        "spd_multimodal_train",
+        "v2x_real_ic_train",
+        "v2x_real_vc_train",
+        "tfd_cooperative_train",
+        "opv2v_multimodal_train"
+      ]
+    },
+    {
+      "stage_id": "w24_checkpoint_split_save",
+      "kind": "checkpoint_split_save",
+      "world_size": 24,
+      "optimizer_steps": 4,
+      "local_batch_size": 1,
+      "components": [
+        "opv2v_multimodal_train",
+        "v2x_real_vc_train",
+        "tfd_cooperative_train",
+        "spd_multimodal_train"
+      ]
+    },
+    {
+      "stage_id": "w24_checkpoint_resume",
+      "kind": "checkpoint_resume",
+      "world_size": 24,
+      "optimizer_steps": 4,
+      "local_batch_size": 1,
+      "components": [
+        "v2x_real_ic_train",
+        "v2x_real_vc_train",
+        "tfd_cooperative_train",
+        "opv2v_multimodal_train"
+      ]
+    },
+    {
+      "stage_id": "w12_strong_scaling_reference",
+      "kind": "scaling_measurement",
+      "world_size": 12,
+      "optimizer_steps": 6,
+      "warmup_steps": 1,
+      "measured_steps": 5,
+      "local_batch_size": 2,
+      "components": ["opv2v_multimodal_train"]
+    },
+    {
+      "stage_id": "w24_strong_scaling_measurement",
+      "kind": "scaling_measurement",
+      "world_size": 24,
+      "optimizer_steps": 6,
+      "warmup_steps": 1,
+      "measured_steps": 5,
+      "local_batch_size": 1,
+      "components": ["opv2v_multimodal_train"]
+    },
+    {
+      "stage_id": "w24_scaled_batch_measurement",
+      "kind": "scaling_measurement",
+      "world_size": 24,
+      "optimizer_steps": 6,
+      "warmup_steps": 1,
+      "measured_steps": 5,
+      "local_batch_size": 2,
+      "components": ["opv2v_multimodal_train"]
+    }
+  ],
+  "checkpoint_resume": {
+    "checkpoint_at_completed_global_step": 4,
+    "control_total_optimizer_steps": 8,
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "different_world_size_resume_allowed": false,
+    "source_and_target_world_size": 24,
+    "fresh_process_resume_required": true,
+    "immutable_manifest_published_last": true,
+    "independent_reopen_required": true
+  },
+  "measurement": {
+    "logical_collective_bytes_are_not_wire_bytes": true,
+    "required_timing_surfaces": [
+      "payload_decode",
+      "batch_preparation",
+      "host_to_xpu",
+      "persistent_state_preparation",
+      "forward",
+      "backward",
+      "ddp_bucket_synchronization",
+      "optimizer",
+      "barrier_and_straggler"
+    ],
+    "required_memory_surfaces": [
+      "xpu_allocated",
+      "xpu_reserved",
+      "xpu_peak_allocated",
+      "host_rss",
+      "persistence_cache",
+      "active_world_ledger",
+      "archived_generations",
+      "temporary_prior_state",
+      "camera_preprocessing"
+    ],
+    "ownership_statistics": ["minimum", "mean", "maximum", "coefficient_of_variation"]
+  },
+  "acceptance": {
+    "mandatory_gate_count": 20,
+    "all_mandatory_gates_must_pass": true,
+    "architecture_mutation_allowed": false,
+    "raw_dataset_mutation_allowed": false,
+    "full_pretraining_allowed": false,
+    "m2f_a_allowed_before_pass": false,
+    "failed_attempts_preserved": true
+  },
+  "nonclaims": [
+    "M2E.1 does not reopen or supersede accepted Milestone 2E",
+    "M2E.1 is not foundation pretraining",
+    "M2E.1 does not authorize different-world-size checkpoint resume",
+    "logical collective tensor bytes are not measured network-wire bytes",
+    "M2E.1 does not claim linear scaling",
+    "M2F-A remains unauthorized until every mandatory M2E.1 gate passes"
+  ]
+}

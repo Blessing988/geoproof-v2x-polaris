@@ -1,0 +1,883 @@
+{
+  "schema_version": "geoproof.remediation_actions.v1",
+  "phase": "0D",
+  "generated_from": {
+    "path": "metadata/dataset_issues.json",
+    "sha256": "67c90d8a9f859f05544426b734620c92ae34cc95b61819ce049000732d146a18",
+    "issue_aggregates": 37,
+    "issue_occurrences": 40287
+  },
+  "classification_vocabulary": [
+    "blocks evaluation",
+    "blocks training",
+    "expected release behavior",
+    "quarantined",
+    "recoverable acquisition defect",
+    "resolved",
+    "safe to mask during training",
+    "still unresolved"
+  ],
+  "raw_dataset_mutation": false,
+  "validation_invariants": [
+    "exactly 37 classifications",
+    "one classification per original audit aggregate in original order",
+    "classification is in the approved closed vocabulary",
+    "original identity, message, and count retained",
+    "duplicate audit views of one physical file remain separate rows"
+  ],
+  "classification_counts": {
+    "expected release behavior": 13,
+    "quarantined": 4,
+    "recoverable acquisition defect": 8,
+    "resolved": 10,
+    "safe to mask during training": 1,
+    "still unresolved": 1
+  },
+  "audit_issue_classifications": [
+    {
+      "audit_issue_ordinal": 1,
+      "audit_issue_fingerprint_sha256": "ec4e9140c48422ada77e7ad862de81d857d3680c022169d632297501552eea4d",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "train|test",
+      "code": "representative_split_payloads_byte_identical",
+      "severity": "critical",
+      "message": "A bounded YAML/PCD comparison confirms byte-identical payloads for an overlapping train/test scenario.",
+      "audit_occurrence_count": 1,
+      "classification": "quarantined",
+      "reason": "The same V2V4Real scenario has byte-identical YAML and PCD evidence in train and test; both copies are excluded so the result is leakage-safe independent of origin.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2v4real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all training and evaluation use of this scenario"
+      ],
+      "next_action": "Obtain official archive member listings to determine upstream versus local origin."
+    },
+    {
+      "audit_issue_ordinal": 2,
+      "audit_issue_fingerprint_sha256": "3e4f56959c943a7d57e836b017702dd4710ff8469d881c9474095b3ad9b29c29",
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "code": "cooperative_pair_missing_side_metadata",
+      "severity": "error",
+      "message": "A cooperative pair cannot be joined to one or both side metadata records.",
+      "audit_occurrence_count": 1,
+      "classification": "quarantined",
+      "reason": "Cooperative pair 2146 references infrastructure frame 006315, which has no DAIR-C side metadata or payload. DAIR-I 006315 is a different observation and cannot be substituted.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/dair_v2x_c_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all use of cooperative pair 2146"
+      ],
+      "next_action": "Reacquire or verify the authoritative DAIR-C cooperative product."
+    },
+    {
+      "audit_issue_ordinal": 3,
+      "audit_issue_fingerprint_sha256": "a81e474e5a40a48835ec9a5285a200195c6df47d2d7259bdec4f4e408c5b4ec6",
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "code": "missing_referenced_file",
+      "severity": "error",
+      "message": "A metadata record or frame references a file that is absent.",
+      "audit_occurrence_count": 3847,
+      "classification": "recoverable acquisition defect",
+      "reason": "DAIR-C declares 12,424 infrastructure image/LiDAR frames but only 8,577 images are present; the exact 3,847 missing official image paths are inventoried.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/dair_v2x_c_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "LiDAR-only use of records whose remaining assets validate"
+      ],
+      "blocked_uses": [
+        "camera and multimodal use of affected records"
+      ],
+      "next_action": "Reacquire the official DAIR-C infrastructure image product and re-audit."
+    },
+    {
+      "audit_issue_ordinal": 4,
+      "audit_issue_fingerprint_sha256": "0e10df01079b3572ee32f79e214811d264b5c211f3972ebaa15cd7da692e0df4",
+      "dataset_id": "DAIR-V2X",
+      "variant": "C_cooperative",
+      "split": "trainval_unspecified",
+      "code": "native_split_manifest_missing",
+      "severity": "error",
+      "message": "The downloaded DAIR-V2X-C tree is labeled train&val but contains no native C split manifest; frames remain trainval_unspecified.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "The official AIR-THU cooperative split manifest was recovered, hash-pinned, and matched to 6,612 local records; four non-manifest records are separately quarantined.",
+      "overlay_refs": [
+        "metadata/split_overrides/dair_v2x_c_official_v1.json",
+        "metadata/integrity_overrides/dair_v2x_c_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "official train/val assignment for matched records"
+      ],
+      "blocked_uses": [],
+      "next_action": "Apply only the official overlay; do not invent assignments for the four extras."
+    },
+    {
+      "audit_issue_ordinal": 5,
+      "audit_issue_fingerprint_sha256": "b7c27ff8ae1422ddad3c14b83164800936e75b893d61f3df2926ef1f5c35f9c3",
+      "dataset_id": "OPV2V",
+      "variant": "full",
+      "split": "all",
+      "code": "official_scenario_count_mismatch",
+      "severity": "error",
+      "message": "The total on-disk scenario count differs from the official documented release count.",
+      "audit_occurrence_count": 1,
+      "classification": "still unresolved",
+      "reason": "Official OpenCOOD documentation says 73 scenarios, while 72 are present, but no authoritative scenario-name manifest is published and the linked Drive is unavailable.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/opv2v_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "bounded research that explicitly declares the incomplete 72-scenario inventory"
+      ],
+      "blocked_uses": [
+        "claims of complete official-release coverage"
+      ],
+      "next_action": "Reacquire/enumerate the official archive and identify the exact absent scenario."
+    },
+    {
+      "audit_issue_ordinal": 6,
+      "audit_issue_fingerprint_sha256": "5d7b8654e3f63bc6150d6eb03b5df85f9cf4148094020426e2a1ccbdb23309ae",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "train|test",
+      "code": "scenario_identifier_split_overlap",
+      "severity": "error",
+      "message": "The same raw scenario identifier occurs in multiple splits.",
+      "audit_occurrence_count": 1,
+      "classification": "quarantined",
+      "reason": "The overlapping scenario identifier is the same leakage event as issue 1; both split copies are excluded.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2v4real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all training and evaluation use of this scenario"
+      ],
+      "next_action": "Resolve authoritative archive membership before considering reinstatement."
+    },
+    {
+      "audit_issue_ordinal": 7,
+      "audit_issue_fingerprint_sha256": "841d942191a327ccc4b188170c408f1ec4b112dfb1fc192fa5d0877b8049020d",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "test",
+      "code": "zero_byte_file",
+      "severity": "error",
+      "message": "A source frame file has zero bytes.",
+      "audit_occurrence_count": 1,
+      "classification": "recoverable acquisition defect",
+      "reason": "The official mandatory cam1 payload is present as a zero-byte file in one V2X-Real test record.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "LiDAR-only use if every non-camera check passes"
+      ],
+      "blocked_uses": [
+        "camera and multimodal use of the affected record"
+      ],
+      "next_action": "Reacquire the file and re-audit."
+    },
+    {
+      "audit_issue_ordinal": 8,
+      "audit_issue_fingerprint_sha256": "12a5a780b986e0ea4deb31e4dd11301c91b5f2a631e9d031152cdc8a2747bbc1",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "test",
+      "code": "zero_byte_file",
+      "severity": "error",
+      "message": "A referenced file has zero bytes.",
+      "audit_occurrence_count": 1,
+      "classification": "recoverable acquisition defect",
+      "reason": "This is the referenced-file view of the same zero-byte V2X-Real test cam1 asset as issue 7.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "LiDAR-only use if every non-camera check passes"
+      ],
+      "blocked_uses": [
+        "camera and multimodal use of the affected record"
+      ],
+      "next_action": "Reacquire once; retain both audit-row dispositions for one-to-one traceability."
+    },
+    {
+      "audit_issue_ordinal": 9,
+      "audit_issue_fingerprint_sha256": "055ba77639eb4fe47a7f50fadfd3d11097cad003d84480073638259f83541ed9",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "train",
+      "code": "missing_referenced_file",
+      "severity": "error",
+      "message": "A metadata record or frame references a file that is absent.",
+      "audit_occurrence_count": 1,
+      "classification": "recoverable acquisition defect",
+      "reason": "The affected V2X-Real train agent has 93 absent LiDAR paths within its observed frame union, not a legitimate modality-dropout policy.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all use of the affected train agent sequence"
+      ],
+      "next_action": "Reacquire the affected source product and re-audit the whole sequence."
+    },
+    {
+      "audit_issue_ordinal": 10,
+      "audit_issue_fingerprint_sha256": "78d842f0aba06b7676e38fa815290dba3fe0b30e9e10bd6412fe33e67d0e5bfd",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "train",
+      "code": "unexpected_camera_count",
+      "severity": "error",
+      "message": "A frame's observed camera count differs from the release/role expectation.",
+      "audit_occurrence_count": 139,
+      "classification": "recoverable acquisition defect",
+      "reason": "The 139 reduced-camera records are part of a broadly incomplete agent sequence: cam1/cam2, optional cameras, YAML, and LiDAR are independently missing.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all use of the affected train agent sequence"
+      ],
+      "next_action": "Reacquire the sequence; do not label the loss as intentional camera dropout."
+    },
+    {
+      "audit_issue_ordinal": 11,
+      "audit_issue_fingerprint_sha256": "a1705f3bcff65f80b56aa6804cce52a965595e59ee27365361256deb9104bde6",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "train",
+      "code": "zero_byte_file",
+      "severity": "error",
+      "message": "A source frame file has zero bytes.",
+      "audit_occurrence_count": 1,
+      "classification": "recoverable acquisition defect",
+      "reason": "The zero-byte train YAML is an acquisition-integrity failure inside the already quarantined V2X-Real sequence.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all use of the affected train agent sequence"
+      ],
+      "next_action": "Reacquire and re-audit."
+    },
+    {
+      "audit_issue_ordinal": 12,
+      "audit_issue_fingerprint_sha256": "2db4a2a6d5ae81f552f51aee42dbf4d4e63f3b7d618c5159ee36474fddbee8c4",
+      "dataset_id": "V2X-Real",
+      "variant": "full_lidar_cameras",
+      "split": "train",
+      "code": "zero_byte_file",
+      "severity": "error",
+      "message": "A referenced file has zero bytes.",
+      "audit_occurrence_count": 1,
+      "classification": "recoverable acquisition defect",
+      "reason": "This is the referenced-file view of the same zero-byte train YAML as issue 11.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_real_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "all use of the affected train agent sequence"
+      ],
+      "next_action": "Reacquire once; retain both audit-row dispositions."
+    },
+    {
+      "audit_issue_ordinal": 13,
+      "audit_issue_fingerprint_sha256": "be5b8ffdc02e922f055fe6fbcdbdb90ca922d550db4e4cbd37ffc0cfa561ebf1",
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "trainval",
+      "code": "native_split_manifest_missing",
+      "severity": "error",
+      "message": "SPD train & val is combined on disk and no native split manifest is present; split remains trainval.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "The official SPD cooperative split manifest assigns all 7,445 train, 3,316 validation, and 4,610 local test records without overlap.",
+      "overlay_refs": [
+        "metadata/split_overrides/v2x_seq_spd_official_v1.json"
+      ],
+      "allowed_uses": [
+        "official SPD train/val/test assignment"
+      ],
+      "blocked_uses": [],
+      "next_action": "Use the pinned official manifest."
+    },
+    {
+      "audit_issue_ordinal": 14,
+      "audit_issue_fingerprint_sha256": "0162aca8a19f87bb04e79b2f77e10a40d3e6435bed6bb7769d06854090faaa2d",
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "trainval",
+      "code": "unexpected_duplicate_or_cross_dataset_extraction_tree",
+      "severity": "error",
+      "message": "An extra image tree exists outside the documented SPD payload roots and is not referenced by SPD data_info.",
+      "audit_occurrence_count": 3488,
+      "classification": "quarantined",
+      "reason": "All 3,488 files are a misplaced partial duplicate of canonical SPD test images and are byte-identical under full PBS SHA-256 comparison.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_seq_integrity_v1.json"
+      ],
+      "allowed_uses": [],
+      "blocked_uses": [
+        "path resolution through the misplaced tree"
+      ],
+      "next_action": "Ignore the tree through the overlay; do not delete it."
+    },
+    {
+      "audit_issue_ordinal": 15,
+      "audit_issue_fingerprint_sha256": "d7f03fbc4f7457faded53bc523dacf93b110987b5dfaf04d43e0a62bba233e67",
+      "dataset_id": "V2X-Seq",
+      "variant": "TFD_cooperative",
+      "split": "train",
+      "code": "missing_referenced_file",
+      "severity": "error",
+      "message": "A metadata record or frame references a file that is absent.",
+      "audit_occurrence_count": 11,
+      "classification": "resolved",
+      "reason": "The audit derived nonexistent map filenames from intersect_id suffixes. Official TFD uses 28 native map files merged into a global vector map queried by position.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_seq_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "TFD training with official global-map resolution"
+      ],
+      "blocked_uses": [],
+      "next_action": "Correct the future adapter/auditor resolution rule; preserve exact scene timestamp arrays."
+    },
+    {
+      "audit_issue_ordinal": 16,
+      "audit_issue_fingerprint_sha256": "c2aeb72f783f678b76a9abd37d822d6c21c2d2534077793d9b4f66b1ceaf2760",
+      "dataset_id": "V2X-Seq",
+      "variant": "TFD_cooperative",
+      "split": "val",
+      "code": "missing_referenced_file",
+      "severity": "error",
+      "message": "A metadata record or frame references a file that is absent.",
+      "audit_occurrence_count": 5,
+      "classification": "resolved",
+      "reason": "Same false map-path derivation as issue 15 for validation.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2x_seq_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "TFD validation with official global-map resolution"
+      ],
+      "blocked_uses": [],
+      "next_action": "Use position-based merged-map lookup."
+    },
+    {
+      "audit_issue_ordinal": 17,
+      "audit_issue_fingerprint_sha256": "d8fb1f78598ab408cc3b162370ef5e10126866f98ad45ba2f7a1476fd2bf8bdd",
+      "dataset_id": "V2XSet",
+      "variant": "full",
+      "split": "train",
+      "code": "unexpected_camera_count",
+      "severity": "error",
+      "message": "A frame's observed camera count differs from the release/role expectation.",
+      "audit_occurrence_count": 1884,
+      "classification": "expected release behavior",
+      "reason": "Official maintained QuantV2X code identifies scenario 2021_09_09_13_20_58 as a three-camera exception and removes it when camera loading is enabled.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2xset_camera_exception_v1.json"
+      ],
+      "allowed_uses": [
+        "LiDAR-only training"
+      ],
+      "blocked_uses": [
+        "camera/multimodal use and four-camera evaluation of this scenario"
+      ],
+      "next_action": "Apply the official scenario-level exclusion; do not call it synthetic dropout."
+    },
+    {
+      "audit_issue_ordinal": 18,
+      "audit_issue_fingerprint_sha256": "b3a1f7aff01ee29b1d0d5ca4c50a1c34eada515d73da36a6d552c6d76e3d77be",
+      "dataset_id": "DAIR-V2X",
+      "variant": "I_single_side",
+      "split": "test",
+      "code": "declared_split_frames_not_downloaded",
+      "severity": "warning",
+      "message": "Native split_data declares frame identifiers absent from the downloaded train&val product metadata.",
+      "audit_occurrence_count": 3026,
+      "classification": "expected release behavior",
+      "reason": "The acquired DAIR-I product is train/validation only; official test IDs remain declared but their payload and supervision are not in this product.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/release_ground_truth_availability_v1.json"
+      ],
+      "allowed_uses": [
+        "train/validation use"
+      ],
+      "blocked_uses": [
+        "local test loading/evaluation"
+      ],
+      "next_action": "Keep test IDs manifest-only unless a separate official test product is acquired."
+    },
+    {
+      "audit_issue_ordinal": 19,
+      "audit_issue_fingerprint_sha256": "db0407a1a601a20779e17e9437396aa113e1eb9808994d148489c43322704997",
+      "dataset_id": "DAIR-V2X",
+      "variant": "V_single_side",
+      "split": "test",
+      "code": "declared_split_frames_not_downloaded",
+      "severity": "warning",
+      "message": "Native split_data declares frame identifiers absent from the downloaded train&val product metadata.",
+      "audit_occurrence_count": 6698,
+      "classification": "expected release behavior",
+      "reason": "The acquired DAIR-V product is train/validation only; official test IDs remain declared but their payload and supervision are not in this product.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/release_ground_truth_availability_v1.json"
+      ],
+      "allowed_uses": [
+        "train/validation use"
+      ],
+      "blocked_uses": [
+        "local test loading/evaluation"
+      ],
+      "next_action": "Keep test IDs manifest-only unless a separate official test product is acquired."
+    },
+    {
+      "audit_issue_ordinal": 20,
+      "audit_issue_fingerprint_sha256": "aa2e87f38eec98fcff146ed7a780c8c0259a4e7104ba8ff632255a0d1ce5403f",
+      "dataset_id": "OPV2V",
+      "variant": "full",
+      "split": "test",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 392,
+      "classification": "expected release behavior",
+      "reason": "The Python/NumPy tags are native OPV2V serialization. A bounded exact-tag decoder is specified; unrestricted YAML construction remains forbidden.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after bounded decoder equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement and test the approved bounded decoder during adapter work, not Phase 0D."
+    },
+    {
+      "audit_issue_ordinal": 21,
+      "audit_issue_fingerprint_sha256": "1d0774d39dd5648ab79268c239811e33ad5bb2e71e705f74693201d177d2fbcf",
+      "dataset_id": "OPV2V",
+      "variant": "full",
+      "split": "train",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 539,
+      "classification": "expected release behavior",
+      "reason": "Same native OPV2V tagged encoding as issue 20.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after bounded decoder equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement the bounded decoder after approval."
+    },
+    {
+      "audit_issue_ordinal": 22,
+      "audit_issue_fingerprint_sha256": "5754fa34a1a07fd1af74309dadfc6083330ad8c8f2db516d365020870ebebb4a",
+      "dataset_id": "OPV2V",
+      "variant": "full",
+      "split": "train",
+      "code": "scenario_protocol_missing",
+      "severity": "warning",
+      "message": "Synthetic scenario is missing data_protocol.yaml.",
+      "audit_occurrence_count": 3,
+      "classification": "recoverable acquisition defect",
+      "reason": "Official OPV2V documentation says every scenario has data_protocol.yaml; three train scenarios lack it. Detection loading does not consume it, but exact replay provenance does.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/opv2v_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "detection training and evaluation with the exception recorded"
+      ],
+      "blocked_uses": [
+        "OpenCOOD log replay and protocol-provenance claims"
+      ],
+      "next_action": "Reacquire the three official protocol files; never synthesize them."
+    },
+    {
+      "audit_issue_ordinal": 23,
+      "audit_issue_fingerprint_sha256": "84df6544b56acd72dc3b1813682ea10babb5472d32209af2570b66e47cbea589",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "test",
+      "code": "camera_calibration_files_not_present",
+      "severity": "warning",
+      "message": "No standalone camera calibration files were discovered; camera calibration remains unavailable in this raw OpenLABEL tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "Release R4 raw splits omit standalone calibration, but the official TUM Traffic dev-kit provides the pinned R4 calibration assets.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "camera/multimodal use through the official auxiliary asset overlay"
+      ],
+      "blocked_uses": [],
+      "next_action": "Materialize the pinned official auxiliary dependency in the future environment, without altering raw R4."
+    },
+    {
+      "audit_issue_ordinal": 24,
+      "audit_issue_fingerprint_sha256": "307922677825d6b246a52ba2a52d0b44afcb5a95d42cff31acded741b71a06bc",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "test",
+      "code": "published_hd_maps_absent_from_downloaded_tree",
+      "severity": "warning",
+      "message": "Official TUMTraf documentation describes HD maps, but no map directory is present in this downloaded release tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "The official TUM Traffic dev-kit supplies src/map/map.zip with lane_samples.json; the map is external to the raw R4 split tree.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "map-aware use through the official auxiliary asset overlay"
+      ],
+      "blocked_uses": [],
+      "next_action": "Use the hash-pinned official map asset."
+    },
+    {
+      "audit_issue_ordinal": 25,
+      "audit_issue_fingerprint_sha256": "c74bfac841e7bcc73c063953bb3cb2df3b3cb165f79914103de060d4af8f5920",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "test",
+      "code": "test_ground_truth_unavailable",
+      "severity": "warning",
+      "message": "Downloaded test OpenLABEL frame files contain no object ground truth; test labels must be treated as hidden/unavailable.",
+      "audit_occurrence_count": 1,
+      "classification": "expected release behavior",
+      "reason": "TUMTraf test object ground truth is intentionally hidden and official evaluation requires author-side or authorized evaluation.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/release_ground_truth_availability_v1.json",
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "test inference/export"
+      ],
+      "blocked_uses": [
+        "local test-ground-truth metrics"
+      ],
+      "next_action": "Treat missing labels as unknown, never negatives."
+    },
+    {
+      "audit_issue_ordinal": 26,
+      "audit_issue_fingerprint_sha256": "ef4dc067f6262790e005bddc8b5489d4efd169e26d2de1060bd71d81ec3da541",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "train",
+      "code": "camera_calibration_files_not_present",
+      "severity": "warning",
+      "message": "No standalone camera calibration files were discovered; camera calibration remains unavailable in this raw OpenLABEL tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "Official dev-kit calibration assets resolve the train raw-tree absence.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "camera/multimodal training through the official auxiliary asset overlay"
+      ],
+      "blocked_uses": [],
+      "next_action": "Pin commit and asset digests."
+    },
+    {
+      "audit_issue_ordinal": 27,
+      "audit_issue_fingerprint_sha256": "bf2f2e17d7cdb096e2e6d09dc9e5363dcc33876a0f28bb13904e29a1429e99bd",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "train",
+      "code": "published_hd_maps_absent_from_downloaded_tree",
+      "severity": "warning",
+      "message": "Official TUMTraf documentation describes HD maps, but no map directory is present in this downloaded release tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "Official dev-kit map asset resolves the train raw-tree absence.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "map-aware training"
+      ],
+      "blocked_uses": [],
+      "next_action": "Pin commit and map digest."
+    },
+    {
+      "audit_issue_ordinal": 28,
+      "audit_issue_fingerprint_sha256": "a2491b1ad6b0cbf1d2108344f9b0395adc853d97062eb74f160257102c3742d3",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "val",
+      "code": "camera_calibration_files_not_present",
+      "severity": "warning",
+      "message": "No standalone camera calibration files were discovered; camera calibration remains unavailable in this raw OpenLABEL tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "Official dev-kit calibration assets resolve the validation raw-tree absence.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "camera/multimodal validation through the official auxiliary asset overlay"
+      ],
+      "blocked_uses": [],
+      "next_action": "Pin commit and asset digests."
+    },
+    {
+      "audit_issue_ordinal": 29,
+      "audit_issue_fingerprint_sha256": "42d63d3338275a0d23118cd7368ee8e17e98d1116411df0f6379f8a3bed94724",
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "val",
+      "code": "published_hd_maps_absent_from_downloaded_tree",
+      "severity": "warning",
+      "message": "Official TUMTraf documentation describes HD maps, but no map directory is present in this downloaded release tree.",
+      "audit_occurrence_count": 1,
+      "classification": "resolved",
+      "reason": "Official dev-kit map asset resolves the validation raw-tree absence.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/tumtraf_official_auxiliary_assets_v1.json"
+      ],
+      "allowed_uses": [
+        "map-aware validation"
+      ],
+      "blocked_uses": [],
+      "next_action": "Pin commit and map digest."
+    },
+    {
+      "audit_issue_ordinal": 30,
+      "audit_issue_fingerprint_sha256": "334e43d35ed6638838cce644981308bdf52f846aa6081cd3873c75d7a33f6331",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "test",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 3986,
+      "classification": "expected release behavior",
+      "reason": "V2V4Real uses native NumPy ndarray Python tags; the bounded exact-tag decoder design covers this encoding.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    },
+    {
+      "audit_issue_ordinal": 31,
+      "audit_issue_fingerprint_sha256": "7d99c2b3c47fbd27ab9a131f8ce46e93b5fe68f94ac72bd1906a56d38353b916",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "train",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 14210,
+      "classification": "expected release behavior",
+      "reason": "Same native V2V4Real encoding as issue 30.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    },
+    {
+      "audit_issue_ordinal": 32,
+      "audit_issue_fingerprint_sha256": "a062a9c254593759e5b49cf85eaf75b69efbc4a9e7233c0a4273dfc5d876c923",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "val",
+      "code": "agent_frame_set_mismatch",
+      "severity": "warning",
+      "message": "Agent frame identifiers do not cover the scenario's logical-frame union.",
+      "audit_occurrence_count": 18,
+      "classification": "safe to mask during training",
+      "reason": "Agent 0 ends at frame 000408 while agent 1 continues for 18 frames. The official loader defines scenario length from the first/reference agent, so the tail is outside cooperative validation sampling.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/v2v4real_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "cooperative frames 000000-000408"
+      ],
+      "blocked_uses": [
+        "cooperative use/evaluation of agent-1-only frames 000409-000426"
+      ],
+      "next_action": "Apply the exact tail mask and retain raw files."
+    },
+    {
+      "audit_issue_ordinal": 33,
+      "audit_issue_fingerprint_sha256": "3e2682084c0b81fe3d4e5f2d83760678e4ae8ce95c162fd550bb0b93c092855b",
+      "dataset_id": "V2V4Real",
+      "variant": "opv2v_format_lidar_only_observed",
+      "split": "val",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 1514,
+      "classification": "expected release behavior",
+      "reason": "Same native V2V4Real encoding as issues 30-31.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    },
+    {
+      "audit_issue_ordinal": 34,
+      "audit_issue_fingerprint_sha256": "671b04fcb7a3e538164e940c3bb7b3b0ac9ba0e421d9edfa62556197f38ea85b",
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "test",
+      "code": "test_ground_truth_unavailable",
+      "severity": "warning",
+      "message": "SPD test metadata references label paths, but local/cooperative ground truth is intentionally absent from the downloaded test release.",
+      "audit_occurrence_count": 1,
+      "classification": "expected release behavior",
+      "reason": "SPD test sensor payload is released while local and cooperative ground truth is hidden/unreleased.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/release_ground_truth_availability_v1.json",
+        "metadata/integrity_overrides/v2x_seq_integrity_v1.json"
+      ],
+      "allowed_uses": [
+        "test inference"
+      ],
+      "blocked_uses": [
+        "local test-ground-truth metrics"
+      ],
+      "next_action": "Use only an authorized official evaluation route."
+    },
+    {
+      "audit_issue_ordinal": 35,
+      "audit_issue_fingerprint_sha256": "db59e991a4d791d2578419343ef3f1db8aa2a7f5c4c60b25045c374e80295475",
+      "dataset_id": "V2XSet",
+      "variant": "full",
+      "split": "test",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 248,
+      "classification": "expected release behavior",
+      "reason": "V2XSet shares the native OpenCOOD NumPy scalar YAML encoding covered by the bounded decoder design.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    },
+    {
+      "audit_issue_ordinal": 36,
+      "audit_issue_fingerprint_sha256": "cee553cf3ab2abb8ec892a30258ddabf7135bd70ea943bd7ad0ba2f67ab4c161",
+      "dataset_id": "V2XSet",
+      "variant": "full",
+      "split": "train",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 246,
+      "classification": "expected release behavior",
+      "reason": "Same native V2XSet tagged encoding as issue 35.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    },
+    {
+      "audit_issue_ordinal": 37,
+      "audit_issue_fingerprint_sha256": "8f87a848d68f2f31f0962546b2afa5dd798cd7db5480e30040b084753a82f487",
+      "dataset_id": "V2XSet",
+      "variant": "full",
+      "split": "validate",
+      "code": "python_tagged_yaml_not_deserialized",
+      "severity": "warning",
+      "message": "Python/NumPy YAML tags were observed and intentionally not constructed.",
+      "audit_occurrence_count": 14,
+      "classification": "expected release behavior",
+      "reason": "Same native V2XSet tagged encoding as issue 35.",
+      "overlay_refs": [
+        "metadata/integrity_overrides/python_tagged_yaml_policy_v1.json"
+      ],
+      "allowed_uses": [
+        "future adapter use after equivalence tests"
+      ],
+      "blocked_uses": [
+        "unsafe or unknown-tag decoding"
+      ],
+      "next_action": "Implement after approval."
+    }
+  ],
+  "additional_actions": [
+    {
+      "action_id": "git-initialization",
+      "status": "complete",
+      "detail": "Initialized local Git repository on branch main; no baseline commit created."
+    },
+    {
+      "action_id": "aurora-environment",
+      "status": "proposed",
+      "detail": "Pin frameworks/2025.3.1 and extend it without reinstalling PyTorch; see remediation_report.md."
+    },
+    {
+      "action_id": "v2v4real-authoritative-membership",
+      "status": "blocked_external_source",
+      "detail": "Official Box archive member lists are inaccessible through anonymous bounded range requests; quarantine remains active."
+    },
+    {
+      "action_id": "opv2v-authoritative-scenario-list",
+      "status": "blocked_external_source",
+      "detail": "Official documentation gives only aggregate count 73; linked Drive is unavailable and no official scenario-name manifest was found."
+    },
+    {
+      "action_id": "dataset-contract-v1.4",
+      "status": "proposed",
+      "detail": "See metadata/proposed_dataset_contract_v1.4_amendments.md."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$id": "urn:geoproof-v2x:world-ledger-snapshot:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "encoding": {
+    "byte_order_mark": false,
+    "character_encoding": "UTF-8",
+    "json_keys": "Unicode code-point sorted",
+    "line_ending": "LF",
+    "tensor_encoding": "dtype + shape + exact contiguous bytes in base64"
+  },
+  "required_state": [
+    "sequence/dataset/split identity",
+    "ledger frame and derivation",
+    "timestep/time identity",
+    "slot/hypothesis identities",
+    "typed belief tensors",
+    "source-support and update graph",
+    "evidence-consumption identities",
+    "typed context history/current index"
+  ],
+  "requires_world_ledger_interface": "0.1.0",
+  "rules": {
+    "canonical_bytes": "Decode followed by encode must reproduce identical bytes.",
+    "continuation": "Reloaded state is sufficient for deterministic same-sequence continuation without hidden Python state.",
+    "paths": "Machine-specific absolute filesystem paths are forbidden.",
+    "versioning": "Snapshot version is independent of Dataset, Model Input, M2A, M2B, and ledger interface versions."
+  },
+  "snapshot_version": "0.1.0",
+  "title": "GeoProof-V2X World Ledger Snapshot v0.1.0",
+  "type": "object"
+}

@@ -1,0 +1,72 @@
+{
+  "format_id": "geoproof.m2fa_checkpoint_manifest_schema_erratum.v0.1",
+  "status": "owner_approved_validator_only_erratum_without_retraining",
+  "scope": {
+    "target_commit": "cfd2d886ed89b043798a1b49128de452bcd1fc31",
+    "target_tree": "001636a8f0a2077217125fff590ef25519a3c7c7",
+    "run_id": "m2fa-pilot-a-w24-b1-n100-cfd2d88",
+    "terminal_job_id": "8780261.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "original_schema_repository_relative_path": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json",
+    "original_schema_raw_sha256": "cdc0b60017fad222a600d39943b58d1b252c120899d117caacf14a2d2527c1ea",
+    "corrected_schema_repository_relative_path": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json",
+    "corrected_schema_raw_sha256": "5e2a6c36dd14dc1b83ed9bb6640870c3a5fa14405767ef2b3015863a2145c443",
+    "corrected_schema_commit_sha": "9e9a0566c51915b7419879a104a68fb13465e646",
+    "corrected_schema_tree_sha": "e44569500d1deeceb5da168ddd88a7630a503177"
+  },
+  "defect": {
+    "classification": "validator_schema_profile_version_constraint_only",
+    "original_rejection_instance_paths": [
+      "frozen_identity.distributed_checkpoint_config.version",
+      "frozen_identity.distributed_training_config.version"
+    ],
+    "original_rejected_value": "0.1.0",
+    "original_required_value": "0.2.0",
+    "runtime_supported_profile": {
+      "distributed_training_manifest_schema_version": "0.1.0",
+      "distributed_training_config_version": "0.1.0",
+      "distributed_checkpoint_manifest_schema_version": "0.2.0",
+      "distributed_checkpoint_config_version": "0.1.0"
+    },
+    "scientific_computation_affected": false,
+    "checkpoint_payload_or_digest_affected": false,
+    "raw_evidence_affected": false
+  },
+  "checkpoint_manifests": [
+    {
+      "completed_optimizer_steps": 20,
+      "attempt_id": 8778815,
+      "raw_sha256": "c5501dbdef48962cc34b036965567206e1a4f4f26e72e08439a2f4209887000f"
+    },
+    {
+      "completed_optimizer_steps": 40,
+      "attempt_id": 8778815,
+      "raw_sha256": "77a36499f24fb7af89c94828987cb86adaaa1917d5d2c3e95e491bee0954b5f9"
+    },
+    {
+      "completed_optimizer_steps": 60,
+      "attempt_id": 8778815,
+      "raw_sha256": "60841af71b0d16d55b1a71d7100bcc93d7c24e43f586140a3c07afce20faf827"
+    },
+    {
+      "completed_optimizer_steps": 80,
+      "attempt_id": 8778815,
+      "raw_sha256": "10a399f9f35818b9766ce760e249104260c0214dfe2355695ad2270a0d21c182"
+    },
+    {
+      "completed_optimizer_steps": 100,
+      "attempt_id": 8780261,
+      "raw_sha256": "315491fcd3c2085c8218861dc5a9ace84198ecd03c18f59b4a79e3f793188624"
+    }
+  ],
+  "immutability": {
+    "checkpoint_files_modified": false,
+    "checkpoint_files_migrated": false,
+    "cross_commit_resume_authorized": false,
+    "accepted_m2e_or_m2e1_history_modified": false
+  },
+  "authorization": {
+    "pilot_a_retraining_required": false,
+    "pilot_b_automatically_authorized": false,
+    "pilot_b_requires_completed_independent_erratum_audit": true
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "schema_version": "geoproof.pretraining_objectives.v0.1",
+  "registry_version": "0.1.0",
+  "registry_status": "milestone_2d_initial_bounded_study",
+  "scientific_scope": {
+    "purpose": "Versioned declarations for GeoProof task-independent foundation objectives and supervised world-state readouts.",
+    "default_weights_are_optimal": false,
+    "large_scale_pretraining_authorized": false,
+    "language_or_verifier_objectives_present": false
+  },
+  "frozen_interfaces": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.0.2",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.1",
+    "world_ledger_snapshot": "0.1.1"
+  },
+  "supervision_boundary": {
+    "ground_truth_role": "loss_target_or_offline_metric_only",
+    "ground_truth_is_inference_input": false,
+    "forbidden_inference_inputs": [
+      "gt_object_id",
+      "gt_track_id",
+      "canonical_object_id",
+      "annotation_row_identity",
+      "cooperative_gt_association",
+      "hidden_test_label"
+    ],
+    "trajectory_native_observation_exception": "A published trajectory-native track UID may enter only the already-approved M2C trajectory continuation path as an observed source field; it is not a physical annotation/GT track label and annotation row identity remains forbidden from every learned feature.",
+    "missing_target_policy": "mask_loss_term_never_interpret_as_negative",
+    "hidden_or_unreleased_target_policy": "inference_only_no_loss_no_model_selection_no_tuning"
+  },
+  "availability_contract": {
+    "matrix_schema_version": "geoproof.task_availability.v0.1",
+    "valid_native_status_for_supervision": "VALID",
+    "native_availability_and_training_mask_are_orthogonal": true,
+    "training_mask_rule": "Compute a term only when every native validity predicate is valid and the relevant training mask permits that term.",
+    "intentional_masking_rule": "Masked-evidence objectives retain native status and record the intervention in the separate training mask/provenance channel."
+  },
+  "precision_policy": {
+    "neural_default": "bf16_on_xpu_fp32_on_cpu_reference",
+    "loss_accumulation": "fp32",
+    "gradient_accumulation": "fp32",
+    "required_fp32_islands": [
+      "sinkhorn_normalization_when_enabled",
+      "covariance_factorization_and_solve",
+      "cholesky_or_spd_validation",
+      "logsumexp_and_probability_normalization",
+      "heteroscedastic_or_mixture_nll",
+      "loss_denominators_and_reductions",
+      "gradient_norm_accounting"
+    ],
+    "silent_sensitive_bf16_cast_allowed": false
+  },
+  "loss_accounting": {
+    "required_per_objective_fields": [
+      "raw_loss",
+      "weighted_loss",
+      "valid_count",
+      "normalization_denominator",
+      "gradient_norm_contribution",
+      "finite"
+    ],
+    "total_loss_is_sum_of_weighted_valid_objectives": true,
+    "zero_valid_behavior": "emit_zero_connected_loss_and_valid_count_zero",
+    "dataset_record_count_is_not_a_loss_denominator": true
+  },
+  "initial_weighting_study": {
+    "study_version": "0.1.0",
+    "default_strategy": "fixed_registry_weights",
+    "bounded_comparators": [
+      "fixed_registry_weights",
+      "loss_scale_normalization",
+      "gradnorm_like_balancing",
+      "uncertainty_weighting"
+    ],
+    "large_scale_choice_frozen": false,
+    "stop_condition": "Stop before pretraining if one objective has persistently dominant or non-finite gradients under representative bounded batches."
+  },
+  "objectives": [
+    {
+      "objective_id": "masked_evidence_reconstruction",
+      "objective_version": "0.1.0",
+      "family": "representation_reconstruction",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch_or_HistoryOnlyTrajectoryInput", "ComposedEvidence", "WorldLedgerSnapshot", "TrainingMaskProvenance"],
+      "required_supervision": {
+        "type": "self_supervised_held_out_evidence_representation",
+        "ground_truth_required": false,
+        "requirements": ["native source is VALID before intervention", "selected evidence unit is intentionally MASKED_FOR_PRETRAINING", "held-out representation target is stop_gradient"]
+      },
+      "output_terms": [
+        {"term": "masked_representation_reconstruction", "loss": "fixed_equal_sum_of_component_mean_squared_error_and_cosine_distance", "target": "detached pre-mask meaningful evidence representation", "weight": 1.0},
+        {"term": "masked_geometry_reconstruction", "loss": "masked_smooth_l1", "target": "valid typed geometry components when configured", "weight": 1.0}
+      ],
+      "validity_mask_source": ["native_observation_valid", "evidence_valid", "training_mask_selection", "target_component_valid", "integrity_quarantine_mask"],
+      "reduction_policy": {"normalization_unit": "per_intentionally_masked_valid_evidence_unit", "within_sample": "mean_over_valid_masked_units", "across_batch": "mean_over_samples_with_any_valid_unit", "zero_valid": "connected_zero"},
+      "default_weight": 1.0,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "detached_source_precision", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["cosine_norm", "loss_reduction"]}
+    },
+    {
+      "objective_id": "full_partial_world_consistency",
+      "objective_version": "0.1.0",
+      "family": "cooperative_robustness",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch_or_HistoryOnlyTrajectoryInput", "FullEvidenceWorldSnapshot", "PartialEvidenceWorldSnapshot", "SupportGraph", "TrainingMaskProvenance"],
+      "required_supervision": {
+        "type": "self_supervised_teacher_student",
+        "ground_truth_required": false,
+        "requirements": ["full and partial passes share the same native sample", "teacher target is detached", "removed-source dependency is known structurally"]
+      },
+      "output_terms": [
+        {"term": "retained_support_world_consistency", "loss": "cosine_distance_plus_0.1_times_center_smooth_l1_sum_when_both_centers_valid", "target": "detached full-view teacher hypothesis with structurally shared surviving support", "weight": 1.0},
+        {"term": "removed_exclusive_support_nonforcing", "loss": "none", "target": "teacher beliefs supported exclusively by removed evidence are excluded", "weight": 0.0}
+      ],
+      "validity_mask_source": ["hypothesis_valid", "support_graph_remaining_support", "full_partial_correspondence_valid", "training_intervention_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_supported_world_hypothesis", "within_sample": "mean_over_hypotheses_with_remaining_support", "across_batch": "mean_over_valid_samples", "zero_valid": "connected_zero"},
+      "default_weight": 1.0,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "fp32_detached", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["hypothesis_distance", "support_weight_normalization", "loss_reduction"]}
+    },
+    {
+      "objective_id": "cross_modal_local_consistency",
+      "objective_version": "0.1.0",
+      "family": "heterogeneous_evidence_alignment",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch", "CameraEvidence", "LidarEvidence", "TransformGraph"],
+      "required_supervision": {
+        "type": "geometry_gated_self_supervision",
+        "ground_truth_required": false,
+        "requirements": ["camera and lidar are native VALID", "same physical agent and compatible time", "cross-modal geometry relation is valid"]
+      },
+      "output_terms": [
+        {"term": "compatible_region_embedding", "loss": "one_minus_dot_of_l2_normalized_128d_projected_camera_and_lidar_embeddings", "target": "geometrically compatible but modality-preserving representations", "weight": 1.0},
+        {"term": "modality_identity_preservation", "loss": "mean_squared_softmax_probability_error_against_two_row_camera_lidar_identity_matrix", "target": "camera and lidar representations retain their respective camera and lidar class identities", "weight": 0.1}
+      ],
+      "validity_mask_source": ["camera_valid", "lidar_valid", "calibration_valid", "temporal_compatibility_valid", "geometry_correspondence_valid", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_cross_modal_correspondence", "within_sample": "mean_over_valid_correspondences", "across_batch": "mean_over_valid_agent_times", "zero_valid": "connected_zero"},
+      "default_weight": 0.25,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "same_as_forward", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["embedding_norm", "contrastive_logsumexp", "loss_reduction"]}
+    },
+    {
+      "objective_id": "cross_agent_world_consistency",
+      "objective_version": "0.1.0",
+      "family": "cooperative_world_alignment",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch", "PerAgentComposedEvidence", "WorldLedgerSnapshot", "AssociationDiagnostics"],
+      "required_supervision": {
+        "type": "selected_support_gated_self_consistency_with_optional_gt_evaluation",
+        "ground_truth_required": false,
+        "requirements": ["at least two valid source agents support one fused hypothesis", "selected support relations come only from production M2C geometry/time/uncertainty association", "the fused target includes compared support and is not claimed independent", "GT identity never creates inference candidates"]
+      },
+      "output_terms": [
+        {"term": "compatible_cross_agent_belief", "loss": "cosine_distance_plus_0.1_times_center_smooth_l1_when_geometry_valid", "target": "each selected source-agent support pool remains consistent with its fused world hypothesis; this is not a held-out independent target", "weight": 1.0}
+      ],
+      "validity_mask_source": ["agent_valid", "evidence_valid", "selected_support_relation", "geometry_time_compatibility", "hypothesis_valid", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_selected_supported_agent_world_relation", "within_sample": "mean_over_selected_supported_agents_for_each_fused_hypothesis", "across_batch": "mean_over_multi_agent_samples", "zero_valid": "connected_zero"},
+      "default_weight": 0.5,
+      "precision_requirements": {"forward": "bf16_with_existing_fp32_association_islands", "target": "same_as_forward", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["association_probabilities", "geometry_distance", "loss_reduction"]}
+    },
+    {
+      "objective_id": "temporal_world_prediction",
+      "objective_version": "0.1.0",
+      "family": "temporal_world_modeling",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch_or_HistoryOnlyTrajectoryInput", "WorldLedgerHistory", "FutureWorldSnapshot", "TemporalDescriptor"],
+      "required_supervision": {
+        "type": "future_observation_self_supervision",
+        "ground_truth_required": false,
+        "requirements": ["sequence ordering is authoritative", "future snapshot is observed", "precise and ordinal timing regimes remain distinct"]
+      },
+      "output_terms": [
+        {"term": "next_world_embedding", "loss": "equal_mean_of_componentwise_mean_smooth_l1_and_one_minus_cosine_similarity", "target": "detached future world representation", "weight": 1.0},
+        {"term": "next_geometry_state", "loss": "mean_diagonal_xyz_gaussian_nll_with_softplus_scale_plus_0.001", "target": "future observed XYZ center when prior and future XYZ are valid", "weight": 1.0},
+        {"term": "next_lifecycle_state", "loss": "cross_entropy_over_versioned_hypothesis_lifecycle_codes", "target": "future observed lifecycle state", "weight": 1.0}
+      ],
+      "validity_mask_source": ["sequence_valid", "temporal_valid", "future_observation_valid", "hypothesis_correspondence_valid", "timing_regime_mask", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_sequence_transition_with_valid_target", "within_sample": "mean_over_valid_future_hypotheses_then_terms", "across_batch": "mean_over_valid_transitions_separately_by_timing_regime", "zero_valid": "connected_zero"},
+      "default_weight": 1.0,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "fp32_detached_for_numeric_state", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["time_delta_arithmetic_when_precise", "probability_normalization", "heteroscedastic_loss", "loss_reduction"]}
+    },
+    {
+      "objective_id": "world_state_denoising",
+      "objective_version": "0.1.0",
+      "family": "intervention_recovery",
+      "kind": "task_independent",
+      "required_input_types": ["CooperativeBatch_or_HistoryOnlyTrajectoryInput", "PerturbedEvidenceOrState", "CleanWorldTarget", "TrainingInterventionProvenance"],
+      "required_supervision": {
+        "type": "synthetic_intervention_self_supervision",
+        "ground_truth_required": false,
+        "requirements": ["clean native input remains unchanged", "perturbation is bounded and separately recorded", "recovery is required only where evidence supports it"]
+      },
+      "output_terms": [
+        {"term": "denoised_world_representation", "loss": "componentwise_mean_smooth_l1", "target": "detached clean world representation", "weight": 1.0},
+        {"term": "denoised_geometry", "loss": "componentwise_mean_xyz_smooth_l1", "target": "clean XYZ center when all XYZ components are valid", "weight": 1.0}
+      ],
+      "validity_mask_source": ["clean_target_valid", "intervention_valid", "recoverable_support_mask", "hypothesis_valid", "integrity_quarantine_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_perturbed_world_element", "within_sample": "mean_over_recoverable_elements", "across_batch": "mean_over_valid_interventions", "zero_valid": "connected_zero"},
+      "default_weight": 0.5,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "fp32_detached_for_geometry", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["perturbation_parameter_arithmetic", "geometry_loss", "loss_reduction"]}
+    },
+    {
+      "objective_id": "evidence_support_consistency",
+      "objective_version": "0.1.0",
+      "family": "provenance_grounding",
+      "kind": "task_independent",
+      "required_input_types": ["WorldLedgerSnapshot", "SupportGraph", "SourceRemovalIntervention", "WorldReadout"],
+      "required_supervision": {
+        "type": "structural_provenance_supervision",
+        "ground_truth_required": false,
+        "requirements": ["support graph is structural provenance", "source removal is explicitly recorded", "attention values are never relabeled as provenance"]
+      },
+      "output_terms": [
+        {"term": "support_dependency_prediction", "loss": "binary_cross_entropy_over_every_positive_support_edge_plus_one_deterministic_lexicographic_non_support_edge_per_hypothesis_when_available", "target": "structural source dependency versus explicit deterministic non-edge", "weight": 1.0},
+        {"term": "source_removal_response", "loss": "relu_of_partial_belief_minus_detached_full_belief_plus_0.05_when_removed_support_intersects_else_smooth_l1_partial_to_detached_full", "target": "belief response conditioned on whether removed source supported it", "weight": 1.0}
+      ],
+      "validity_mask_source": ["support_edge_valid", "deterministic_non_support_edge_available", "source_observation_valid", "hypothesis_valid", "intervention_valid", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_structural_support_edge_or_deterministic_non_support_edge_or_removal_trial", "within_sample": "mean_over_valid_support_non_support_and_removal_relations", "across_batch": "mean_over_samples_with_support", "zero_valid": "connected_zero"},
+      "default_weight": 0.25,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "integer_or_boolean_structural_target", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["binary_logits_loss", "loss_reduction"]}
+    },
+    {
+      "objective_id": "conflict_preservation",
+      "objective_version": "0.1.0",
+      "family": "multi_hypothesis_reasoning",
+      "kind": "task_independent",
+      "required_input_types": ["WorldLedgerSnapshot", "ConflictGraph", "HypothesisValidityMask"],
+      "required_supervision": {
+        "type": "structural_conflict_supervision",
+        "ground_truth_required": false,
+        "requirements": ["incompatibility is supported by evidence structure or controlled fixture", "only valid hypotheses participate", "no requirement to fill all K_h slots"]
+      },
+      "output_terms": [
+        {"term": "conflicting_hypothesis_separation", "loss": "relu_of_1.0_minus_euclidean_embedding_distance", "target": "incompatible alternatives remain distinguishable", "weight": 1.0},
+        {"term": "unsupported_hypothesis_suppression", "loss": "binary_cross_entropy_with_logits_against_zero_for_each_unused_capacity_cell_in_a_slot_with_a_valid_conflict_pair", "target": "unused hypothesis capacity remains invalid rather than fabricated", "weight": 0.1}
+      ],
+      "validity_mask_source": ["conflict_edge_valid", "hypothesis_valid", "evidence_support_valid", "controlled_fixture_or_native_conflict_valid"],
+      "reduction_policy": {"normalization_unit": "per_valid_conflict_or_unsupported_hypothesis_relation", "within_sample": "mean_over_valid_conflict_and_suppression_relations", "across_batch": "mean_over_samples_with_conflict", "zero_valid": "connected_zero"},
+      "default_weight": 0.25,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "structural_target", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["pairwise_distance", "margin_loss", "loss_reduction"]}
+    },
+    {
+      "objective_id": "evidence_strength_learning",
+      "objective_version": "0.1.0",
+      "family": "evidence_quality",
+      "kind": "task_independent",
+      "required_input_types": ["AlignedComposedEvidence", "TransformValidity", "TypedGeometryValidity", "LeafSourceProvenance", "TemporalFreshness"],
+      "required_supervision": {
+        "type": "prediction_independent_structural_proxy_supervision_v1",
+        "ground_truth_required": false,
+        "requirements": ["proxy is 0.3 transform validity plus 0.3 typed geometry availability plus 0.2 leaf-source provenance plus 0.2 one-step freshness", "proxy never consumes association route, predicted strength, agreement, conflict, or learned uncertainty", "output is labeled uncalibrated evidence strength"]
+      },
+      "output_terms": [
+        {"term": "evidence_strength_rank_or_regression", "loss": "binary_cross_entropy_against_geoproof_structural_evidence_strength_proxy_v1", "target": "prediction-independent versioned structural evidence-quality proxy", "weight": 1.0}
+      ],
+      "validity_mask_source": ["evidence_valid", "proxy_component_validity", "integrity_quarantine_mask", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_evidence_strength_proxy", "within_sample": "mean_over_valid_evidence", "across_batch": "mean_over_valid_samples", "zero_valid": "connected_zero"},
+      "default_weight": 0.1,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "fp32_proxy", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["ranking_loss", "loss_reduction"]}
+    },
+    {
+      "objective_id": "learned_uncertainty_nll",
+      "objective_version": "0.1.0",
+      "family": "learned_model_uncertainty",
+      "kind": "task_independent_auxiliary",
+      "required_input_types": ["WorldPredictionWithLearnedUncertainty", "ValidNumericTarget", "UncertaintyTypeDescriptor"],
+      "required_supervision": {
+        "type": "observed_target_likelihood",
+        "ground_truth_required": false,
+        "requirements": ["numeric target is valid", "learned uncertainty is typed separately from source physical covariance and unknown source uncertainty", "optimization does not imply calibration"]
+      },
+      "output_terms": [
+        {"term": "heteroscedastic_or_mixture_nll", "loss": "full_covariance_xyz_gaussian_nll_from_positive_lower_triangular_cholesky_parameters", "target": "matched valid observed XYZ center", "weight": 1.0},
+        {"term": "covariance_regularization", "loss": "mean_squared_log_diagonal_scale_excess_outside_absolute_bound_4.0_clamped_per_component_to_16.0", "target": "finite positive-definite learned covariance", "weight": 0.01}
+      ],
+      "validity_mask_source": ["target_numeric_valid", "learned_uncertainty_valid", "uncertainty_type_is_learned", "hypothesis_valid", "training_mask"],
+      "reduction_policy": {"normalization_unit": "per_valid_probabilistic_target", "within_sample": "mean_over_valid_targets", "across_batch": "mean_over_valid_samples", "zero_valid": "connected_zero"},
+      "default_weight": 0.25,
+      "precision_requirements": {"forward": "bf16_except_sensitive_islands", "target": "fp32", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["covariance_parameterization", "cholesky", "triangular_solve", "log_determinant", "logsumexp", "nll_reduction"]}
+    },
+    {
+      "objective_id": "world_detection",
+      "objective_version": "0.1.0",
+      "family": "world_state_detection",
+      "kind": "supervised",
+      "required_input_types": ["WorldLedgerSnapshot", "DetectionReadout", "CanonicalWorldObjects"],
+      "required_supervision": {
+        "type": "canonical_3d_world_detection_targets",
+        "ground_truth_required": true,
+        "requirements": ["task availability is VALID", "GT assignment occurs only in the supervision matcher", "ledger inference never consumes assignment or GT identity"]
+      },
+      "output_terms": [
+        {"term": "objectness", "loss": "binary_cross_entropy_with_logits_for_matched_positive_and_complete_scene_unmatched_valid_negative", "target": "matched entity versus valid no-object assignment", "weight": 1.0},
+        {"term": "center_3d", "loss": "componentwise_mean_xyz_smooth_l1_over_matches", "target": "canonical 3D center", "weight": 1.0},
+        {"term": "dimensions_3d", "loss": "componentwise_mean_lwh_smooth_l1_over_matches", "target": "positive canonical dimensions", "weight": 1.0},
+        {"term": "orientation", "loss": "one_minus_absolute_dot_of_unit_prediction_and_normalized_target_quaternions", "target": "canonical orientation modulo quaternion sign", "weight": 1.0}
+      ],
+      "validity_mask_source": ["task_availability.world_state_3d_detection", "split_training_eligible", "ground_truth_availability", "object_valid", "box_component_valid", "integrity_quarantine_mask", "hypothesis_valid"],
+      "reduction_policy": {"normalization_unit": "per_scene_with_component_terms_normalized_per_valid_matched_entity", "within_sample": "sum_component_means_with_configured_term_weights", "across_batch": "mean_over_scenes_with_valid_detection_supervision", "zero_valid": "connected_zero"},
+      "default_weight": 1.0,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "fp32", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["supervision_matching_cost", "periodic_orientation_loss", "box_regression_reduction"]}
+    },
+    {
+      "objective_id": "semantic_classification",
+      "objective_version": "0.1.0",
+      "family": "world_semantics",
+      "kind": "supervised",
+      "required_input_types": ["WorldLedgerSnapshot", "SemanticReadout", "CanonicalSemanticTargets"],
+      "required_supervision": {
+        "type": "canonical_versioned_ontology_target",
+        "ground_truth_required": true,
+        "requirements": ["semantic task availability is VALID", "unknown class ID 0 is a valid class target and never background", "unmapped class retains raw source label", "trajectory-native canonical class supervision is source-semantic preservation/readout and is evaluated separately from independent sensor semantic recognition"]
+      },
+      "output_terms": [
+        {"term": "semantic_closed_set_logits", "loss": "cross_entropy_over_versioned_closed_set_class_id", "target": "canonical ontology class including explicit unknown", "weight": 1.0}
+      ],
+      "validity_mask_source": ["task_availability.semantic_class", "split_training_eligible", "semantic_target_valid", "object_valid", "integrity_quarantine_mask", "matched_prediction_valid"],
+      "reduction_policy": {"normalization_unit": "per_valid_semantic_entity", "within_sample": "mean_over_valid_matched_entities", "across_batch": "mean_over_scenes_with_valid_semantics", "zero_valid": "connected_zero"},
+      "default_weight": 0.5,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "integer_class_id", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["log_softmax", "class_weight_normalization", "loss_reduction"]}
+    },
+    {
+      "objective_id": "tracking_persistence",
+      "objective_version": "0.1.0",
+      "family": "persistent_identity",
+      "kind": "supervised",
+      "required_input_types": ["WorldLedgerHistory", "TrackingReadout", "AuthoritativeNativeTrackTargets"],
+      "required_supervision": {
+        "type": "authoritative_tracking_target",
+        "ground_truth_required": true,
+        "requirements": ["tracking task availability is VALID", "native track contract is authoritative", "physical annotation/GT track ID is target only and never ledger association input", "published trajectory-native track UID retains its separately approved observed-source continuation role", "datasets without authoritative tracks are masked", "track identities are sequence-scoped before metric comparison", "embedding relations are limited to matched targets inside one canonical sequence state", "persistence means the current authoritative track was observed at an earlier distinct selected history timestamp", "M2D lifecycle supervision derives only NEW or ACTIVE from that backward-looking history predicate"]
+      },
+      "output_terms": [
+        {"term": "persistence", "loss": "binary_cross_entropy_with_logits_against_backward_history_presence", "target": "current authoritative track observed at an earlier distinct selected history timestamp", "weight": 1.0},
+        {"term": "within_state_identity_metric", "loss": "one_minus_cosine_for_same_identity_else_relu_of_cosine_minus_0.2_for_different_identity", "target": "authoritative same/different identity relations among matched targets in one canonical sequence state", "weight": 1.0},
+        {"term": "lifecycle", "loss": "cross_entropy_over_two_class_new_active_domain", "target": "derived NEW when no earlier selected history observation exists or ACTIVE when it does; no other lifecycle state is fabricated", "weight": 1.0}
+      ],
+      "validity_mask_source": ["task_availability.tracking_identity", "split_training_eligible", "track_id_authoritative", "sequence_valid", "temporal_valid", "track_state_valid", "matched_prediction_valid", "hypothesis_valid"],
+      "reduction_policy": {"normalization_unit": "per_sequence_state_with_track_transitions_and_identity_relations", "within_sample": "mean_over_valid_track_transition_terms_plus_mean_over_valid_within_state_identity_relations", "across_batch": "mean_over_sequences_with_valid_tracking", "zero_valid": "connected_zero"},
+      "default_weight": 0.5,
+      "precision_requirements": {"forward": "bf16_or_fp32", "target": "integer_identity_and_fp32_state", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["supervision_assignment_cost", "embedding_norm", "loss_reduction"]}
+    },
+    {
+      "objective_id": "trajectory_forecasting",
+      "objective_version": "0.1.0",
+      "family": "multi_modal_forecasting",
+      "kind": "supervised",
+      "required_input_types": ["WorldLedgerHistory", "ForecastingReadout", "CanonicalTrajectoryTargets", "TemporalDescriptor"],
+      "required_supervision": {
+        "type": "authoritative_future_trajectory_target",
+        "ground_truth_required": true,
+        "requirements": ["trajectory forecasting task availability is VALID", "future timestamps and coordinates are authoritative", "missing optional components remain masked", "fixed horizons require an explicit approved task preprocessing policy"]
+      },
+      "output_terms": [
+        {"term": "trajectory_mode_logits", "loss": "cross_entropy_against_detached_best_mode_selected_by_mean_valid_horizon_xy_smooth_l1_sum", "target": "best valid future mode under the frozen positional criterion", "weight": 1.0},
+        {"term": "future_positions", "loss": "best_mode_mean_over_valid_horizons_of_xy_smooth_l1_sum", "target": "timestamp-indexed valid future positions", "weight": 1.0},
+        {"term": "future_uncertainty", "loss": "best_mode_mean_bivariate_gaussian_nll_from_positive_lower_triangular_cholesky_parameters", "target": "valid future XY states with learned uncertainty typed separately", "weight": 1.0},
+        {"term": "mode_diversity", "loss": "mean_relu_of_0.5_minus_pairwise_euclidean_terminal_mode_distance", "target": "distinct valid future modes without imposing a fixed mode count", "weight": 0.05}
+      ],
+      "validity_mask_source": ["task_availability.trajectory_forecasting", "split_training_eligible", "authoritative_track_id", "future_state_valid", "timestamp_valid", "coordinate_frame_valid", "component_valid", "trajectory_mode_valid"],
+      "reduction_policy": {"normalization_unit": "per_valid_track_forecast_query", "within_sample": "mean_over_tracks_after_each_track_is_normalized_by_valid_future_timestamps", "across_batch": "mean_over_trajectory_scenes_with_valid_queries", "zero_valid": "connected_zero"},
+      "default_weight": 1.0,
+      "precision_requirements": {"forward": "bf16_except_sensitive_islands", "target": "fp32", "loss": "fp32", "accumulation": "fp32", "fp32_islands": ["timestamp_horizon_arithmetic", "mode_logsumexp", "covariance_cholesky", "mixture_nll", "ade_fde_accumulation", "loss_reduction"]}
+    }
+  ]
+}

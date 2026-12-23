@@ -1,0 +1,515 @@
+{
+  "$id": "urn:geoproof-v2x:model-input:1.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "batches": {
+    "CooperativeBatch": {
+      "coordinate_frame_table": {
+        "field": "coordinate_frames.frame_ids",
+        "ordering": "unique exact strings sorted by Unicode code-point order",
+        "ordering_policy_id": "geoproof-coordinate-frame-exact-string-codepoint-order-v1",
+        "sentinel": null,
+        "value_type": "exact non-empty canonical string"
+      },
+      "tensors": {
+        "agents.intentional_absence": {
+          "dtype": "bool",
+          "meaning": "intentional canonical modality absence",
+          "shape": [
+            "B",
+            "T",
+            "A",
+            "4 modalities"
+          ]
+        },
+        "agents.physical": {
+          "dtype": "bool",
+          "meaning": "physical canonical agent, excluding derived observations",
+          "shape": [
+            "B",
+            "T",
+            "A"
+          ]
+        },
+        "agents.receiver": {
+          "dtype": "bool",
+          "meaning": "canonical receiver provenance",
+          "shape": [
+            "B",
+            "T",
+            "A"
+          ]
+        },
+        "agents.role": {
+          "dtype": "int8",
+          "meaning": "AgentRoleCode; never receiver-by-order",
+          "shape": [
+            "B",
+            "A"
+          ]
+        },
+        "agents.valid": {
+          "dtype": "bool",
+          "meaning": "canonical agent is available at this time",
+          "shape": [
+            "B",
+            "T",
+            "A"
+          ]
+        },
+        "cameras.images": {
+          "dtype": "uint8",
+          "meaning": "packed deterministic RGB decode and versioned letterbox",
+          "shape": [
+            "N_camera",
+            "3",
+            "H_policy",
+            "W_policy"
+          ]
+        },
+        "cameras.index": {
+          "dtype": "int64",
+          "meaning": "row to [batch,time,agent,camera_slot]",
+          "shape": [
+            "N_camera",
+            "4"
+          ]
+        },
+        "cameras.model_intrinsics": {
+          "dtype": "float64",
+          "meaning": "intrinsics adjusted only by recorded deterministic preprocessing",
+          "shape": [
+            "N_camera",
+            "3",
+            "3"
+          ],
+          "validity_mask": "cameras.intrinsic_valid"
+        },
+        "cameras.optical_to_sensor_basis": {
+          "dtype": "float64",
+          "meaning": "authenticated O(3) basis mapping normalized optical rays into the physical camera sensor frame; never a TransformGraph edge",
+          "shape": [
+            "N_camera",
+            "3",
+            "3"
+          ],
+          "validity_mask": "cameras.optical_to_sensor_basis_valid"
+        },
+        "cameras.optical_to_sensor_basis_valid": {
+          "dtype": "bool",
+          "meaning": "must be true for every packed camera; legacy bare cameras fail closed",
+          "shape": [
+            "N_camera"
+          ]
+        },
+        "cameras.raw_intrinsics": {
+          "dtype": "float64",
+          "meaning": "native image-coordinate calibration",
+          "shape": [
+            "N_camera",
+            "3",
+            "3"
+          ],
+          "validity_mask": "cameras.intrinsic_valid"
+        },
+        "lidars.native_feature_name_index": {
+          "dtype": "int64",
+          "meaning": "native scalar to exact header/schema field name",
+          "shape": [
+            "N_native_scalars"
+          ]
+        },
+        "lidars.native_feature_point_index": {
+          "dtype": "int64",
+          "meaning": "native scalar to point row",
+          "shape": [
+            "N_native_scalars"
+          ]
+        },
+        "lidars.native_feature_values": {
+          "dtype": "float64",
+          "meaning": "packed non-XYZ native channels without semantic renaming",
+          "shape": [
+            "N_native_scalars"
+          ]
+        },
+        "lidars.point_observation_index": {
+          "dtype": "int64",
+          "meaning": "point row to packed LiDAR observation",
+          "shape": [
+            "N_points"
+          ]
+        },
+        "lidars.xyz": {
+          "dtype": "float32",
+          "meaning": "packed canonical XYZ retaining every decoded row",
+          "shape": [
+            "N_points",
+            "3"
+          ],
+          "validity_mask": "lidars.point_valid"
+        },
+        "maps.geometry_xyz": {
+          "dtype": "float32",
+          "meaning": "packed native map geometry",
+          "shape": [
+            "N_map_points",
+            "3"
+          ]
+        },
+        "maps.point_feature_index": {
+          "dtype": "int64",
+          "meaning": "map point to typed feature record",
+          "shape": [
+            "N_map_points"
+          ]
+        },
+        "objects.boxes_center_size_quaternion": {
+          "dtype": "float32",
+          "meaning": "center xyz, size lwh, quaternion xyzw; only valid canonical boxes",
+          "shape": [
+            "N_objects",
+            "10"
+          ]
+        },
+        "objects.coordinate_frame_index": {
+          "dtype": "int64",
+          "meaning": "object row to exact source Box3D.frame_id in coordinate_frames.frame_ids",
+          "shape": [
+            "N_objects"
+          ]
+        },
+        "objects.index": {
+          "dtype": "int64",
+          "meaning": "row to [batch,time,source_agent_or_-1,world0_local1]",
+          "shape": [
+            "N_objects",
+            "4"
+          ]
+        },
+        "objects.track_index": {
+          "dtype": "int64",
+          "meaning": "per-sample authoritative packed track index only",
+          "shape": [
+            "N_objects"
+          ],
+          "validity_mask": "objects.track_valid"
+        },
+        "signals.coordinate_frame_index": {
+          "dtype": "int64",
+          "meaning": "signal row to exact authoritative canonical frame in coordinate_frames.frame_ids",
+          "shape": [
+            "N_signals"
+          ]
+        },
+        "signals.position_xyz": {
+          "dtype": "float32",
+          "meaning": "signal position placeholder",
+          "shape": [
+            "N_signals",
+            "3"
+          ],
+          "validity_mask": "signals.xy_valid and signals.z_valid"
+        },
+        "temporal.ordinal_position": {
+          "dtype": "int64",
+          "meaning": "authoritative ordinal position only",
+          "shape": [
+            "B",
+            "T"
+          ],
+          "validity_mask": "temporal.ordinal_valid"
+        },
+        "temporal.precise_time_valid": {
+          "dtype": "bool",
+          "meaning": "numeric timestamp has authoritative SI-time semantics",
+          "shape": [
+            "B",
+            "T"
+          ]
+        },
+        "temporal.reference_timestamp": {
+          "dtype": "float64",
+          "meaning": "canonical reference time; placeholder when invalid",
+          "shape": [
+            "B",
+            "T"
+          ],
+          "validity_mask": "temporal.precise_time_valid"
+        },
+        "temporal.valid": {
+          "dtype": "bool",
+          "meaning": "real canonical scene versus left padding",
+          "shape": [
+            "B",
+            "T"
+          ]
+        },
+        "transforms.agent_to_world": {
+          "dtype": "float64",
+          "meaning": "canonical agent-frame to world-frame column-vector transform",
+          "shape": [
+            "B",
+            "T",
+            "A",
+            "4",
+            "4"
+          ],
+          "validity_mask": "transforms.agent_to_world_valid"
+        },
+        "transforms.pairwise_transform": {
+          "dtype": "float64",
+          "meaning": "T[i,j] maps canonical agent i into canonical agent j",
+          "shape": [
+            "B",
+            "T",
+            "A_source",
+            "A_target",
+            "4",
+            "4"
+          ],
+          "validity_mask": "transforms.pairwise_transform_valid"
+        },
+        "transforms.world_to_agent": {
+          "dtype": "float64",
+          "meaning": "world-frame to canonical agent-frame transform",
+          "shape": [
+            "B",
+            "T",
+            "A",
+            "4",
+            "4"
+          ],
+          "validity_mask": "transforms.world_to_agent_valid"
+        }
+      }
+    },
+    "TrajectoryBatch": {
+      "coordinate_frame_table": {
+        "field": "coordinate_frames.frame_ids",
+        "ordering": "unique exact strings sorted by Unicode code-point order",
+        "ordering_policy_id": "geoproof-coordinate-frame-exact-string-codepoint-order-v1",
+        "sentinel": null,
+        "value_type": "exact non-empty canonical string"
+      },
+      "tensors": {
+        "maps.reference_only": {
+          "dtype": "bool",
+          "meaning": "canonical map is provenance-backed reference rather than inline geometry",
+          "shape": [
+            "B"
+          ]
+        },
+        "signals.coordinate_frame_index": {
+          "dtype": "int64",
+          "meaning": "trajectory-native signal row to exact signal.frame_id interned in coordinate_frames.frame_ids",
+          "shape": [
+            "N_signals"
+          ]
+        },
+        "signals.position_xyz": {
+          "dtype": "float64",
+          "meaning": "trajectory-native signal x/y and nullable z",
+          "shape": [
+            "N_signals",
+            "3"
+          ],
+          "validity_mask": "signals.xy_valid and signals.z_valid"
+        },
+        "trajectories.acceleration_xyz": {
+          "dtype": "float32",
+          "meaning": "complete native acceleration only",
+          "shape": [
+            "N_states",
+            "3"
+          ],
+          "validity_mask": "trajectories.acceleration_valid"
+        },
+        "trajectories.coordinate_frame_index": {
+          "dtype": "int64",
+          "meaning": "state row to corresponding native track coordinate_frame_id interned in coordinate_frames.frame_ids",
+          "shape": [
+            "N_states"
+          ]
+        },
+        "trajectories.dimensions_lwh": {
+          "dtype": "float32",
+          "meaning": "complete native dimensions only",
+          "shape": [
+            "N_states",
+            "3"
+          ],
+          "validity_mask": "trajectories.dimensions_valid"
+        },
+        "trajectories.heading": {
+          "dtype": "float32",
+          "meaning": "native observed heading",
+          "shape": [
+            "N_states"
+          ],
+          "validity_mask": "trajectories.heading_valid"
+        },
+        "trajectories.scene_offsets": {
+          "dtype": "int64",
+          "meaning": "packed state offsets by TrajectoryScene/task window",
+          "shape": [
+            "B+1"
+          ]
+        },
+        "trajectories.state_scene_index": {
+          "dtype": "int64",
+          "meaning": "state to batch scene",
+          "shape": [
+            "N_states"
+          ]
+        },
+        "trajectories.state_track_index": {
+          "dtype": "int64",
+          "meaning": "state to authoritative per-scene packed track",
+          "shape": [
+            "N_states"
+          ]
+        },
+        "trajectories.timestamp_axis_offsets": {
+          "dtype": "int64",
+          "meaning": "selected native timestamp-axis offsets",
+          "shape": [
+            "B+1"
+          ]
+        },
+        "trajectories.timestamp_axis_seconds": {
+          "dtype": "float64",
+          "meaning": "deterministically parsed native timestamp identities",
+          "shape": [
+            "N_axis_times"
+          ]
+        },
+        "trajectories.velocity_xy": {
+          "dtype": "float32",
+          "meaning": "complete native planar velocity only",
+          "shape": [
+            "N_states",
+            "2"
+          ],
+          "validity_mask": "trajectories.velocity_valid"
+        },
+        "trajectories.xy": {
+          "dtype": "float64",
+          "meaning": "required finite native x/y",
+          "shape": [
+            "N_states",
+            "2"
+          ]
+        },
+        "trajectories.z": {
+          "dtype": "float64",
+          "meaning": "zero storage placeholder is never semantic missing data",
+          "shape": [
+            "N_states"
+          ],
+          "validity_mask": "trajectories.z_valid"
+        }
+      }
+    }
+  },
+  "byte_serialization": {
+    "byte_order_mark": false,
+    "encoding": "UTF-8",
+    "line_ending": "CRLF"
+  },
+  "camera_distortion_descriptor": {
+    "cardinality": "exactly_one_per_camera_observation",
+    "descriptor_version": "1.0.0",
+    "required_projection_disposition": "pinhole_projection_ready",
+    "schema_id": "urn:geoproof-v2x:camera-distortion-descriptor:1.0.0",
+    "unknown_pixel_domain": "fail_closed"
+  },
+  "camera_geometry_descriptor": {
+    "cardinality": "exactly_one_per_camera_observation",
+    "descriptor_version": "1.0.0",
+    "legacy_bare_camera": "fail_closed",
+    "schema_id": "urn:geoproof-v2x:camera-geometry-descriptor:1.0.0"
+  },
+  "camera_record_sidecar_binding": {
+    "carrier": "cameras.records[N_camera]",
+    "distortion_digest_field": "camera_distortion_sha256",
+    "distortion_payload_field": "camera_distortion_payload_json",
+    "geometry_digest_field": "camera_geometry_sha256",
+    "geometry_payload_field": "camera_geometry_payload_json",
+    "hostile_mutation_disposition": "fail_closed",
+    "payload_encoding": "canonical_json_utf8_exact_bytes",
+    "validation": "recompute both SHA-256 digests; parse under the routed observation identity and physical frame; require exact equality with the packed basis, convention, descriptor versions, distortion model, pixel domain, and pinhole-readiness disposition; require both sidecar digests in the cooperative sample identity commitment"
+  },
+  "dataset_contract_version": "1.5",
+  "defaults": {
+    "A_max": 8,
+    "C_max": 4,
+    "T_hist": 5
+  },
+  "downstream_compatibility": {
+    "legacy_checkpoint_resume_into_1_1_0": "forbidden",
+    "m2e_frozen_science_and_checkpoints_requiring_model_input_1_0_2": "incompatible_fresh_scientific_validation_required",
+    "world_ledger_interface_0_1_1_requiring_model_input_1_0_2": "incompatible_new_downstream_interface_required"
+  },
+  "interface_version": "1.1.0",
+  "observation_status_codes": {
+    "decoder_failure": 5,
+    "integrity_quarantined": 4,
+    "intentional_absence": 2,
+    "missing_raw_asset": 3,
+    "padding": 0,
+    "valid": 1
+  },
+  "payload_compatibility_fields": [
+    "policy_id",
+    "storage_format",
+    "disposition",
+    "raw_data_ref",
+    "raw_sha256",
+    "raw_file_size_bytes",
+    "declared_compressed_size",
+    "declared_uncompressed_size",
+    "tail_length"
+  ],
+  "payload_compatibility_policies": {
+    "geoproof-pcd-declared-payload-zero-tail-v1": {
+      "accepted_trailing_bytes": "all bytes must equal 0x00",
+      "declared_payload_only": true,
+      "nonzero_tail": "fail_closed",
+      "raw_rewrite": false,
+      "terminology": "undeclared zero-valued transport tail"
+    }
+  },
+  "provenance_record_fields": [
+    "canonical_uid",
+    "dataset_id",
+    "split",
+    "root_uid",
+    "time_identity",
+    "time_seconds",
+    "agent_id",
+    "sensor_id",
+    "source_annotation_id",
+    "raw_artifacts",
+    "source_ids",
+    "integrity_dispositions",
+    "supervision_origin",
+    "payload_compatibility"
+  ],
+  "root_union": [
+    "CooperativeBatch",
+    "TrajectoryBatch"
+  ],
+  "rules": {
+    "camera_geometry": "Model Input 1.1.0 requires exactly one authenticated camera-geometry descriptor and one authenticated pinhole-ready distortion/pixel-domain descriptor per camera; optical_to_sensor_basis is applied to every pinhole ray and is never inserted into the proper-SE(3) transform graph; unknown, raw-distorted, and legacy bare cameras fail closed",
+    "capacity": "exceeding A_max or C_max fails closed; silent truncation forbidden",
+    "device": "portable torch.Tensor.to(device); no CUDA-only API",
+    "nullable_trajectory_fields": "zero placeholder is valid only with the corresponding false validity mask",
+    "padding": "left history only; never duplicate current scene or fabricate timestamps",
+    "payloads": "strict deterministic decode; no raw rewrite, inferred repair, random augmentation, voxelization, or encoder; binary_compressed PCD obeys its declared compressed slice and only the versioned all-zero undeclared-tail exception",
+    "provenance": "every major packed row resolves by stable integer into a batch-level provenance table",
+    "unknown_classes": "explicit class id 0; never background",
+    "unknown_transforms": "identity storage placeholder permitted only with false validity mask"
+  },
+  "title": "GeoProof-V2X Model Input Interface v1",
+  "type": "object"
+}

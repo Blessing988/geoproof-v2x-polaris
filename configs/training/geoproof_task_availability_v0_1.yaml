@@ -1,0 +1,447 @@
+{
+  "schema_version": "geoproof.task_availability.v0.1",
+  "matrix_version": "0.1.0",
+  "dataset_contract_version": "1.5",
+  "model_input_interface_version": "1.0.2",
+  "status_model": {
+    "native_availability_codes": {
+      "VALID": "authoritative supervision or source evidence is available under the declared scope",
+      "NOT_ANNOTATED": "the released product does not publish this target; absence is not a negative",
+      "HIDDEN": "ground truth is withheld; inference or authorized export only",
+      "UNRELEASED": "the declared official record or target is absent from the acquired release",
+      "NOT_APPLICABLE": "the root semantics cannot express this target or modality",
+      "QUARANTINED": "an approved integrity disposition excludes the selected sample or row",
+      "UNKNOWN": "availability is unresolved and must fail closed"
+    },
+    "training_mask_codes": {
+      "UNMASKED": "no synthetic training mask is active",
+      "MASKED_FOR_PRETRAINING": "evidence was intentionally hidden by a recorded synthetic intervention"
+    },
+    "invariants": [
+      "native_availability and training_mask are orthogonal",
+      "MASKED_FOR_PRETRAINING never overwrites native missingness, hidden ground truth, or quarantine",
+      "a missing target never becomes a negative",
+      "an empty target tensor does not establish NOT_ANNOTATED, HIDDEN, or a valid empty scene",
+      "target validity is resolved product then split then sample then row then component",
+      "only VALID native supervision can contribute a loss denominator",
+      "UNKNOWN fails closed"
+    ]
+  },
+  "ontology_policy": {
+    "policy_id": "geoproof-model-ontology-v1",
+    "unknown_class_id": 0,
+    "unknown_is_background": false,
+    "background_is_implicit_unlabeled_object": false,
+    "unmapped_classes_remain_open_vocabulary_eligible": true
+  },
+  "task_ids": [
+    "world_state_3d_detection",
+    "semantic_class",
+    "tracking_identity",
+    "temporal_persistence",
+    "trajectory_forecasting"
+  ],
+  "resolution_policy": {
+    "split_training_eligibility_is_independent_of_label_publication": true,
+    "negative_target_requirements": [
+      "native availability is VALID",
+      "the canonical annotation scope includes the class and region",
+      "the canonical annotation policy permits the unlabeled case",
+      "the row is not integrity quarantined",
+      "the target is not masked for pretraining"
+    ],
+    "combined_contract_task_mapping": {
+      "3d_object_detection": ["world_state_3d_detection", "semantic_class"],
+      "multi_class_3d_object_detection": ["world_state_3d_detection", "semantic_class"],
+      "multi_class_3d_object_detection_and_tracking": ["world_state_3d_detection", "semantic_class", "tracking_identity"],
+      "multi_object_tracking": ["tracking_identity", "temporal_persistence"],
+      "trajectory_forecasting": ["semantic_class", "tracking_identity", "temporal_persistence", "trajectory_forecasting"]
+    }
+  },
+  "entries": [
+    {
+      "matrix_id": "v2xset_full",
+      "dataset_id": "V2XSet",
+      "product": "full",
+      "root_type": "CooperativeScene",
+      "profiles": ["multimodal"],
+      "annotation_scope": "native per-agent rows plus frame-local cooperative world objects derived by exact dataset-object association",
+      "supervision_origins": ["native", "derived_matching"],
+      "sequence": {"available": true, "time_kind": "ordinal", "identity_source": "canonical scenario and frame index", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation status and calibration masks"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical world derived-matching rows when present, otherwise native local rows; scopes are never mixed", "validity_source": "ground-truth availability, annotation scope, object valid and provenance masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "object valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "authoritative track IDs are absent"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "task-independent ordinal world-state prediction without GT identity", "validity_source": "sequence and temporal-valid masks"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "validate": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"}
+      }
+    },
+    {
+      "matrix_id": "opv2v_full",
+      "dataset_id": "OPV2V",
+      "product": "full_observed_72_scenarios",
+      "root_type": "CooperativeScene",
+      "profiles": ["multimodal_detection"],
+      "annotation_scope": "native per-agent CARLA rows plus frame-local cooperative world objects derived by exact dataset-object association",
+      "supervision_origins": ["native", "derived_matching"],
+      "sequence": {"available": true, "time_kind": "ordinal", "identity_source": "canonical scenario and simulator frame index", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation status and calibration masks"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical world derived-matching rows when present, otherwise native local rows; scopes are never mixed", "validity_source": "ground-truth availability, annotation scope, object valid and provenance masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "object valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "dataset object IDs are frame-local and not authoritative tracks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "task-independent ordinal world-state prediction without GT identity", "validity_source": "sequence and temporal-valid masks"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "validate": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test_culver_city": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published_domain_shift"}
+      },
+      "integrity_overrides": [{"selector": "three scenarios missing data_protocol.yaml", "native_availability": "QUARANTINED", "scope": "replay/protocol reconstruction only", "ordinary_detection_training_remains_valid": true}]
+    },
+    {
+      "matrix_id": "v2v4real_lidar",
+      "dataset_id": "V2V4Real",
+      "product": "opv2v_format_lidar_only_observed",
+      "root_type": "CooperativeScene",
+      "profiles": ["lidar_only"],
+      "annotation_scope": "native per-agent rows plus frame-local cooperative world objects; ass_id is not temporal identity",
+      "supervision_origins": ["native", "derived_matching"],
+      "sequence": {"available": true, "time_kind": "ordinal", "identity_source": "canonical recording and ordered frame index", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "valid canonical boxes only", "validity_source": "valid-row mask after approved extent quarantine"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "valid canonical rows", "validity_source": "valid-row and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "ass_id is same-frame association only and track_id is null"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "task-independent ordinal world-state prediction without GT identity", "validity_source": "sequence and temporal-valid masks"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published_with_row_quarantine"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published_with_row_quarantine"},
+        "test": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published_with_row_quarantine"}
+      },
+      "integrity_overrides": [{"selector": "50 malformed non-positive native extent rows in 50 otherwise-valid scenes", "native_availability": "QUARANTINED", "scope": "selected annotation row and negative supervision only", "containing_scene_remains_training_eligible": true}]
+    },
+    {
+      "matrix_id": "v2x_real_all_modes",
+      "dataset_id": "V2X-Real",
+      "product": "full_lidar_cameras",
+      "root_type": "CooperativeScene",
+      "profiles": ["vc_multimodal", "ic_multimodal", "v2v_multimodal", "i2i_multimodal"],
+      "annotation_scope": "native per-agent rows plus frame-local mode-specific cooperative world objects",
+      "supervision_origins": ["native", "derived_matching"],
+      "sequence": {"available": true, "time_kind": "ordinal", "identity_source": "canonical recording and ordered frame index", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "per-observation status; isolated zero-byte camera is not dropout"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "mode-specific canonical world rows when present, otherwise native local rows; scopes are never mixed", "validity_source": "ground-truth availability, mode, object valid and provenance masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "object valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "native keys are frame-local and track_id is null"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "task-independent ordinal world-state prediction without GT identity", "validity_source": "sequence and temporal-valid masks"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"}
+      },
+      "integrity_overrides": [
+        {"selector": "corrupted training sequence 2023-04-04-14-07-53_24_0", "native_availability": "QUARANTINED", "scope": "entire sequence"},
+        {"selector": "isolated zero-byte test cam1", "native_availability": "QUARANTINED", "scope": "camera and multimodal observation only", "lidar_only_use_remains_valid": true}
+      ]
+    },
+    {
+      "matrix_id": "dair_v2x_c",
+      "dataset_id": "DAIR-V2X",
+      "product": "C_cooperative",
+      "root_type": "CooperativeScene",
+      "profiles": ["c_lidar_only", "c_camera", "c_multimodal"],
+      "annotation_scope": "native cooperative world labels plus side-local labels",
+      "supervision_origins": ["native"],
+      "sequence": {"available": false, "time_kind": "precise_per_record", "identity_source": "no canonical sequence relationship", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "selected profile plus per-observation status; 3847 missing infrastructure images are not dropout"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "precise-time-valid mask"}, "ordinal": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native cooperative world rows when present, otherwise local side rows; scopes are never mixed", "validity_source": "ground-truth availability, annotation scope, object and integrity masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "valid-row and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no native temporal track contract"},
+        "temporal_persistence": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no canonical sequence relationship"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"}
+      },
+      "integrity_overrides": [
+        {"selector": "five excluded cooperative records", "native_availability": "QUARANTINED", "scope": "entire selected record"},
+        {"selector": "exact finite zero-dimension annotation rows", "native_availability": "QUARANTINED", "scope": "selected annotation row and negative supervision only", "containing_scene_may_remain_training_eligible": true}
+      ]
+    },
+    {
+      "matrix_id": "dair_v2x_i",
+      "dataset_id": "DAIR-V2X",
+      "product": "I_single_side",
+      "root_type": "CooperativeScene",
+      "profiles": ["i_multimodal"],
+      "annotation_scope": "native infrastructure-side local labels only",
+      "supervision_origins": ["native"],
+      "sequence": {"available": false, "time_kind": "ordinal", "identity_source": "no canonical sequence relationship", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "per-observation status"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "agent-local only; any ledger-frame transform is target-side derived geometry", "validity_source": "ground-truth availability, annotation scope, object and integrity masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "valid-row and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no native temporal track contract"},
+        "temporal_persistence": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no canonical sequence relationship"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {
+          "training_eligible": false,
+          "evaluation_eligible": false,
+          "inference_eligible": false,
+          "ground_truth_regime": "unreleased_manifest_only",
+          "task_overrides": {"world_state_3d_detection": "UNRELEASED", "semantic_class": "UNRELEASED"},
+          "modality_overrides": {"camera": "UNRELEASED", "lidar": "UNRELEASED"}
+        }
+      }
+    },
+    {
+      "matrix_id": "dair_v2x_v",
+      "dataset_id": "DAIR-V2X",
+      "product": "V_single_side",
+      "root_type": "CooperativeScene",
+      "profiles": ["v_multimodal"],
+      "annotation_scope": "native vehicle-side local labels only",
+      "supervision_origins": ["native"],
+      "sequence": {"available": false, "time_kind": "precise_per_record", "identity_source": "no canonical sequence relationship", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "per-observation status"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "precise-time-valid mask"}, "ordinal": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "agent-local only; any ledger-frame transform is target-side derived geometry", "validity_source": "ground-truth availability, annotation scope, object and integrity masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "valid-row and class mapping masks"},
+        "tracking_identity": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no native temporal track contract"},
+        "temporal_persistence": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no canonical sequence relationship"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "no authoritative trajectory product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {
+          "training_eligible": false,
+          "evaluation_eligible": false,
+          "inference_eligible": false,
+          "ground_truth_regime": "unreleased_manifest_only",
+          "task_overrides": {"world_state_3d_detection": "UNRELEASED", "semantic_class": "UNRELEASED"},
+          "modality_overrides": {"camera": "UNRELEASED", "lidar": "UNRELEASED"}
+        }
+      }
+    },
+    {
+      "matrix_id": "v2x_seq_spd",
+      "dataset_id": "V2X-Seq",
+      "product": "SPD",
+      "root_type": "CooperativeScene",
+      "profiles": ["spd_multimodal"],
+      "annotation_scope": "native cooperative vehicle-reference boxes/tracks plus side-local boxes",
+      "supervision_origins": ["native"],
+      "sequence": {"available": true, "time_kind": "precise", "identity_source": "native sequence, frame, and sensor timestamps", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation status and calibration masks"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation and point-valid masks"},
+        "map": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "map feature and provenance masks"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "precise-time-valid and sensor delta masks"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native cooperative reference rows when present, otherwise side-local rows; scopes are never mixed", "validity_source": "ground-truth availability, object and integrity masks"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained", "validity_source": "valid-row and class mapping masks"},
+        "tracking_identity": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "authoritative native track IDs as post-forward targets only", "validity_source": "track-valid and split GT masks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "precise-time world prediction and authoritative persistence target", "validity_source": "sequence, temporal, track and split GT masks"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "SPD is not a canonical forecasting product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {
+          "training_eligible": false,
+          "evaluation_eligible": false,
+          "inference_eligible": true,
+          "ground_truth_regime": "hidden",
+          "external_submission_required": true,
+          "task_overrides": {"world_state_3d_detection": "HIDDEN", "semantic_class": "HIDDEN", "tracking_identity": "HIDDEN", "temporal_persistence": "HIDDEN"}
+        }
+      }
+    },
+    {
+      "matrix_id": "tumtraf_v2x_r4",
+      "dataset_id": "TUMTraf-V2X",
+      "product": "R4_full_raw_openlabel",
+      "root_type": "CooperativeScene",
+      "profiles": ["tumtraf_multimodal"],
+      "annotation_scope": "native cooperative S110-frame OpenLABEL cuboids; persistent identity only on rows with a conforming authoritative native object UID; exact empty-key and audited literal-/p rows retain geometry and semantics with nullable native identity",
+      "supervision_origins": ["native"],
+      "sequence": {"available": true, "time_kind": "precise", "identity_source": "native timestamps and reviewed recording clusters", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "observation status and calibration masks"},
+        "lidar": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "two physical observations; registered cloud remains derived"},
+        "map": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "map feature and provenance masks"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "precise-time-valid and native association masks"}, "ordinal": {"native_availability": "VALID", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native cooperative S110 reference including valid anonymous rows selected only by geoproof-tumtraf-empty-native-object-key-nullable-identity-v1 or geoproof-tumtraf-literal-slash-p-native-object-key-nullable-identity-v1", "validity_source": "ground-truth availability, object and integrity masks; nullable native identity does not mask valid detection geometry"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "canonical ontology with raw class retained including valid anonymous rows under the two exact TUMTraf nullable-identity policies", "validity_source": "valid-row and class mapping masks; nullable native identity does not mask valid semantics"},
+        "tracking_identity": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "conforming authoritative native OpenLABEL object UIDs as post-forward targets only", "validity_source": "per-row track-valid, conforming native identity, exact empty-key or audited literal-/p nullable-identity policy, and split GT masks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "precise-time world prediction and authoritative persistence target only for identity-bearing rows", "validity_source": "per-row sequence, temporal, authoritative-track and split GT masks; anonymous bookkeeping UIDs are excluded"},
+        "trajectory_forecasting": {"native_availability": "NOT_ANNOTATED", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "R4 is not a canonical forecasting product"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"},
+        "test": {
+          "training_eligible": false,
+          "evaluation_eligible": false,
+          "inference_eligible": true,
+          "ground_truth_regime": "hidden",
+          "external_submission_required": true,
+          "task_overrides": {"world_state_3d_detection": "HIDDEN", "semantic_class": "HIDDEN", "tracking_identity": "HIDDEN", "temporal_persistence": "HIDDEN"}
+        }
+      }
+    },
+    {
+      "matrix_id": "v2x_seq_tfd_cooperative",
+      "dataset_id": "V2X-Seq",
+      "product": "TFD_cooperative",
+      "root_type": "TrajectoryScene",
+      "profiles": ["tfd_cooperative"],
+      "annotation_scope": "complete native cooperative trajectory rows; no sensor detection target",
+      "supervision_origins": ["native"],
+      "sequence": {"available": true, "time_kind": "precise_native_axis", "identity_source": "exact native decimal timestamp and track identities", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "lidar": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "map": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "28-shard global map reference and map-conditioned integrity mask"},
+        "signals": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "native signal-record presence; empty source is not a negative"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "exact native timestamp identity and selected-axis masks"}, "ordinal": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "TrajectoryScene has no mandatory Box3D"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory type through versioned ontology", "validity_source": "state-valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory track identity", "validity_source": "authoritative native track and state masks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "exact native timestamp axis", "validity_source": "history/future selected-index and state masks"},
+        "trajectory_forecasting": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "timestamp-query multi-modal future trajectory", "validity_source": "future-index, track, coordinate-frame and nullable-component masks"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"}
+      }
+    },
+    {
+      "matrix_id": "v2x_seq_tfd_single_infrastructure",
+      "dataset_id": "V2X-Seq",
+      "product": "TFD_single_infrastructure",
+      "root_type": "TrajectoryScene",
+      "profiles": ["tfd_single_infrastructure"],
+      "annotation_scope": "complete native infrastructure trajectory rows; no sensor detection target",
+      "supervision_origins": ["native"],
+      "sequence": {"available": true, "time_kind": "precise_native_axis", "identity_source": "exact native decimal timestamp and track identities", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "lidar": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "map": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "28-shard global map reference and map-conditioned integrity mask"},
+        "signals": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "native signal-record presence; empty source is not a negative"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "exact native timestamp identity and selected-axis masks"}, "ordinal": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "TrajectoryScene has no mandatory Box3D"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory type through versioned ontology", "validity_source": "state-valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory track identity", "validity_source": "authoritative native track and state masks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "exact native timestamp axis", "validity_source": "history/future selected-index and state masks"},
+        "trajectory_forecasting": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "timestamp-query multi-modal future trajectory", "validity_source": "future-index, track, coordinate-frame and nullable-component masks"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published"}
+      }
+    },
+    {
+      "matrix_id": "v2x_seq_tfd_single_vehicle",
+      "dataset_id": "V2X-Seq",
+      "product": "TFD_single_vehicle",
+      "root_type": "TrajectoryScene",
+      "profiles": ["tfd_single_vehicle"],
+      "annotation_scope": "complete native vehicle trajectory rows; no sensor detection target",
+      "supervision_origins": ["native"],
+      "sequence": {"available": true, "time_kind": "precise_native_axis", "identity_source": "exact native decimal timestamp and track identities", "physical_delta_t_invented": false},
+      "modalities": {
+        "camera": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "lidar": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"},
+        "map": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "28-shard global map reference and map-conditioned integrity mask"},
+        "signals": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED", "validity_source": "single-vehicle product publishes no signal source"}
+      },
+      "timing": {"precise": {"native_availability": "VALID", "training_mask": "UNMASKED", "validity_source": "exact native timestamp identity and selected-axis masks"}, "ordinal": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED"}},
+      "tasks": {
+        "world_state_3d_detection": {"native_availability": "NOT_APPLICABLE", "training_mask": "UNMASKED", "target_scope": "none", "validity_source": "TrajectoryScene has no mandatory Box3D"},
+        "semantic_class": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory type through versioned ontology", "validity_source": "state-valid and class mapping masks"},
+        "tracking_identity": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "native trajectory track identity", "validity_source": "authoritative native track and state masks"},
+        "temporal_persistence": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "exact native timestamp axis", "validity_source": "history/future selected-index and state masks"},
+        "trajectory_forecasting": {"native_availability": "VALID", "training_mask": "UNMASKED", "target_scope": "timestamp-query multi-modal future trajectory", "validity_source": "future-index, track, coordinate-frame and nullable-component masks"}
+      },
+      "splits": {
+        "train": {"training_eligible": true, "evaluation_eligible": false, "inference_eligible": true, "ground_truth_regime": "published_with_41_integrity_dispositions"},
+        "val": {"training_eligible": false, "evaluation_eligible": true, "inference_eligible": true, "ground_truth_regime": "published_with_14_integrity_dispositions"}
+      },
+      "integrity_overrides": [{"selector": "55 duplicate native state-identity collision scenes", "native_availability": "QUARANTINED", "scope": "entire selected trajectory scene", "canonical_training_scenes_exclude_them": true}]
+    }
+  ]
+}

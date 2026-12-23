@@ -1,0 +1,45 @@
+{
+  "config_version": "0.2.0",
+  "policy_id": "geoproof-m2fa-pilot-b-recovery-b-explicit-migration-v2",
+  "scope": "bounded_source_200_republication_then_validation_through_step_240",
+  "source_binding": {
+    "run_id": "m2fa-pilot-b-recovery-b-hypothesis-fix-48h-w24-b1-n1000-fdf6778",
+    "checkpoint_id": "step-000200-attempt-8794977",
+    "manifest_sha256": "0e6908208224b11c5315dc37cd4f763a51d79ac7d8f7c45d32d5e21c44a5a8fe",
+    "frozen_identity_sha256": "f2e159e5eefd4eb4e2f1cbe073116fc4a9f0b46c448fb3cc511249841ad2c1de",
+    "git_commit_sha": "fdf6778f271919a71a788b28b5afcf3af823e845",
+    "completed_optimizer_steps": 200,
+    "world_size": 24,
+    "base_seed": 2032100
+  },
+  "migration": {
+    "source_complete_global_manifest_verified_first": true,
+    "all_source_rank_shards_and_referenced_artifacts_verified_first": true,
+    "restore_source_rng_before_verification": false,
+    "source_world_ledger_snapshot_bytes_preserved_exactly": true,
+    "model_optimizer_scheduler_rng_sampler_ownership_preserved_exactly": true,
+    "target_rank_artifacts_published_before_target_manifest": true,
+    "target_manifest_published_last": true,
+    "collective_storage_preflight_before_any_target_write": true,
+    "snapshot_and_archive_share_one_immutable_extent": true,
+    "source_files_mutated_renamed_moved_or_deleted": false
+  },
+  "target_resume": {
+    "same_git_commit_required": true,
+    "same_frozen_profile_required": true,
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "cross_commit_resume_allowed": false,
+    "additional_migration_after_target_publication_allowed": false,
+    "incomplete_target_rank_artifacts_without_manifest_ignored": true,
+    "corrupt_or_ambiguous_target_manifest_fails_closed": true,
+    "bounded_validation_stop_step": 240
+  },
+  "nonclaims": {
+    "partial_source_attempt_closes_m2f_a": false,
+    "bounded_validation_closes_m2f_a": false,
+    "long_continuation_authorized": false,
+    "pilot_c_authorized": false,
+    "m2f_b_started": false
+  }
+}

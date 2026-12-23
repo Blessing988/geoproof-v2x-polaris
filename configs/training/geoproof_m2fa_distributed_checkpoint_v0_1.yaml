@@ -1,0 +1,58 @@
+{
+  "config_version": "0.1.0",
+  "policy_id": "geoproof-m2fa-periodic-exact-resume-v1",
+  "scope": "m2fa_pilot_a_periodic_recovery_without_scientific_change",
+  "frozen_identity": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.2",
+    "world_ledger_snapshot": "0.1.2",
+    "task_head_interface": "0.1.0",
+    "objective_registry_interface": "0.1.0",
+    "training_checkpoint": "0.1.0",
+    "distributed_training_manifest_schema": {
+      "version": "0.1.0",
+      "repository_relative_path": "schemas/geoproof_m2fa_training_manifest_v0_1.schema.json"
+    },
+    "distributed_checkpoint_manifest_schema": {
+      "version": "0.2.0",
+      "repository_relative_path": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json"
+    },
+    "distributed_checkpoint_schema": {
+      "version": "0.1.0",
+      "repository_relative_path": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json"
+    }
+  },
+  "periodic_publication": {
+    "world_size": 24,
+    "local_batch_size": 1,
+    "total_optimizer_steps": 100,
+    "checkpoint_interval_optimizer_steps": 20,
+    "checkpoint_completed_optimizer_steps": [20, 40, 60, 80, 100],
+    "effective_schedule_sha256": "3f985a900750bbe1ac8615948a952997f073482b6c76eba7c044a3e7bf01dc68",
+    "rank_artifacts_published_before_manifest": true,
+    "manifest_published_last": true,
+    "same_process_collective_reopen_required": true
+  },
+  "resume": {
+    "discovery_policy": "highest_completed_authenticated_manifest_then_highest_attempt_id_v1",
+    "same_git_commit_required": true,
+    "same_frozen_profile_required": true,
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "different_world_size_resume_allowed": false,
+    "cross_commit_resume_allowed": false,
+    "fresh_process_supported": true,
+    "restore_model_optimizer_scheduler_rng_sampler_ownership_world_ledger_and_evidence_history": true,
+    "incomplete_rank_artifacts_without_global_manifest_are_ignored": true,
+    "corrupt_or_ambiguous_published_manifest_fails_closed": true
+  },
+  "nonclaims": {
+    "pilot_b_authorized": false,
+    "full_pretraining_started": false,
+    "cross_commit_checkpoint_migration_authorized": false,
+    "accepted_m2e1_history_modified": false
+  }
+}

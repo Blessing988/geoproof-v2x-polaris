@@ -1,0 +1,21 @@
+{
+  "schema_version": "geoproof.m2fa_full_training_w24_b1_fallback.v0.1",
+  "source_plan_raw_sha256": "c6014f04e555625584b2e250b797c75ef4392dd09a312dab92ac67a05463d81a",
+  "source_plan_sha256": "f296d558fb63f9c017304fee7dddd314c767d18783ba7b4e25efdd74ba54cefc",
+  "component_schedule_sha256": "11dc8032fdef50bf62ed7362ed75f8531b845b00276cf9f292cbfb8e03e80b09",
+  "w24_b2_fault_job_id": "8856554.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+  "w24_b2_fault_log_sha256": "ef9836969e03fd8c2437f48215f76bf56ffee04536e265205443d022d244a546",
+  "w24_b2_fault_telemetry_sha256": "2fbceb738daeee979fe518cadbbdef372ab524b1d801aecd3df2d99e45816823",
+  "world_size": 24,
+  "rank_local_batch_size": 1,
+  "sequential_singleton_microbatches": 1,
+  "gradient_accumulation_steps": 1,
+  "nominal_global_batch_capacity": 24,
+  "precision": "bf16",
+  "optimizer_steps": 100000,
+  "warmup_steps": 1000,
+  "automatic_learning_rate_scaling": false,
+  "bootstrap_recovery_checkpoint_step": 10,
+  "recovery_checkpoint_interval": 250,
+  "validation_runs_in_training_allocation": false
+}

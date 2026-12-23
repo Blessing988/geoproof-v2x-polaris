@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geoproof-v2x:m2fa-postprocessing-smoke:0.1.0",
+  "title": "GeoProof-V2X M2F-A Post-processing Smoke v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_id",
+    "outcome",
+    "disposition",
+    "git",
+    "topology",
+    "world_size",
+    "rank_count",
+    "rank_summaries",
+    "observed_schedule_prefix",
+    "completed_optimizer_steps",
+    "production_optimizer_steps_unchanged",
+    "global_unique_sample_count",
+    "global_unique_sample_uids_sha256",
+    "cumulative_active_objectives",
+    "objective_exposure",
+    "dataset_exposure",
+    "class_exposure",
+    "gradient_diagnostics",
+    "representation_health",
+    "world_ledger_diagnostics",
+    "camera_diagnostics",
+    "machine_readable_artifacts",
+    "replicated_trainable_and_optimizer_state_consensus",
+    "checkpoint_binding",
+    "checkpoint_bindings",
+    "resume_lineage",
+    "fresh_process_resume_verified",
+    "shared_production_postprocessing_builders_exercised",
+    "production_manifest_schema_repository_relative_path",
+    "production_manifest_schema_sha256",
+    "production_manifest_schema_checked",
+    "production_manifest_acceptance_validation_attempted",
+    "production_manifest_acceptance_validation_disposition",
+    "global_json_published",
+    "pilot_a_evidence_accepted",
+    "pilot_b_authorized",
+    "raw_dataset_mutated",
+    "source_sha256",
+    "payload_sha256"
+  ],
+  "properties": {
+    "format_id": {"const": "geoproof.m2fa_postprocessing_smoke.v0.1"},
+    "outcome": {"const": "pass"},
+    "disposition": {
+      "const": "postprocessing_infrastructure_smoke_not_pilot_a_evidence"
+    },
+    "git": {"type": "object"},
+    "topology": {"type": "object"},
+    "world_size": {"const": 24},
+    "rank_count": {"const": 24},
+    "rank_summaries": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": {"type": "object"}
+    },
+    "observed_schedule_prefix": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/stable_id"}
+    },
+    "completed_optimizer_steps": {"const": 5},
+    "production_optimizer_steps_unchanged": {"const": 100},
+    "global_unique_sample_count": {"type": "integer", "minimum": 1},
+    "global_unique_sample_uids_sha256": {"$ref": "#/$defs/sha256"},
+    "cumulative_active_objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/stable_id"}
+    },
+    "objective_exposure": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {"type": "object"}
+    },
+    "dataset_exposure": {
+      "type": "array",
+      "minItems": 17,
+      "maxItems": 17,
+      "items": {"type": "object"}
+    },
+    "class_exposure": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {"type": "object"}
+    },
+    "gradient_diagnostics": {
+      "type": "object",
+      "required": ["selected_steps", "objective_count", "pairwise_cosines"],
+      "properties": {
+        "selected_steps": {"type": "array", "minItems": 1, "maxItems": 1},
+        "objective_count": {"const": 14},
+        "pairwise_cosines": {"type": "array", "minItems": 1, "maxItems": 1}
+      },
+      "additionalProperties": true
+    },
+    "representation_health": {"type": "object"},
+    "world_ledger_diagnostics": {"type": "object"},
+    "camera_diagnostics": {"type": "object"},
+    "machine_readable_artifacts": {
+      "type": "object",
+      "required": [
+        "objective_exposure.json",
+        "dataset_exposure.json",
+        "class_exposure.json",
+        "gradient_diagnostics.json",
+        "representation_health.json",
+        "world_ledger_diagnostics.json",
+        "camera_diagnostics.json"
+      ],
+      "properties": {
+        "objective_exposure.json": {"$ref": "#/$defs/artifact_binding"},
+        "dataset_exposure.json": {"$ref": "#/$defs/artifact_binding"},
+        "class_exposure.json": {"$ref": "#/$defs/artifact_binding"},
+        "gradient_diagnostics.json": {"$ref": "#/$defs/artifact_binding"},
+        "representation_health.json": {"$ref": "#/$defs/artifact_binding"},
+        "world_ledger_diagnostics.json": {"$ref": "#/$defs/artifact_binding"},
+        "camera_diagnostics.json": {"$ref": "#/$defs/artifact_binding"}
+      },
+      "additionalProperties": false
+    },
+    "replicated_trainable_and_optimizer_state_consensus": {"const": true},
+    "checkpoint_binding": {"type": "object"},
+    "checkpoint_bindings": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"type": "object"}
+    },
+    "resume_lineage": {"type": "array", "minItems": 1},
+    "fresh_process_resume_verified": {"const": true},
+    "shared_production_postprocessing_builders_exercised": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {"$ref": "#/$defs/stable_id"}
+    },
+    "production_manifest_schema_repository_relative_path": {
+      "const": "schemas/geoproof_m2fa_training_manifest_v0_1.schema.json"
+    },
+    "production_manifest_schema_sha256": {"$ref": "#/$defs/sha256"},
+    "production_manifest_schema_checked": {"const": true},
+    "production_manifest_acceptance_validation_attempted": {"const": false},
+    "production_manifest_acceptance_validation_disposition": {
+      "const": "not_attempted_because_five_observed_steps_cannot_be_represented_as_the_required_one_hundred_without_fabrication"
+    },
+    "global_json_published": {"const": false},
+    "pilot_a_evidence_accepted": {"const": false},
+    "pilot_b_authorized": {"const": false},
+    "raw_dataset_mutated": {"const": false},
+    "source_sha256": {
+      "type": "object",
+      "minProperties": 8,
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    },
+    "payload_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "stable_id": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_sha256", "payload_sha256"],
+      "properties": {
+        "raw_sha256": {"$ref": "#/$defs/sha256"},
+        "payload_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

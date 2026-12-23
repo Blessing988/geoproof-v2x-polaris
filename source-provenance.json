@@ -1,0 +1,9 @@
+{
+  "source_revision": "3c03e2dc30c680406360b0c3cb693cc824b630de",
+  "original_run_revisions": {
+    "scaling": "157da87",
+    "six_sample_memory": "e717e92",
+    "50pct": "3c03e2d"
+  },
+  "portable_launcher": "jobs/polaris/m2fa_10pct_all8_segment.pbs"
+}

@@ -1,0 +1,212 @@
+{
+  "$id": "urn:geoproof-v2x:training-checkpoint:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "artifact_reference": {
+    "allowed_encodings": [
+      "canonical_json",
+      "raw_tensor_bundle",
+      "torch_state_dict_zip_weights_only"
+    ],
+    "required_fields": [
+      "repository_relative_path",
+      "sha256",
+      "size_bytes",
+      "encoding"
+    ],
+    "sha256_format": "lowercase hexadecimal, exactly 64 characters",
+    "size_bytes": "nonnegative integer",
+    "storage_path": "repository-relative POSIX path satisfying path_policy.repository_relative_posix_pattern"
+  },
+  "checkpoint_contents": {
+    "architecture": {
+      "required": [
+        "architecture_config",
+        "architecture_config_sha256",
+        "training_interface_version",
+        "precision_policy_id",
+        "parameter_group_declarations"
+      ]
+    },
+    "dataset_mixture": {
+      "required": [
+        "dataset_mixture_version",
+        "dataset_mixture_config",
+        "dataset_mixture_config_sha256",
+        "sampler_state",
+        "component_draw_counts"
+      ]
+    },
+    "git": {
+      "required": [
+        "commit_sha",
+        "dirty",
+        "repository_identity"
+      ]
+    },
+    "global_progress": {
+      "required": [
+        "global_step",
+        "optimizer_step",
+        "scheduler_step",
+        "epoch_or_pass",
+        "gradient_accumulation_position"
+      ]
+    },
+    "interfaces": {
+      "required_identities": [
+        "dataset_contract",
+        "model_input_interface",
+        "evidence_token_interface",
+        "composed_evidence_interface",
+        "world_ledger_interface",
+        "world_ledger_snapshot",
+        "task_head_interface",
+        "objective_registry_interface",
+        "training_checkpoint"
+      ],
+      "required_per_identity": [
+        "name",
+        "version",
+        "schema_repository_relative_path",
+        "schema_sha256"
+      ]
+    },
+    "model": {
+      "required_component_states": [
+        "m2a",
+        "m2b",
+        "m2c",
+        "task_heads",
+        "objective_modules"
+      ],
+      "required_per_component": [
+        "component_id",
+        "state_artifact",
+        "parameter_count",
+        "trainable_parameter_count"
+      ],
+      "siglip_trainability_policy_is_explicit": true
+    },
+    "objective_registry": {
+      "required": [
+        "objective_registry_version",
+        "objective_registry_config",
+        "objective_registry_config_sha256",
+        "active_objective_ids",
+        "configured_weights"
+      ]
+    },
+    "optimizer": {
+      "required": [
+        "optimizer_id",
+        "optimizer_config",
+        "optimizer_config_sha256",
+        "state_artifact",
+        "parameter_group_identity"
+      ]
+    },
+    "precision": {
+      "required": [
+        "precision_policy_id",
+        "general_compute_dtype",
+        "fp32_islands",
+        "gradient_accumulation_dtype"
+      ]
+    },
+    "pretrained_artifacts": {
+      "required_per_artifact": [
+        "artifact_id",
+        "revision",
+        "content_sha256",
+        "size_bytes"
+      ],
+      "source_identity_is_not_a_machine_path": true
+    },
+    "rng": {
+      "required": [
+        "python_state",
+        "numpy_state",
+        "torch_cpu_state",
+        "torch_xpu_states_by_rank",
+        "determinism_policy"
+      ]
+    },
+    "scheduler": {
+      "required": [
+        "scheduler_id",
+        "scheduler_config",
+        "scheduler_config_sha256",
+        "state_artifact"
+      ]
+    }
+  },
+  "checkpoint_version": "0.1.0",
+  "frozen_dimensions": {
+    "D_w": 512,
+    "K_h": 3,
+    "M": 512
+  },
+  "normative_rules": {
+    "atomicity": "A checkpoint is complete only after every referenced artifact is durable and the manifest is atomically published last.",
+    "canonical_manifest": "The checkpoint manifest is canonical UTF-8 JSON with sorted keys, finite numbers only, no BOM, and a separately recorded SHA-256.",
+    "completeness": "A resumable checkpoint contains every model, optimizer, scheduler, progress, RNG, mixture, registry, interface, Git, precision, and pretrained-artifact identity listed by checkpoint_contents.",
+    "corruption": "Missing files, digest mismatch, size mismatch, duplicate component identity, or unsupported encoding fails closed.",
+    "interface_compatibility": "Resume requires exact declared frozen interface versions and schema digests unless a separately approved migration exists.",
+    "paths": "Execution-specific absolute paths belong only in run manifests and are forbidden from checkpoint semantic content.",
+    "pretrained_identity": "Pretrained artifacts are identified by stable model/artifact ID, revision, digest, and size, never by a machine cache path.",
+    "resume": "A bounded interrupted-and-resumed run must reproduce the declared continuous-run equivalence criterion.",
+    "security": "Torch state artifacts are loaded in weights-only mode; arbitrary object deserialization is forbidden.",
+    "state_scope": "World-ledger snapshots may be included as model/training state but do not replace optimizer, scheduler, RNG, mixture, objective-registry, or global-progress state."
+  },
+  "path_policy": {
+    "examples_forbidden": [
+      "C:/Users/name/checkpoint.pt",
+      "C:\\Users\\name\\checkpoint.pt",
+      "/lus/flare/projects/project/checkpoint.pt",
+      "../outside/checkpoint.pt",
+      "artifacts/../outside/checkpoint.pt"
+    ],
+    "examples_valid": [
+      "artifacts/checkpoints/run-0001/model-m2a.bin",
+      "configs/training/geoproof_dataset_mixture_v0_1.yaml",
+      "schemas/geoproof_task_head_interface_v0_1.schema.json"
+    ],
+    "repository_relative_posix_pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\u0000]+$"
+  },
+  "requires": {
+    "composed_evidence_interface_version": "0.1.0",
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.0.2",
+    "objective_registry_interface_version": "0.1.0",
+    "task_head_interface_version": "0.1.0",
+    "training_interface_version": "0.1.0",
+    "world_ledger_interface_version": "0.1.1",
+    "world_ledger_snapshot_version": "0.1.1"
+  },
+  "resume_contract": {
+    "continuous_reference": "Train N steps without interruption from an identical initial state.",
+    "equivalence_evidence": [
+      "identical global/optimizer/scheduler step",
+      "identical dataset-mixture sampler continuation",
+      "identical active-objective registry and weights",
+      "identical RNG continuation",
+      "identical next-batch stable sample identities",
+      "exact CPU FP32 state equivalence where deterministic",
+      "declared toleranced XPU BF16 parameter/loss equivalence where exact equality is not guaranteed"
+    ],
+    "interrupted_path": "Train N/2 steps, atomically save, reload in a fresh process, and train the remaining N/2 steps.",
+    "mismatch_behavior": "fail_closed_with_explicit_diagnostic"
+  },
+  "serialization": {
+    "byte_order_mark": false,
+    "character_encoding": "UTF-8",
+    "json_key_order": "Unicode code-point sorted",
+    "json_numbers": "finite only",
+    "manifest_line_ending": "LF",
+    "manifest_whitespace": "canonical compact JSON for digest identity",
+    "tensor_byte_order": "little-endian unless an encoding declaration explicitly specifies otherwise"
+  },
+  "title": "GeoProof-V2X Training Checkpoint Specification v0.1.0",
+  "type": "object"
+}

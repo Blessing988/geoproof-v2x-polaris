@@ -1,0 +1,46 @@
+{
+  "format_id": "geoproof.m2fa_pilot_b_owner_authorization.v0.1",
+  "decision_date": "2026-08-25",
+  "decision": "authorized_as_next_bounded_m2fa_pilot",
+  "basis": {
+    "pilot_a_target_commit": "cfd2d886ed89b043798a1b49128de452bcd1fc31",
+    "pilot_a_target_tree": "001636a8f0a2077217125fff590ef25519a3c7c7",
+    "pilot_a_terminal_job_id": "8780261.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "pilot_a_run_id": "m2fa-pilot-a-w24-b1-n100-cfd2d88",
+    "pilot_a_global_raw_sha256": "0a2ec0755c38c27cb77f34f688ef2ef2aa30465ccb3a979c08da167046725966",
+    "pilot_a_global_payload_sha256": "e01e26477fe4ec9bdabd1061d758bdab13c211a8cc197455ad63428ccd682f5b",
+    "pilot_a_erratum_audit_repository_relative_path": "docs/evidence/m2fa_pilot_a_8780261_erratum_audit.json",
+    "checkpoint_erratum_policy_repository_relative_path": "configs/validation/geoproof_m2fa_checkpoint_manifest_v0_2_erratum_v0_1.json",
+    "checkpoint_manifest_steps_authenticated": [20, 40, 60, 80, 100],
+    "exact_resume_from_completed_optimizer_step": 80,
+    "independent_audit_outcome": "pass"
+  },
+  "authorized_scope": {
+    "milestone": "M2F-A",
+    "pilot": "B",
+    "purpose": "bounded_recipe_trial_after_pilot_a_learning_health_pass",
+    "optimizer_step_count": "to_be_frozen_before_submission",
+    "exact_profile_definition_authorized": true,
+    "repository_implementation_authorized": true,
+    "aurora_submission_authorized_after_exact_profile_and_job_validation": true
+  },
+  "pre_submission_gates": {
+    "exact_optimizer_step_count_must_be_frozen": true,
+    "exact_schedule_and_schedule_sha256_must_be_frozen": true,
+    "diagnostic_and_checkpoint_cadence_must_be_frozen": true,
+    "walltime_and_resume_plan_must_be_frozen": true,
+    "pilot_a_checkpoint_migration_allowed": false,
+    "new_run_id_and_checkpoint_root_required": true,
+    "repository_tests_must_pass": true,
+    "signed_production_allowlist_required": true
+  },
+  "nonclaims": {
+    "pilot_b_started": false,
+    "pilot_c_authorized": false,
+    "pilot_d_authorized": false,
+    "m2f_a_closed": false,
+    "m2f_b_authorized": false,
+    "full_foundation_pretraining_started": false,
+    "accepted_m2e_or_m2e1_history_modified": false
+  }
+}

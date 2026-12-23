@@ -1,0 +1,34 @@
+{
+  "overlay_version": "0.2.0",
+  "base_profile_repository_relative_path": "configs/training/geoproof_m2e1_multinode_qualification_v0_1.yaml",
+  "base_profile_raw_sha256": "8a2527e16fe1d4b623e4ff1586e201d477f6c476a953c7afcc24b4968f810275",
+  "effective_overrides": {
+    "profile_version": "0.2.0",
+    "profile_id": "geoproof-m2e1-multinode-qualification-v0.2",
+    "scope": "post_m2e_model_input_1_1_source_grouped_world_two_node_qualification_only",
+    "scientific_stack": {
+      "world_ledger_interface": "0.1.2",
+      "world_ledger_snapshot": "0.1.2"
+    },
+    "association_revision": {
+      "policy_id": "authenticated-source-grouped-real-column-capacity-v1",
+      "supersedes_policy": "global-real-hypothesis-column-capacity-v0.1.1",
+      "forensic_job_id": "8769517.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+      "forensic_commit_sha": "23c6288d8fb0dab9fad65a4b8dfa79c3cbd2b29c",
+      "forensic_job_log_sha256": "fa42d87483d9564d1a1665c0c5523da97dc72c943cd5de7bb852814f11f48340",
+      "classification": "global Sinkhorn hypothesis-column contention redirected compatible multi-agent evidence to false NEW births",
+      "capacity_group_identity": "authenticated root source_agent_uid; exact nonempty leaf-agent set fallback; one conservative unresolved group",
+      "dataset_specific_branches": false,
+      "world_slot_capacity_changed": false,
+      "evidence_skipping_or_substitution": false,
+      "cross_version_checkpoint_resume_allowed": false,
+      "failed_attempt_job_ids": [
+        "8768865.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "8768908.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "8768977.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "8769212.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+        "8769517.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov"
+      ]
+    }
+  }
+}

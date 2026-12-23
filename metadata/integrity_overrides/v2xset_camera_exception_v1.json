@@ -1,0 +1,32 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "v2xset_camera_exception_v1",
+  "dataset_id": "V2XSet",
+  "variant": "full",
+  "raw_dataset_mutation": false,
+  "selector": {
+    "split": "train",
+    "scenario_id": "2021_09_09_13_20_58"
+  },
+  "observed_behavior": {
+    "affected_agent_observations": 1884,
+    "present_camera_ids": [
+      "camera0",
+      "camera1",
+      "camera2"
+    ],
+    "absent_camera_id": "camera3"
+  },
+  "classification": "expected release behavior",
+  "action": {
+    "lidar_only_training": "allowed",
+    "camera_or_multimodal_training": "exclude the entire scenario",
+    "evaluation": "exclude the entire scenario from any four-camera protocol",
+    "synthetic_dropout_label": "forbidden"
+  },
+  "official_evidence": {
+    "repository": "ucla-mobility/QuantV2X",
+    "commit": "de0d482ac23d8dadf4ce5bc37ab47fa37f4f5aa3",
+    "loader_behavior": "The maintained V2XSet base loader explicitly removes this scenario when camera loading is enabled because it has only three camera files."
+  }
+}

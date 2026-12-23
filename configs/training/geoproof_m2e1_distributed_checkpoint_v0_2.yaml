@@ -1,0 +1,69 @@
+{
+  "config_version": "0.2.0",
+  "policy_id": "geoproof-m2e1-w24-exact-resume-v2",
+  "scope": "bounded_m2e1_source_grouped_checkpoint_equivalence_only",
+  "supersedes": {
+    "repository_relative_path": "configs/training/geoproof_m2e1_distributed_checkpoint_v0_1.yaml",
+    "raw_sha256": "5d51634024be92db7110a881f71a27e26735562a0bd9ec037772f8a8e38381d3",
+    "cross_version_resume_allowed": false
+  },
+  "frozen_identity": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.2",
+    "world_ledger_snapshot": "0.1.2",
+    "task_head_interface": "0.1.0",
+    "objective_registry_interface": "0.1.0",
+    "training_checkpoint": "0.1.0",
+    "distributed_training_manifest_schema": {
+      "version": "0.2.0",
+      "repository_relative_path": "schemas/geoproof_m2e1_training_manifest_v0_2.schema.json",
+      "raw_sha256": "d4edfab8bf66613889fc52e238330ce06aaa581612a8294a6a3b6064b4a7c0aa"
+    },
+    "distributed_checkpoint_manifest_schema": {
+      "version": "0.2.0",
+      "repository_relative_path": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json",
+      "raw_sha256": "22dc759f771ef1ec55f4e3e3de63a9fa21cb567c859bd82e94481ef7f97fb588"
+    }
+  },
+  "association_capacity_policy": {
+    "policy_id": "authenticated-source-grouped-real-column-capacity-v1",
+    "dataset_specific_branches": false,
+    "world_slot_capacity_changed": false,
+    "evidence_skipping_or_substitution": false
+  },
+  "control": {
+    "world_size": 24,
+    "local_batch_size": 1,
+    "total_optimizer_steps": 8,
+    "checkpoint_at_completed_global_step": 4,
+    "schedule": [
+      "opv2v_multimodal_train",
+      "v2x_real_vc_train",
+      "tfd_cooperative_train",
+      "spd_multimodal_train",
+      "v2x_real_ic_train",
+      "v2x_real_vc_train",
+      "tfd_cooperative_train",
+      "opv2v_multimodal_train"
+    ]
+  },
+  "resume": {
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "different_world_size_resume_allowed": false,
+    "fresh_process_required": true,
+    "restore_model_optimizer_rng_sampler_ownership_and_world_ledger": true,
+    "immutable_rank_artifacts_before_manifest": true,
+    "manifest_published_last": true,
+    "collective_independent_reopen_required": true,
+    "exact_control_equivalence_required": true
+  },
+  "nonclaims": {
+    "pretraining_campaign_started": false,
+    "m2f_a_started": false,
+    "accepted_m2e_modified": false
+  }
+}

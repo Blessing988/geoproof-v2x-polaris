@@ -1,0 +1,60 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "tumtraf_official_auxiliary_assets_v1",
+  "dataset_id": "TUMTraf-V2X",
+  "variant": "full_raw_openlabel",
+  "raw_dataset_mutation": false,
+  "raw_authority": "Release R4 OpenLABEL remains authoritative; official dev-kit assets supplement calibration/map context and do not replace raw observations or annotations.",
+  "official_auxiliary_root": {
+    "repository": "tum-traffic-dataset/tum-traffic-dataset-dev-kit",
+    "commit": "efa1963dd64277ac9de9251e449bdc1f47e765b1",
+    "license_scope": "official development-kit repository"
+  },
+  "text_digest_policy": "For UTF-8 JSON assets, normalize CRLF to LF before SHA-256 so the digest equals pinned Git-blob bytes across checkout platforms; all other bytes and binary assets remain exact.",
+  "camera_calibration_assets": [
+    {
+      "path": "calib/s110_camera_basler_south1_8mm_R4.json",
+      "sha256": "c6962c44062ceac8bb04899b0f6f73e9399c0534f89b9cdb3380ca6dbcf8afac"
+    },
+    {
+      "path": "calib/s110_camera_basler_south2_8mm.json",
+      "sha256": "2de9d5f7a859e71448a05693a1666275206a04bdfe81eb6cc81dc3f3ddb0bab5"
+    },
+    {
+      "path": "calib/s110_camera_basler_east_8mm.json",
+      "sha256": "3a691f005d69b1c02bcbf05163fa2c39793bafc06000921119c0513bc706409e"
+    },
+    {
+      "path": "calib/s110_camera_basler_north_8mm.json",
+      "sha256": "9f439291fde0490929e6b1c854c9f57713bed2a7f6470027642119099c9cb446"
+    },
+    {
+      "path": "calib/vehicle_camera_basler_16mm.json",
+      "sha256": "5a8e7b6ceab74ae56102e11ef2d2e2cc0283ac22c348cfdf58844b0e1b44d3b6"
+    },
+    {
+      "path": "calib/s110_lidar_ouster_south.json",
+      "sha256": "f289285dde832bd05cada9cc46ca485a825083881ffde44c63330f07e1072293"
+    },
+    {
+      "path": "calib/vehicle_lidar_robosense.json",
+      "sha256": "30117ccc53f2ffbcda0096ac0173107d03b45a01723478a94b1c824fa030db9b"
+    }
+  ],
+  "hd_map_asset": {
+    "path": "src/map/map.zip",
+    "member": "lane_samples.json",
+    "sha256": "08a90aee654aadcdca6b60e3876aaa55b1130d0502d92c1517ccec6b1497db91"
+  },
+  "audit_classification": {
+    "camera_calibration_files_not_present": "resolved",
+    "published_hd_maps_absent_from_downloaded_tree": "resolved",
+    "test_ground_truth_unavailable": "expected release behavior"
+  },
+  "derived_observation_rule": "s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered is a derived cooperative point cloud and must never instantiate a third AgentFrame.",
+  "additional_evidence": {
+    "repository": "tum-traffic-dataset/coopdet3d",
+    "commit": "85d1216d7d6930a33d78f89d8a69dddedf8ee15f",
+    "note": "The official converter materializes camera matrices from code; this confirms that standalone calibration is outside the R4 raw split tree."
+  }
+}

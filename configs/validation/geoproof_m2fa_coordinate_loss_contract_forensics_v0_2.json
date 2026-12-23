@@ -1,0 +1,92 @@
+{
+  "schema_version": "geoproof.m2fa_coordinate_loss_contract_forensics.v0.2",
+  "profile_version": "0.2.0",
+  "profile_id": "geoproof-m2fa-coordinate-loss-contract-forensics-w24-s8-v0.2",
+  "status": "owner_authorized_bounded_no_update_validation",
+  "scope": "coordinate_frame_quarantine_matching_and_loss_contract_validation_not_training",
+  "predecessor_forensics": {
+    "job_id": "8817919.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "commit_sha": "f170692bcdd0c3873234ddad3a19325208dea013",
+    "tree_sha": "b999eed6cfb16779b1f5d6f8809839972b9f5477",
+    "job_log_sha256": "c10d0921965ac4797c0d7851fbc1645600d8beba8c1bf33f8b225472a7c67493",
+    "forensic_evidence_sha256": "82d945d640d09fc650a0aa425e3a6a6f465ef63ee7c9d78ac6023c309728200a"
+  },
+  "execution": {
+    "world_size": 24,
+    "aurora_nodes": 2,
+    "local_batch_size": 1,
+    "schedule_steps": 8,
+    "schedule_prefix": [
+      "tfd_cooperative_train",
+      "opv2v_multimodal_train",
+      "spd_multimodal_train",
+      "tumtraf_multimodal_train",
+      "tfd_single_infrastructure_train",
+      "tfd_single_infrastructure_train",
+      "dair_i_multimodal_train",
+      "v2v4real_lidar_train"
+    ],
+    "forward_backward_only": true,
+    "optimizer_updates": 0,
+    "scheduler_steps": 0,
+    "checkpoint_publications": 0,
+    "resume_mode": "fresh"
+  },
+  "contracts": {
+    "tumtraf": {
+      "adapter_version": "1.3.0",
+      "quarantine_policy_id": "geoproof-tumtraf-impossible-cuboid-quarantine-v1",
+      "quarantine_overlay_sha256": "3707f983b776fcbeda6efd665873a0697f10635bdc73e8a48c7df57b18927bac",
+      "exact_quarantined_row_count": 3,
+      "raw_dataset_mutation_allowed": false
+    },
+    "v2v4real": {
+      "adapter_version": "1.3.0",
+      "box_canonicalization_policy_id": "geoproof-v2v4real-agent-lidar-box-to-world-v1",
+      "native_box_frame": "agent_lidar",
+      "canonical_supervision_frame": "world"
+    },
+    "supervision_matching": {
+      "policy_id": "geoproof-world-supervision-distance-gate-v1",
+      "maximum_center_distance_m": 256.0,
+      "invalid_unquarantined_target_action": "fail_closed",
+      "out_of_support_finite_target_action": "unmatched"
+    },
+    "auxiliary_geometry": {
+      "normalization_policy_id": "geoproof-scene-centered-rms-geometry-v1",
+      "scale_floor_m": 1.0,
+      "translation_invariant": true
+    },
+    "learned_uncertainty": {
+      "nll_eligibility_policy_id": "geoproof-learned-covariance-object-scale-curriculum-v2",
+      "target_box_diagonal_multiplier": 1.0,
+      "minimum_nll_residual_m": 2.0,
+      "maximum_nll_residual_m": 8.0,
+      "eligibility_coordinate_frame": "canonical_world",
+      "eligibility_boundary_inclusive": true,
+      "base_detection_matching_unchanged": true,
+      "out_of_curriculum_match_action": "exclude_from_nll_and_report"
+    }
+  },
+  "acceptance": {
+    "all_24_rank_records_required": true,
+    "all_losses_and_gradients_finite": true,
+    "contract_policy_bindings_required_in_evidence": true,
+    "trainable_parameters_unchanged": true,
+    "optimizer_state_unchanged": true,
+    "raw_dataset_bytes_unchanged": true,
+    "quarantined_targets_never_consumed_by_loss_or_evaluation": true,
+    "learned_uncertainty_health_schedule_step": 8,
+    "learned_uncertainty_health_component_id": "v2v4real_lidar_train",
+    "minimum_global_valid_uncertainty_targets": 1,
+    "minimum_global_gated_uncertainty_matches": 1,
+    "maximum_absolute_weighted_uncertainty_fraction": 0.5
+  },
+  "nonclaims": {
+    "learning_claimed": false,
+    "generalization_claimed": false,
+    "m2f_a_closed": false,
+    "long_training_authorized": false,
+    "overfit_test_authorized_after_pass_only": true
+  }
+}

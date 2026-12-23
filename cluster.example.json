@@ -1,0 +1,14 @@
+{
+  "account": "your-project-allocation",
+  "queue": "preemptable",
+  "walltime": "12:00:00",
+  "filesystems": "home:eagle",
+  "conda_module": "conda/2026-10-01",
+  "conda_env": "base",
+  "dataset_root": "/path/to/benchmark/datasets",
+  "reference_root": "/path/to/benchmark/reference_checkouts/m1c",
+  "selection_10pct": "/path/to/benchmark/transfer/derived-10pct-v1",
+  "selection_50pct": "/path/to/benchmark/transfer",
+  "siglip2_cache": "/path/to/model_cache/huggingface",
+  "output_root": "/path/to/writable/shared/results"
+}

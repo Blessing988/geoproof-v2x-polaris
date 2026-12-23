@@ -1,0 +1,1014 @@
+{
+  "$defs": {
+    "artifact_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_relative_path": {
+          "$ref": "#/$defs/relative_path"
+        },
+        "encoding": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "kind": {
+          "enum": [
+            "world_ledger_snapshot",
+            "world_ledger_archive"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "checkpoint_relative_path",
+        "sha256",
+        "size_bytes",
+        "encoding"
+      ],
+      "type": "object"
+    },
+    "frozen_identity": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "distributed_checkpoint_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2e1_distributed_checkpoint_v0_2.yaml"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_training_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2e1_multinode_qualification_v0_2.yaml"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                },
+                "distributed_training_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_m2e1_training_manifest_v0_2.schema.json"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "distributed_checkpoint_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2fa_distributed_checkpoint_v0_1.yaml"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_training_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2fa_pilot_v0_1.yaml"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_training_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_m2fa_training_manifest_v0_1.schema.json"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "distributed_checkpoint_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2fa_pilot_b_distributed_checkpoint_v0_1.yaml"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json"
+                    },
+                    "version": {
+                      "const": "0.2.0"
+                    }
+                  }
+                },
+                "distributed_checkpoint_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_training_config": {
+                  "properties": {
+                    "repository_relative_path": {
+                      "const": "configs/training/geoproof_m2fa_pilot_b_v0_1.yaml"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                },
+                "distributed_training_manifest_schema": {
+                  "properties": {
+                    "schema_repository_relative_path": {
+                      "const": "schemas/geoproof_m2fa_pilot_b_training_manifest_v0_1.schema.json"
+                    },
+                    "version": {
+                      "const": "0.1.0"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "distributed_checkpoint_config": {
+          "$ref": "#/$defs/versioned_config"
+        },
+        "distributed_checkpoint_manifest_schema": {
+          "$ref": "#/$defs/schema_identity"
+        },
+        "distributed_checkpoint_schema": {
+          "$ref": "#/$defs/schema_identity"
+        },
+        "distributed_training_config": {
+          "$ref": "#/$defs/versioned_config"
+        },
+        "distributed_training_manifest_schema": {
+          "$ref": "#/$defs/schema_identity"
+        },
+        "training_checkpoint_identity": {
+          "$ref": "#/$defs/training_checkpoint_identity"
+        },
+        "training_checkpoint_identity_digest_schemes": {
+          "$ref": "#/$defs/training_checkpoint_identity_digest_schemes"
+        }
+      },
+      "required": [
+        "training_checkpoint_identity",
+        "training_checkpoint_identity_digest_schemes",
+        "distributed_training_manifest_schema",
+        "distributed_training_config",
+        "distributed_checkpoint_manifest_schema",
+        "distributed_checkpoint_schema",
+        "distributed_checkpoint_config"
+      ],
+      "type": "object"
+    },
+    "git_sha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "legacy_schema_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_repository_relative_path": {
+          "$ref": "#/$defs/relative_path"
+        },
+        "schema_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "schema_repository_relative_path",
+        "schema_sha256"
+      ],
+      "type": "object"
+    },
+    "placement": {
+      "additionalProperties": false,
+      "properties": {
+        "device_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "local_rank": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rank": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rank",
+        "node_index",
+        "local_rank",
+        "device_index"
+      ],
+      "type": "object"
+    },
+    "progress": {
+      "additionalProperties": false,
+      "properties": {
+        "epoch_or_pass": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "global_step": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gradient_accumulation_position": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "optimizer_step": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scheduler_step": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "global_step",
+        "optimizer_step",
+        "scheduler_step",
+        "epoch_or_pass",
+        "gradient_accumulation_position"
+      ],
+      "type": "object"
+    },
+    "rank_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shard": {
+          "$ref": "#/$defs/shard_descriptor"
+        },
+        "world_ledger_archive": {
+          "$ref": "#/$defs/artifact_binding"
+        },
+        "world_ledger_snapshot": {
+          "$ref": "#/$defs/artifact_binding"
+        }
+      },
+      "required": [
+        "rank",
+        "shard",
+        "world_ledger_snapshot",
+        "world_ledger_archive"
+      ],
+      "type": "object"
+    },
+    "rank_state_policies": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "checkpoint_policy_id": {
+              "const": "exact_same_world_size_profile_scoped_stream_state_v1"
+            },
+            "cursor_policy_id": {
+              "const": "persistence_stream_chronological_cursor_v1"
+            },
+            "ownership_policy_id": {
+              "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+            },
+            "persistence_stream_policy_id": {
+              "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+            },
+            "persistence_stream_snapshot_binding_scheme": {
+              "const": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1"
+            },
+            "sampler_policy_id": {
+              "const": "geoproof-m2e-distributed-sampling-v1"
+            },
+            "shared_continuation_state_digest_scheme": {
+              "const": "canonical_json_line_m2e_shared_continuation_state_v1"
+            },
+            "shared_continuation_state_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "stream_owner_assignment_digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "sampler_policy_id",
+            "ownership_policy_id",
+            "persistence_stream_policy_id",
+            "cursor_policy_id",
+            "checkpoint_policy_id",
+            "stream_owner_assignment_digest",
+            "persistence_stream_snapshot_binding_scheme",
+            "shared_continuation_state_digest_scheme",
+            "shared_continuation_state_sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "checkpoint_policy_id": {
+              "type": "null"
+            },
+            "cursor_policy_id": {
+              "type": "null"
+            },
+            "ownership_policy_id": {
+              "$ref": "#/$defs/stable_id"
+            },
+            "persistence_stream_policy_id": {
+              "type": "null"
+            },
+            "persistence_stream_snapshot_binding_scheme": {
+              "type": "null"
+            },
+            "sampler_policy_id": {
+              "$ref": "#/$defs/stable_id"
+            },
+            "shared_continuation_state_digest_scheme": {
+              "type": "null"
+            },
+            "shared_continuation_state_sha256": {
+              "type": "null"
+            },
+            "stream_owner_assignment_digest": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "sampler_policy_id",
+            "ownership_policy_id",
+            "persistence_stream_policy_id",
+            "cursor_policy_id",
+            "checkpoint_policy_id",
+            "stream_owner_assignment_digest",
+            "persistence_stream_snapshot_binding_scheme",
+            "shared_continuation_state_digest_scheme",
+            "shared_continuation_state_sha256"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "relative_path": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)(?:\\.|\\.\\.)(?:/|$))(?!.*\\/$)[^\\u0000-\\u001f]+$",
+      "type": "string"
+    },
+    "schema_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_repository_relative_path": {
+          "$ref": "#/$defs/relative_path"
+        },
+        "schema_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "schema_sha256_scheme": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "schema_repository_relative_path",
+        "schema_sha256",
+        "schema_sha256_scheme"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "shard_descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_relative_path": {
+          "$ref": "#/$defs/relative_path"
+        },
+        "encoding": {
+          "const": "torch_state_dict_zip_weights_only"
+        },
+        "rank": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rank",
+        "checkpoint_relative_path",
+        "sha256",
+        "size_bytes",
+        "encoding"
+      ],
+      "type": "object"
+    },
+    "stable_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "type": "string"
+    },
+    "topology": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "backend": {
+                "const": "gloo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "device_type": {
+                "const": "cpu"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "backend": {
+                "const": "xccl"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "device_type": {
+                "const": "xpu"
+              },
+              "execution_environment": {
+                "const": "pbs"
+              },
+              "pbs": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_environment": {
+                "const": "local"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pbs": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_environment": {
+                "const": "pbs"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pbs": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "backend": {
+          "enum": [
+            "gloo",
+            "xccl"
+          ]
+        },
+        "device_type": {
+          "enum": [
+            "cpu",
+            "xpu"
+          ]
+        },
+        "execution_environment": {
+          "enum": [
+            "pbs",
+            "local"
+          ]
+        },
+        "node_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pbs": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "job_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "place": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "queue": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "select": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job_id",
+                "queue",
+                "select",
+                "place"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/placement"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "processes_per_node": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "world_size": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "world_size",
+        "node_count",
+        "processes_per_node",
+        "backend",
+        "device_type",
+        "execution_environment",
+        "pbs",
+        "placements"
+      ],
+      "type": "object"
+    },
+    "training_checkpoint_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "additionalProperties": false,
+          "properties": {
+            "config_repository_relative_path": {
+              "$ref": "#/$defs/relative_path"
+            },
+            "config_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "precision_policy_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "training_interface_version": {
+              "const": "0.1.0"
+            }
+          },
+          "required": [
+            "config_repository_relative_path",
+            "config_sha256",
+            "training_interface_version",
+            "precision_policy_id"
+          ],
+          "type": "object"
+        },
+        "checkpoint_version": {
+          "const": "0.1.0"
+        },
+        "dataset_mixture": {
+          "additionalProperties": false,
+          "properties": {
+            "config_repository_relative_path": {
+              "$ref": "#/$defs/relative_path"
+            },
+            "config_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "version": {
+              "const": "0.1.0"
+            }
+          },
+          "required": [
+            "version",
+            "config_repository_relative_path",
+            "config_sha256"
+          ],
+          "type": "object"
+        },
+        "git": {
+          "additionalProperties": false,
+          "properties": {
+            "commit_sha": {
+              "$ref": "#/$defs/git_sha"
+            },
+            "dirty": {
+              "type": "boolean"
+            },
+            "repository_identity": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "commit_sha",
+            "dirty",
+            "repository_identity"
+          ],
+          "type": "object"
+        },
+        "interfaces": {
+          "items": {
+            "$ref": "#/$defs/legacy_schema_identity"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "objective_registry": {
+          "additionalProperties": false,
+          "properties": {
+            "config_repository_relative_path": {
+              "$ref": "#/$defs/relative_path"
+            },
+            "config_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "version": {
+              "const": "0.1.0"
+            }
+          },
+          "required": [
+            "version",
+            "config_repository_relative_path",
+            "config_sha256"
+          ],
+          "type": "object"
+        },
+        "pretrained_artifacts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "content_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "size_bytes": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "revision",
+              "content_sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "checkpoint_version",
+        "architecture",
+        "interfaces",
+        "objective_registry",
+        "dataset_mixture",
+        "git",
+        "pretrained_artifacts"
+      ],
+      "type": "object"
+    },
+    "training_checkpoint_identity_digest_schemes": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture_config_sha256": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "dataset_mixture_config_sha256": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "interface_schema_sha256": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "objective_registry_config_sha256": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        }
+      },
+      "required": [
+        "architecture_config_sha256",
+        "interface_schema_sha256",
+        "objective_registry_config_sha256",
+        "dataset_mixture_config_sha256"
+      ],
+      "type": "object"
+    },
+    "versioned_config": {
+      "additionalProperties": false,
+      "properties": {
+        "repository_relative_path": {
+          "$ref": "#/$defs/relative_path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sha256_scheme": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "version": {
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "repository_relative_path",
+        "sha256",
+        "sha256_scheme"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:geoproof-v2x:distributed-checkpoint-manifest:0.2.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Canonical publish-last manifest for immutable distributed checkpoint rank shards and their rank-local world-ledger snapshot/archive artifacts.",
+  "properties": {
+    "base_seed": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "checkpoint_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "checkpoint_version": {
+      "const": "0.1.0"
+    },
+    "format_id": {
+      "const": "geoproof-distributed-checkpoint-manifest-canonical-json-v1"
+    },
+    "frozen_identity": {
+      "$ref": "#/$defs/frozen_identity"
+    },
+    "frozen_identity_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "manifest_digest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "manifest_digest_scheme": {
+      "const": "canonical_json_line_self_null_v1"
+    },
+    "manifest_version": {
+      "const": "0.2.0"
+    },
+    "progress": {
+      "$ref": "#/$defs/progress"
+    },
+    "progress_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "publication": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "const": true
+        },
+        "contiguous_ranks": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "manifest_published_last": {
+          "const": true
+        },
+        "verified_rank_shard_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "verified_referenced_artifact_count": {
+          "minimum": 2,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "complete",
+        "contiguous_ranks",
+        "verified_rank_shard_count",
+        "verified_referenced_artifact_count",
+        "manifest_published_last"
+      ],
+      "type": "object"
+    },
+    "publication_policy": {
+      "const": "immutable_rank_artifacts_then_atomic_global_manifest_v1"
+    },
+    "rank_entries": {
+      "items": {
+        "$ref": "#/$defs/rank_entry"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "rank_state_policies": {
+      "$ref": "#/$defs/rank_state_policies"
+    },
+    "resume_policy": {
+      "const": "exact_same_world_size_and_rank_v1"
+    },
+    "run_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "topology": {
+      "$ref": "#/$defs/topology"
+    },
+    "topology_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "format_id",
+    "manifest_version",
+    "checkpoint_version",
+    "manifest_digest",
+    "manifest_digest_scheme",
+    "run_id",
+    "checkpoint_id",
+    "base_seed",
+    "resume_policy",
+    "publication_policy",
+    "rank_state_policies",
+    "frozen_identity",
+    "frozen_identity_sha256",
+    "progress",
+    "progress_sha256",
+    "topology",
+    "topology_sha256",
+    "rank_entries",
+    "publication"
+  ],
+  "title": "GeoProof-V2X Distributed Checkpoint Manifest v0.2.0",
+  "type": "object",
+  "x-geoproof-normative": {
+    "canonical_identity": "UTF-8 sorted-key compact finite JSON with one final LF and no BOM; manifest_digest preimage retains manifest_digest=null",
+    "frozen_identity": "Binds one exact supported profile: M2E.1 config/schema v0.2.0, M2F-A Pilot A config/schema v0.1.0, or M2F-A Pilot B config/schema v0.1.0, each with Model Input v1.1.0, World Ledger Interface/Snapshot v0.1.2, every frozen interface/schema/config digest, Distributed Checkpoint Manifest v0.2.0 and Checkpoint v0.1.0, full Git SHA/dirty state, and pinned SigLIP2 artifact identity; mixed profile/version/path tuples are forbidden and every wrapper labels schema/config SHA-256 as sha256_raw_checkout_file_bytes_v1",
+    "paths": "Fields explicitly carrying semantic paths are repository-relative or checkpoint-relative POSIX paths according to field meaning; machine-absolute, backslash, dot/traversal, and symlink-escaping paths are forbidden while opaque native identities such as /p remain valid",
+    "persistence_stream": "M2E uses geoproof-m2e-component-scoped-persistent-stream-v1 with native sequence provenance unchanged and deterministic ownership over the full persistence-stream key",
+    "publication": "Every contiguous rank shard and referenced rank ledger/archive artifact must exist and match raw SHA-256/size before the immutable global manifest is atomically published last",
+    "resume": "Supports world size one; requires externally bound raw manifest-file SHA-256 and exact same world size/rank; each-rank collective verification or offline all-entry verification completes before RNG restoration; M2E stream cursors, stream owners, snapshot ordering, per-stream canonical singular snapshot SHA-256/size bindings, shared continuation-state digest, and profile-scoped checkpoint policy are bound explicitly",
+    "security": "Rank shards load only with torch.load(weights_only=True)",
+    "topology": "node_count * processes_per_node equals world_size; placements are contiguous ranks 0..world_size-1 with unique process and device slots"
+  }
+}

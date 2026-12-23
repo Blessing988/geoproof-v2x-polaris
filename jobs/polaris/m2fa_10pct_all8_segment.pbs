@@ -1,0 +1,427 @@
+#!/bin/bash -l
+#PBS -N GP10_GEOM
+#PBS -q capacity
+#PBS -l select=1:ncpus=32
+#PBS -l walltime=12:00:00
+#PBS -l filesystems=home:eagle
+#PBS -j oe
+
+set -euo pipefail
+
+: "${GEOPROOF_EXPECTED_COMMIT:?set the pinned 10% traversal commit}"
+: "${GEOPROOF_GEOMETRY_ID:?set the approved geometry identifier}"
+: "${GEOPROOF_WORLD_SIZE:?set the application GPU count}"
+: "${GEOPROOF_MICROBATCH_SIZE:?set the rank-local microbatch size}"
+: "${GEOPROOF_GRADIENT_ACCUMULATION:?set the gradient accumulation steps}"
+: "${GEOPROOF_PBS_QUEUE:?set the submitted Polaris queue}"
+: "${GEOPROOF_MEMORY_PROFILE_ID:?set the approved memory-control profile}"
+
+case "${GEOPROOF_PBS_QUEUE}" in
+  capacity|preemptable) ;;
+  *) echo "Unapproved Polaris 10% queue: ${GEOPROOF_PBS_QUEUE}" >&2; exit 2 ;;
+esac
+
+case "${GEOPROOF_MEMORY_PROFILE_ID}" in
+  ac-on-es-on) activation_checkpointing=1; expandable_segments=1 ;;
+  ac-off-es-on) activation_checkpointing=0; expandable_segments=1 ;;
+  ac-on-es-off) activation_checkpointing=1; expandable_segments=0 ;;
+  ac-off-es-off) activation_checkpointing=0; expandable_segments=0 ;;
+  *) echo "Unapproved Polaris memory profile: ${GEOPROOF_MEMORY_PROFILE_ID}" >&2; exit 2 ;;
+esac
+
+case "${GEOPROOF_GEOMETRY_ID}" in
+  w1-b1-ga24) expected_geometry='1 1 24'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w1-b2-ga12) expected_geometry='1 2 12'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w1-b4-ga6) expected_geometry='1 4 6'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w1-b4-ga8) expected_geometry='1 4 8'; expected_nodes=1; effective_global_batch=32; total_optimizer_steps=536; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1'; bounded_owner_world_size=1; bounded_owner_replica_factor=1 ;;
+  w1-b8-ga3) expected_geometry='1 8 3'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w1-b6-ga4) expected_geometry='1 6 4'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w2-b1-ga12) expected_geometry='2 1 12'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w2-b2-ga6) expected_geometry='2 2 6'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='fixed-512-v1' ;;
+  w2-b4-ga4) expected_geometry='2 4 4'; expected_nodes=1; effective_global_batch=32; total_optimizer_steps=536; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1'; bounded_owner_world_size=1; bounded_owner_replica_factor=2 ;;
+  w4-b1-ga6) expected_geometry='4 1 6'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1' ;;
+  w4-b2-ga3) expected_geometry='4 2 3'; expected_nodes=1; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1' ;;
+  w4-b4-ga2) expected_geometry='4 4 2'; expected_nodes=1; effective_global_batch=32; total_optimizer_steps=536; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1'; bounded_owner_world_size=1; bounded_owner_replica_factor=4 ;;
+  w8-b1-ga3) expected_geometry='8 1 3'; expected_nodes=2; effective_global_batch=24; total_optimizer_steps=713; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1' ;;
+  w8-b2-ga2) expected_geometry='8 2 2'; expected_nodes=2; effective_global_batch=32; total_optimizer_steps=536; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1'; bounded_owner_world_size=4; bounded_owner_replica_factor=2 ;;
+  w8-b4-ga1) expected_geometry='8 4 1'; expected_nodes=2; effective_global_batch=32; total_optimizer_steps=536; world_ledger_capacity_profile='deterministic-growth-512-to-1024-v1'; bounded_owner_world_size=2; bounded_owner_replica_factor=4 ;;
+  *) echo "Unapproved Polaris 10% geometry: ${GEOPROOF_GEOMETRY_ID}" >&2; exit 2 ;;
+esac
+test "${GEOPROOF_WORLD_SIZE} ${GEOPROOF_MICROBATCH_SIZE} ${GEOPROOF_GRADIENT_ACCUMULATION}" = "${expected_geometry}"
+test "$((GEOPROOF_WORLD_SIZE * GEOPROOF_MICROBATCH_SIZE * GEOPROOF_GRADIENT_ACCUMULATION))" -eq "${effective_global_batch}"
+local_world_size=${GEOPROOF_WORLD_SIZE}
+export GEOPROOF_POOL=${GEOPROOF_POOL:-10pct}
+export GEOPROOF_POOL_ALL=17277 GEOPROOF_POOL_TRAIN=16942
+case "${GEOPROOF_POOL}" in
+  10pct) ;;
+  50pct)
+    test "${GEOPROOF_GEOMETRY_ID}" = w8-b4-ga1
+    test "${GEOPROOF_MEMORY_PROFILE_ID}" = ac-on-es-on
+    total_optimizer_steps=100
+    export GEOPROOF_POOL_ALL=86414 GEOPROOF_POOL_TRAIN=84739
+    ;;
+  *) echo "Unsupported Polaris benchmark pool" >&2; exit 2 ;;
+esac
+if [[ "${local_world_size}" -gt 4 ]]; then local_world_size=4; fi
+export GEOPROOF_GEOMETRY_ID GEOPROOF_WORLD_SIZE GEOPROOF_MICROBATCH_SIZE GEOPROOF_GRADIENT_ACCUMULATION GEOPROOF_PBS_QUEUE GEOPROOF_MEMORY_PROFILE_ID
+export GEOPROOF_NODE_COUNT=${expected_nodes}
+export GEOPROOF_EFFECTIVE_GLOBAL_BATCH=${effective_global_batch}
+export GEOPROOF_TOTAL_OPTIMIZER_STEPS=${total_optimizer_steps}
+export GEOPROOF_ACTIVATION_CHECKPOINTING=${activation_checkpointing}
+export GEOPROOF_EXPANDABLE_SEGMENTS=${expandable_segments}
+export GEOPROOF_WORLD_LEDGER_CAPACITY_PROFILE=${world_ledger_capacity_profile}
+export GEOPROOF_BOUNDED_OWNER_WORLD_SIZE=${bounded_owner_world_size:-${GEOPROOF_WORLD_SIZE}}
+export GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR=${bounded_owner_replica_factor:-1}
+visible_gpu_indices=$(seq -s, 0 "$((local_world_size - 1))")
+
+code_root=${GEOPROOF_CODE_ROOT:?set the checkout path}
+dataset_root=${GEOPROOF_DATASET_ROOT:?set the dataset path}
+reference_root=${GEOPROOF_REFERENCE_ROOT:?set the pinned reference path}
+selection_root=${GEOPROOF_SELECTION_ROOT:?set the verified selection path}
+dataset_gate=${selection_root}/validation.json
+selected_samples_manifest=${selection_root}/selected_samples.jsonl
+transfer_manifest=${selection_root}/manifest.json
+siglip2_cache=${GEOPROOF_SIGLIP2_CACHE:?set the model cache path}
+output_root=${GEOPROOF_OUTPUT_ROOT:?set the shared writable output path}
+
+module use /soft/modulefiles
+module load "${GEOPROOF_CONDA_MODULE:-conda/2026-10-01}"
+conda activate "${GEOPROOF_CONDA_ENV:-base}"
+
+: "${PBS_NODEFILE:?PBS_NODEFILE is required for Polaris topology}"
+mapfile -t polaris_hosts < <(awk '!seen[$0]++' "${PBS_NODEFILE}")
+test "${#polaris_hosts[@]}" -eq "${expected_nodes}"
+
+test "$(git -C "${code_root}" rev-parse HEAD)" = "${GEOPROOF_EXPECTED_COMMIT}"
+git -C "${code_root}" diff-index --quiet HEAD --
+test -d "${dataset_root}"
+test -d "${reference_root}"
+test -s "${dataset_gate}"
+test -s "${selected_samples_manifest}"
+test -s "${transfer_manifest}"
+test -d "${siglip2_cache}"
+
+pbs_record=$(qstat -xf "${PBS_JOBID}")
+pbs_run_count=$(printf '%s\n' "${pbs_record}" | awk -F ' = ' '
+  /^[[:space:]]*run_count = / {
+    gsub(/[[:space:]]/, "", $2)
+    print $2
+    exit
+  }
+')
+[[ "${pbs_run_count}" =~ ^[1-9][0-9]*$ ]]
+export GEOPROOF_PBS_RUN_COUNT=${pbs_run_count}
+attempt_id=$(printf 'attempt-%06d' "${pbs_run_count}")
+lineage_root=${output_root}/m2fa-${GEOPROOF_POOL}-all8/${GEOPROOF_GEOMETRY_ID}/segment-000-to-020/${PBS_JOBID}
+checkpoint_lineage_root=${output_root}/.checkpoints/m2fa-${GEOPROOF_POOL}-all8-${GEOPROOF_GEOMETRY_ID}-segment-000-to-020-${PBS_JOBID}
+job_root=${lineage_root}/${attempt_id}
+checkpoint_root=${checkpoint_lineage_root}/${attempt_id}
+mkdir -p "${job_root}" "${checkpoint_root}"
+
+python - "${job_root}/attempt.json" "${GEOPROOF_EXPECTED_COMMIT}" "${code_root}" <<'PY'
+import json
+import os
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+payload = {
+    "format_id": "geoproof.polaris_m2fa_10pct_attempt.v1",
+    "pbs_job_id": os.environ["PBS_JOBID"],
+    "pbs_run_count": int(os.environ["GEOPROOF_PBS_RUN_COUNT"]),
+    "git_commit": sys.argv[2],
+    "code_root": sys.argv[3],
+    "geometry_id": os.environ["GEOPROOF_GEOMETRY_ID"],
+    "queue": os.environ["GEOPROOF_PBS_QUEUE"],
+    "node_count": int(os.environ["GEOPROOF_NODE_COUNT"]),
+    "dataset_scope": f"stratified_{os.environ['GEOPROOF_POOL']}_all_eight_families",
+    "selected_all_component_samples": int(os.environ["GEOPROOF_POOL_ALL"]),
+    "selected_training_samples": int(os.environ["GEOPROOF_POOL_TRAIN"]),
+    "represented_training_samples": 169349,
+    "training_fraction_percent": 100.0 * int(os.environ["GEOPROOF_POOL_TRAIN"]) / 169349,
+    "all_eight_dataset_families": True,
+    "training_component_count": 16,
+    "total_optimizer_steps": int(os.environ["GEOPROOF_TOTAL_OPTIMIZER_STEPS"]),
+    "segment_start_step": 0,
+    "segment_stop_step": 20,
+    "world_size": int(os.environ["GEOPROOF_WORLD_SIZE"]),
+    "rank_local_microbatch_size": int(os.environ["GEOPROOF_MICROBATCH_SIZE"]),
+    "gradient_accumulation_steps": int(os.environ["GEOPROOF_GRADIENT_ACCUMULATION"]),
+    "effective_global_batch": int(os.environ["GEOPROOF_EFFECTIVE_GLOBAL_BATCH"]),
+    "precision": "bf16",
+    "memory_profile_id": os.environ["GEOPROOF_MEMORY_PROFILE_ID"],
+    "activation_checkpointing": bool(int(os.environ["GEOPROOF_ACTIVATION_CHECKPOINTING"])),
+    "expandable_segments": bool(int(os.environ["GEOPROOF_EXPANDABLE_SEGMENTS"])),
+    "world_ledger_capacity_profile": os.environ["GEOPROOF_WORLD_LEDGER_CAPACITY_PROFILE"],
+    "bounded_owner_world_size": int(os.environ["GEOPROOF_BOUNDED_OWNER_WORLD_SIZE"]),
+    "bounded_owner_replica_factor": int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]),
+    "bounded_rank_striping_policy_id": (
+        "stress_only_disjoint_sample_rank_stripes_v1"
+        if int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]) > 1
+        else None
+    ),
+    "full_training_authorized": False,
+    "distributed_timeout_seconds": 2700,
+    "pytorch_cuda_alloc_conf": (
+        "expandable_segments:True"
+        if os.environ["GEOPROOF_EXPANDABLE_SEGMENTS"] == "1"
+        else None
+    ),
+    "initialization": "fresh_deterministic_model_seed",
+}
+descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
+with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+    json.dump(payload, stream, sort_keys=True, allow_nan=False)
+    stream.write("\n")
+    stream.flush()
+    os.fsync(stream.fileno())
+PY
+exec > >(tee "${job_root}/job.log") 2>&1
+
+cd "${code_root}"
+export PYTHONPATH="${code_root}${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=8
+export CUDA_VISIBLE_DEVICES=${visible_gpu_indices}
+export GEOPROOF_PBS_SELECT="select=${expected_nodes}:ncpus=32; visible_gpus=$((expected_nodes * 4))"
+export GEOPROOF_PBS_PLACE=scatter
+export GEOPROOF_LOCAL_WORLD_SIZE=${local_world_size}
+export GEOPROOF_POLARIS_WORLD_SIZE=${GEOPROOF_WORLD_SIZE}
+export GEOPROOF_SYSTEMS_PILOT_WORLD_SIZE=${GEOPROOF_WORLD_SIZE}
+export GEOPROOF_SYSTEMS_PILOT_MICROSTEPS=${GEOPROOF_GRADIENT_ACCUMULATION}
+export GEOPROOF_SYSTEMS_PILOT_RANK_LOCAL_MICROBATCH_SIZE=${GEOPROOF_MICROBATCH_SIZE}
+export GEOPROOF_MASTER_ADDR_SOURCE=torchrun_standalone_loopback_v1
+export GEOPROOF_MASTER_PORT_POLICY_ID=torchrun_standalone_ephemeral_port_v1
+export TORCH_NCCL_ASYNC_ERROR_HANDLING=1
+export TORCH_NCCL_BLOCKING_WAIT=1
+export NCCL_DEBUG=INFO
+export NCCL_DEBUG_SUBSYS=INIT,ENV,COLL
+export NCCL_DEBUG_FILE="${job_root}/nccl-%h-%p.log"
+export TORCH_DISTRIBUTED_DEBUG=DETAIL
+export TORCH_SHOW_CPP_STACKTRACES=1
+if [[ "${expandable_segments}" -eq 1 ]]; then
+  export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+else
+  unset PYTORCH_CUDA_ALLOC_CONF
+fi
+export GEOPROOF_JOB_ROOT=${job_root}
+unset NCCL_P2P_DISABLE NCCL_CUMEM_ENABLE
+
+gpu_telemetry_pid=
+node_telemetry_pid=
+cleanup() {
+  if [[ -n "${gpu_telemetry_pid}" ]]; then
+    kill "${gpu_telemetry_pid}" 2>/dev/null || true
+    wait "${gpu_telemetry_pid}" 2>/dev/null || true
+  fi
+  if [[ -n "${node_telemetry_pid}" ]]; then
+    kill "${node_telemetry_pid}" 2>/dev/null || true
+    wait "${node_telemetry_pid}" 2>/dev/null || true
+  fi
+}
+if [[ "${expected_nodes}" -eq 1 ]]; then
+  nvidia-smi -q > "${job_root}/nvidia-smi-before.txt"
+  cat /proc/meminfo > "${job_root}/proc-meminfo-before.txt"
+  cat /proc/net/dev > "${job_root}/proc-net-dev-before.txt"
+  nvidia-smi --query-gpu=timestamp,index,uuid,utilization.gpu,utilization.memory,memory.used,memory.total,power.draw,temperature.gpu,clocks.sm --format=csv -l 1 > "${job_root}/gpu-telemetry.csv" &
+  gpu_telemetry_pid=$!
+  vmstat -w 1 > "${job_root}/node-vmstat.txt" &
+  node_telemetry_pid=$!
+  trap cleanup EXIT
+else
+  export WORLD_SIZE=${GEOPROOF_WORLD_SIZE}
+  export MASTER_ADDR=${polaris_hosts[0]}
+  job_numeric=${PBS_JOBID%%.*}
+  [[ "${job_numeric}" =~ ^[0-9]+$ ]]
+  export MASTER_PORT=$((27000 + 10#${job_numeric: -4}))
+  export GEOPROOF_MASTER_ADDR_SOURCE=pbs_nodefile_first_hostname_v1
+  export GEOPROOF_MASTER_PORT_POLICY_ID=pbs_job_id_suffix_27000_v1
+  export NCCL_NET_GDR_LEVEL=PHB
+  export NCCL_CROSS_NIC=1
+  export NCCL_COLLNET_ENABLE=1
+  export NCCL_NET='AWS Libfabric'
+  export LD_LIBRARY_PATH="/soft/libraries/aws-ofi-nccl/v1.9.1-aws/lib:/soft/libraries/hwloc/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+  export FI_CXI_DISABLE_HOST_REGISTER=1
+  export FI_MR_CACHE_MONITOR=userfaultfd
+  export FI_CXI_DEFAULT_CQ_SIZE=131072
+fi
+
+python tools/validate_ccast_tumtraf_reference.py \
+  --reference-root "${reference_root}" \
+  --receipt "${job_root}/tumtraf-reference-receipt.json" \
+  --allow-materialized-snapshot
+
+training_arguments=(
+  tools/run_polaris_m2fa_10pct.py
+  --dataset-root "${dataset_root}"
+  --reference-root "${reference_root}"
+  --dataset-gate-receipt "${dataset_gate}"
+  --selected-samples-manifest "${selected_samples_manifest}"
+  --transfer-manifest "${transfer_manifest}"
+  --output-root "${job_root}"
+  --checkpoint-root "${checkpoint_root}"
+  --device cuda --backend nccl --precision bf16
+  --siglip2-cache-dir "${siglip2_cache}"
+  --siglip2-local-files-only
+  --phase tenpct-steps-000-to-020
+  --start-step 0 --stop-step 20
+  --resume-mode fresh
+  --world-ledger-capacity-profile "${world_ledger_capacity_profile}"
+  --skip-functional-diagnostics
+  --distributed-timeout-seconds 2700
+)
+if [[ "${activation_checkpointing}" -eq 1 ]]; then
+  training_arguments+=(--activation-checkpointing)
+fi
+
+echo "POLARIS_M2FA_10PCT_ALL8_START job=${PBS_JOBID} geometry=${GEOPROOF_GEOMETRY_ID} memory_profile=${GEOPROOF_MEMORY_PROFILE_ID} nodes=${expected_nodes} segment=0-20 total=${total_optimizer_steps}"
+set +e
+if [[ "${expected_nodes}" -eq 1 ]]; then
+  python -m torch.distributed.run \
+    --standalone --nnodes=1 --nproc-per-node="${GEOPROOF_WORLD_SIZE}" \
+    "${training_arguments[@]}"
+else
+  mpiexec -n "${GEOPROOF_WORLD_SIZE}" --ppn "${local_world_size}" \
+    --depth=8 --cpu-bind depth \
+    bash jobs/polaris/m2fa_10pct_rank_launcher.sh \
+    python "${training_arguments[@]}"
+fi
+run_status=$?
+set -e
+
+if [[ "${expected_nodes}" -eq 1 ]]; then
+  cleanup
+  trap - EXIT
+  nvidia-smi -q > "${job_root}/nvidia-smi-after.txt"
+  cat /proc/meminfo > "${job_root}/proc-meminfo-after.txt"
+  cat /proc/net/dev > "${job_root}/proc-net-dev-after.txt"
+fi
+
+if [[ ${run_status} -ne 0 ]]; then
+  if grep -Eiq 'CUDA out of memory|torch\.OutOfMemoryError|OutOfMemoryError' "${job_root}/job.log"; then
+    python - "${job_root}/terminal-receipt.json" <<'PY'
+import json
+import os
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+path.write_text(json.dumps({
+    "format_id": "geoproof.polaris_m2fa_10pct_terminal.v1",
+    "status": "memory_limit",
+    "pbs_job_id": os.environ["PBS_JOBID"],
+    "git_commit": os.environ["GEOPROOF_EXPECTED_COMMIT"],
+    "geometry_id": os.environ["GEOPROOF_GEOMETRY_ID"],
+    "memory_profile_id": os.environ["GEOPROOF_MEMORY_PROFILE_ID"],
+    "queue": os.environ["GEOPROOF_PBS_QUEUE"],
+    "node_count": int(os.environ["GEOPROOF_NODE_COUNT"]),
+    "all_eight_dataset_families": True,
+    "selected_training_samples": int(os.environ["GEOPROOF_POOL_TRAIN"]),
+    "world_size": int(os.environ["GEOPROOF_WORLD_SIZE"]),
+    "rank_local_microbatch_size": int(os.environ["GEOPROOF_MICROBATCH_SIZE"]),
+    "gradient_accumulation_steps": int(os.environ["GEOPROOF_GRADIENT_ACCUMULATION"]),
+    "effective_global_batch": int(os.environ["GEOPROOF_EFFECTIVE_GLOBAL_BATCH"]),
+    "activation_checkpointing": bool(int(os.environ["GEOPROOF_ACTIVATION_CHECKPOINTING"])),
+    "expandable_segments": bool(int(os.environ["GEOPROOF_EXPANDABLE_SEGMENTS"])),
+    "world_ledger_capacity_profile": os.environ["GEOPROOF_WORLD_LEDGER_CAPACITY_PROFILE"],
+    "bounded_owner_world_size": int(os.environ["GEOPROOF_BOUNDED_OWNER_WORLD_SIZE"]),
+    "bounded_owner_replica_factor": int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]),
+    "bounded_rank_striping_policy_id": (
+        "stress_only_disjoint_sample_rank_stripes_v1"
+        if int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]) > 1
+        else None
+    ),
+    "full_training_authorized": False,
+    "raw_dataset_mutation": False,
+}, sort_keys=True) + "\n", encoding="utf-8")
+PY
+    echo "POLARIS_M2FA_10PCT_ALL8_MEMORY_LIMIT job=${PBS_JOBID}"
+    exit 0
+  fi
+  echo "POLARIS_M2FA_10PCT_ALL8_UNEXPECTED_FAILURE status=${run_status}" >&2
+  exit "${run_status}"
+fi
+
+test -s "${checkpoint_root}/step-000020.manifest.json"
+python - "${job_root}" "${checkpoint_root}" "${job_root}/terminal-receipt.json" <<'PY'
+import hashlib
+import json
+import math
+import os
+import pathlib
+import sys
+
+job_root, checkpoint_root, receipt_path = map(pathlib.Path, sys.argv[1:])
+expected_families = {
+    "DAIR-V2X", "OpenCOOD/OPV2V", "SPD", "TFD", "TUMTraf",
+    "V2V4Real", "V2X-Real", "V2XSet",
+}
+components = set()
+rank_rows = []
+world_size = int(os.environ["GEOPROOF_WORLD_SIZE"])
+microbatch_size = int(os.environ["GEOPROOF_MICROBATCH_SIZE"])
+gradient_accumulation = int(os.environ["GEOPROOF_GRADIENT_ACCUMULATION"])
+for rank in range(world_size):
+    path = job_root / f"rank-{rank:05d}-telemetry.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    assert [row["optimizer_step"] for row in rows] == list(range(1, 21))
+    assert all(row["losses_finite"] is True for row in rows)
+    assert all(row["rank_local_microbatch_size"] == microbatch_size for row in rows)
+    assert all(row["microsteps"] == gradient_accumulation for row in rows)
+    components.update(row["component_id"] for row in rows)
+    rank_rows.append({"rank": rank, "rows": len(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+families = set()
+for component in components:
+    if component.startswith("dair_"): families.add("DAIR-V2X")
+    elif component.startswith("opv2v_"): families.add("OpenCOOD/OPV2V")
+    elif component.startswith("spd_"): families.add("SPD")
+    elif component.startswith("tfd_"): families.add("TFD")
+    elif component.startswith("tumtraf_"): families.add("TUMTraf")
+    elif component.startswith("v2v4real_"): families.add("V2V4Real")
+    elif component.startswith("v2x_real_"): families.add("V2X-Real")
+    elif component.startswith("v2xset_"): families.add("V2XSet")
+assert families == expected_families
+manifest = checkpoint_root / "step-000020.manifest.json"
+receipt = {
+    "format_id": "geoproof.polaris_m2fa_10pct_terminal.v1",
+    "status": "segment_pass",
+    "pbs_job_id": os.environ["PBS_JOBID"],
+    "git_commit": os.environ["GEOPROOF_EXPECTED_COMMIT"],
+    "geometry_id": os.environ["GEOPROOF_GEOMETRY_ID"],
+    "memory_profile_id": os.environ["GEOPROOF_MEMORY_PROFILE_ID"],
+    "queue": os.environ["GEOPROOF_PBS_QUEUE"],
+    "all_eight_dataset_families": True,
+    "dataset_families_exercised": sorted(families),
+    "components_exercised": sorted(components),
+    "selected_training_samples": int(os.environ["GEOPROOF_POOL_TRAIN"]),
+    "represented_training_samples": 169349,
+    "training_fraction_percent": 100.0 * int(os.environ["GEOPROOF_POOL_TRAIN"]) / 169349,
+    "total_optimizer_steps": int(os.environ["GEOPROOF_TOTAL_OPTIMIZER_STEPS"]),
+    "completed_optimizer_steps": 20,
+    "segment_start_step": 0,
+    "segment_stop_step": 20,
+    "world_size": world_size,
+    "rank_local_microbatch_size": microbatch_size,
+    "gradient_accumulation_steps": gradient_accumulation,
+    "effective_global_batch": int(os.environ["GEOPROOF_EFFECTIVE_GLOBAL_BATCH"]),
+    "activation_checkpointing": bool(int(os.environ["GEOPROOF_ACTIVATION_CHECKPOINTING"])),
+    "expandable_segments": bool(int(os.environ["GEOPROOF_EXPANDABLE_SEGMENTS"])),
+    "world_ledger_capacity_profile": os.environ["GEOPROOF_WORLD_LEDGER_CAPACITY_PROFILE"],
+    "bounded_owner_world_size": int(os.environ["GEOPROOF_BOUNDED_OWNER_WORLD_SIZE"]),
+    "bounded_owner_replica_factor": int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]),
+    "bounded_rank_striping_policy_id": (
+        "stress_only_disjoint_sample_rank_stripes_v1"
+        if int(os.environ["GEOPROOF_BOUNDED_OWNER_REPLICA_FACTOR"]) > 1
+        else None
+    ),
+    "node_count": int(os.environ["GEOPROOF_NODE_COUNT"]),
+    "checkpoint_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+    "rank_telemetry": rank_rows,
+    "raw_dataset_mutation": False,
+    "full_training_authorized": False,
+}
+receipt_path.write_text(json.dumps(receipt, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+PY
+
+echo "POLARIS_M2FA_10PCT_ALL8_SEGMENT_PASS job=${PBS_JOBID} completed=20 total=${total_optimizer_steps}"

@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+cluster.local.json
+*.local.json
+logs/
+results/
+datasets/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.log

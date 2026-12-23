@@ -1,0 +1,3285 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "v2x_real_integrity_v1",
+  "dataset_id": "V2X-Real",
+  "variant": "full_lidar_cameras",
+  "raw_dataset_mutation": false,
+  "inventory_scope": {
+    "release_root": "V2X-Real-Lidar-Cameras",
+    "affected_train_agent": "train/2023-04-04-14-07-53_24_0/1",
+    "frame_universe": "union of frame IDs having at least one source artifact; does not infer wholly absent frames",
+    "observed_frame_ids": [
+      "000000",
+      "000001",
+      "000002",
+      "000003",
+      "000004",
+      "000006",
+      "000007",
+      "000009",
+      "000010",
+      "000011",
+      "000013",
+      "000014",
+      "000015",
+      "000016",
+      "000017",
+      "000018",
+      "000019",
+      "000020",
+      "000021",
+      "000022",
+      "000023",
+      "000025",
+      "000026",
+      "000027",
+      "000028",
+      "000029",
+      "000030",
+      "000031",
+      "000032",
+      "000033",
+      "000034",
+      "000035",
+      "000036",
+      "000037",
+      "000038",
+      "000039",
+      "000040",
+      "000041",
+      "000043",
+      "000044",
+      "000045",
+      "000046",
+      "000047",
+      "000048",
+      "000049",
+      "000050",
+      "000054",
+      "000055",
+      "000056",
+      "000058",
+      "000059",
+      "000061",
+      "000062",
+      "000063",
+      "000064",
+      "000065",
+      "000066",
+      "000067",
+      "000068",
+      "000069",
+      "000070",
+      "000071",
+      "000073",
+      "000074",
+      "000075",
+      "000076",
+      "000077",
+      "000078",
+      "000079",
+      "000081",
+      "000082",
+      "000083",
+      "000084",
+      "000085",
+      "000086",
+      "000087",
+      "000088",
+      "000089",
+      "000090",
+      "000091",
+      "000092",
+      "000093",
+      "000094",
+      "000095",
+      "000096",
+      "000097",
+      "000098",
+      "000099",
+      "000101",
+      "000102",
+      "000103",
+      "000104",
+      "000105",
+      "000106",
+      "000107",
+      "000109",
+      "000110",
+      "000114",
+      "000115",
+      "000116",
+      "000117",
+      "000118",
+      "000119",
+      "000120",
+      "000121",
+      "000122",
+      "000123",
+      "000124",
+      "000125",
+      "000126",
+      "000127",
+      "000128",
+      "000129",
+      "000131",
+      "000132",
+      "000133",
+      "000134",
+      "000135",
+      "000136",
+      "000137",
+      "000138",
+      "000139",
+      "000141",
+      "000142",
+      "000143",
+      "000144",
+      "000146",
+      "000147",
+      "000148",
+      "000149",
+      "000150",
+      "000151",
+      "000152",
+      "000154",
+      "000155",
+      "000156",
+      "000159",
+      "000161",
+      "000163"
+    ]
+  },
+  "counts": {
+    "frame_metadata": 96,
+    "lidar": 93,
+    "cam1": 99,
+    "cam2": 95,
+    "cam3": 110,
+    "cam4": 101,
+    "total_missing_paths": 594,
+    "observed_frame_union": 139,
+    "zero_byte_paths": 2
+  },
+  "missing_raw_assets": [
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000000.bin",
+      "kind": "lidar",
+      "frame_id": "000000"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000000_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000000"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000000_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000000"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000001.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000001"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000001.bin",
+      "kind": "lidar",
+      "frame_id": "000001"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000001_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000001"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000001_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000001"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000001_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000001"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000002.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000002"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000002_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000002"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000002_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000002"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000002_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000002"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000002_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000002"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000003.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000003"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000003.bin",
+      "kind": "lidar",
+      "frame_id": "000003"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000003_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000003"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000003_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000003"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000003_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000003"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000004.bin",
+      "kind": "lidar",
+      "frame_id": "000004"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000004_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000004"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000004_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000004"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000004_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000004"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000004_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000004"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000006.bin",
+      "kind": "lidar",
+      "frame_id": "000006"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000006_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000006"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000006_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000006"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000006_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000006"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000007.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000007"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000007_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000007"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000007_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000007"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000007_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000007"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000007_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000007"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000009.bin",
+      "kind": "lidar",
+      "frame_id": "000009"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000009_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000009"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000009_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000009"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000009_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000009"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000010.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000010"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000010_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000010"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000010_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000010"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000011.bin",
+      "kind": "lidar",
+      "frame_id": "000011"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000011_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000011"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000011_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000011"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000011_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000011"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000013.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000013"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000013.bin",
+      "kind": "lidar",
+      "frame_id": "000013"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000013_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000013"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000014.bin",
+      "kind": "lidar",
+      "frame_id": "000014"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000014_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000014"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000014_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000014"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000014_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000014"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000015.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000015"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000015_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000015"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000015_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000015"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000015_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000015"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000016.bin",
+      "kind": "lidar",
+      "frame_id": "000016"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000016_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000016"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000016_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000016"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000016_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000016"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000016_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000016"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000017.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000017"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000017.bin",
+      "kind": "lidar",
+      "frame_id": "000017"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000017_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000017"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000017_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000017"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000017_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000017"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000018.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000018"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000018.bin",
+      "kind": "lidar",
+      "frame_id": "000018"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000018_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000018"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000018_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000018"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000018_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000018"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000019.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000019"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000019.bin",
+      "kind": "lidar",
+      "frame_id": "000019"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000019_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000019"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000019_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000019"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000019_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000019"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000020.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000020"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000020.bin",
+      "kind": "lidar",
+      "frame_id": "000020"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000020_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000020"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000020_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000020"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000020_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000020"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000021.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000021"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000021.bin",
+      "kind": "lidar",
+      "frame_id": "000021"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000021_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000021"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000021_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000021"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000021_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000021"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000022.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000022"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000022_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000022"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000022_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000022"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000022_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000022"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000023.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000023"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000023.bin",
+      "kind": "lidar",
+      "frame_id": "000023"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000023_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000023"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000023_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000023"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000025.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000025"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000025.bin",
+      "kind": "lidar",
+      "frame_id": "000025"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000025_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000025"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000025_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000025"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000025_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000025"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000026.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000026"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000026.bin",
+      "kind": "lidar",
+      "frame_id": "000026"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000026_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000026"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000026_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000026"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000026_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000026"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000027.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000027"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000027.bin",
+      "kind": "lidar",
+      "frame_id": "000027"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000027_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000027"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000027_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000027"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000028.bin",
+      "kind": "lidar",
+      "frame_id": "000028"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000028_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000028"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000028_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000028"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000029.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000029"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000029.bin",
+      "kind": "lidar",
+      "frame_id": "000029"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000029_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000029"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000029_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000029"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000029_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000029"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000030.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000030"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000030_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000030"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000030_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000030"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000031.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000031"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000031_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000031"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000031_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000031"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000032.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000032"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000032_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000032"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000032_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000032"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000033.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000033"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000033_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000033"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000033_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000033"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000034.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000034"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000034.bin",
+      "kind": "lidar",
+      "frame_id": "000034"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000034_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000034"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000034_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000034"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000034_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000034"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035.bin",
+      "kind": "lidar",
+      "frame_id": "000035"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000035"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000035"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000035"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000035"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000036.bin",
+      "kind": "lidar",
+      "frame_id": "000036"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000036_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000036"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000036_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000036"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000036_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000036"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000037.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000037"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000037.bin",
+      "kind": "lidar",
+      "frame_id": "000037"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000037_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000037"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000038.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000038"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000038.bin",
+      "kind": "lidar",
+      "frame_id": "000038"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000038_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000038"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000038_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000038"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000038_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000038"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000039_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000039"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000039_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000039"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000039_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000039"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000039_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000039"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000040.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000040"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000040.bin",
+      "kind": "lidar",
+      "frame_id": "000040"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000040_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000040"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000040_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000040"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000040_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000040"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000041.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000041"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000041.bin",
+      "kind": "lidar",
+      "frame_id": "000041"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000041_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000041"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000041_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000041"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000041_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000041"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000043.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000043"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000043.bin",
+      "kind": "lidar",
+      "frame_id": "000043"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000043_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000043"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000043_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000043"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000043_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000043"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000044.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000044"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000044.bin",
+      "kind": "lidar",
+      "frame_id": "000044"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000044_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000044"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000044_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000044"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000044_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000044"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000045.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000045"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000045_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000045"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000045_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000045"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000045_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000045"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000045_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000045"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000046.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000046"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000046.bin",
+      "kind": "lidar",
+      "frame_id": "000046"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000046_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000046"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000046_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000046"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000046_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000046"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000047.bin",
+      "kind": "lidar",
+      "frame_id": "000047"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000047_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000047"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000047_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000047"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000047_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000047"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000047_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000047"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000048.bin",
+      "kind": "lidar",
+      "frame_id": "000048"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000048_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000048"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000048_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000048"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000049.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000049"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000049.bin",
+      "kind": "lidar",
+      "frame_id": "000049"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000049_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000049"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000049_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000049"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000049_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000049"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000050.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000050"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000050.bin",
+      "kind": "lidar",
+      "frame_id": "000050"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000050_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000050"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000050_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000050"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000050_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000050"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000054_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000054"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000055.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000055"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000055.bin",
+      "kind": "lidar",
+      "frame_id": "000055"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000055_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000055"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000055_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000055"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000055_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000055"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000056.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000056"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000056_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000056"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000056_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000056"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000056_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000056"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000058.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000058"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000058.bin",
+      "kind": "lidar",
+      "frame_id": "000058"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000058_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000058"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000058_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000058"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000058_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000058"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000059.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000059"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000059.bin",
+      "kind": "lidar",
+      "frame_id": "000059"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000059_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000059"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000059_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000059"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000059_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000059"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000061.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000061"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000061_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000061"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000061_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000061"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000061_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000061"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000062.bin",
+      "kind": "lidar",
+      "frame_id": "000062"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000062_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000062"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000062_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000062"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000062_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000062"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000063_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000063"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000063_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000063"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000063_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000063"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000063_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000063"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000064.bin",
+      "kind": "lidar",
+      "frame_id": "000064"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000064_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000064"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000064_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000064"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000064_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000064"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000064_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000064"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000065.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000065"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000065.bin",
+      "kind": "lidar",
+      "frame_id": "000065"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000065_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000065"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000065_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000065"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000065_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000065"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000066.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000066"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000066.bin",
+      "kind": "lidar",
+      "frame_id": "000066"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000066_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000066"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000066_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000066"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000067.bin",
+      "kind": "lidar",
+      "frame_id": "000067"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000067_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000067"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000067_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000067"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000067_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000067"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000067_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000067"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000068.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000068"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000068.bin",
+      "kind": "lidar",
+      "frame_id": "000068"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000068_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000068"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000068_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000068"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000069.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000069"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000069_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000069"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000069_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000069"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000069_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000069"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000069_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000069"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000070.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000070"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000070_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000070"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000070_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000070"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000070_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000070"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000070_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000070"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000071.bin",
+      "kind": "lidar",
+      "frame_id": "000071"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000071_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000071"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000071_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000071"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000071_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000071"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000071_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000071"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000073.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000073"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000073.bin",
+      "kind": "lidar",
+      "frame_id": "000073"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000073_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000073"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000073_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000073"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000074.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000074"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000074_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000074"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000074_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000074"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000074_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000074"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000074_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000074"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000075.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000075"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000075.bin",
+      "kind": "lidar",
+      "frame_id": "000075"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000075_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000075"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000075_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000075"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000076.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000076"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000076.bin",
+      "kind": "lidar",
+      "frame_id": "000076"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000076_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000076"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000076_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000076"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000076_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000076"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000077.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000077"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000077.bin",
+      "kind": "lidar",
+      "frame_id": "000077"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000077_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000077"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000078.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000078"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000078.bin",
+      "kind": "lidar",
+      "frame_id": "000078"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000078_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000078"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000078_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000078"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000078_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000078"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000079_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000079"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000079_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000079"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000079_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000079"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000081.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000081"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000081_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000081"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000081_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000081"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000081_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000081"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000082.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000082"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000082.bin",
+      "kind": "lidar",
+      "frame_id": "000082"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000082_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000082"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000082_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000082"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000082_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000082"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000083_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000083"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000083_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000083"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000083_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000083"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000084.bin",
+      "kind": "lidar",
+      "frame_id": "000084"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000084_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000084"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000084_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000084"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000085_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000085"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000085_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000085"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000085_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000085"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000086.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000086"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000086_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000086"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000086_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000086"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000087.bin",
+      "kind": "lidar",
+      "frame_id": "000087"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000087_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000087"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000087_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000087"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000087_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000087"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000087_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000087"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000088.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000088"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000088.bin",
+      "kind": "lidar",
+      "frame_id": "000088"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000088_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000088"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000088_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000088"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000088_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000088"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000089.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000089"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000089_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000089"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000089_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000089"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000089_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000089"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000089_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000089"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000090.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000090"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000090.bin",
+      "kind": "lidar",
+      "frame_id": "000090"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000090_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000090"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000090_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000090"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000090_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000090"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000091.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000091"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000091.bin",
+      "kind": "lidar",
+      "frame_id": "000091"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000091_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000091"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000091_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000091"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000092.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000092"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000092.bin",
+      "kind": "lidar",
+      "frame_id": "000092"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000092_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000092"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000092_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000092"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000092_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000092"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000093_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000093"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000093_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000093"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000093_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000093"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000093_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000093"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000094.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000094"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000094_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000094"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000094_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000094"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000094_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000094"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000094_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000094"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000095.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000095"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000095.bin",
+      "kind": "lidar",
+      "frame_id": "000095"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000095_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000095"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000095_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000095"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000096.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000096"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000096_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000096"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000096_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000096"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000096_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000096"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000097.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000097"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000097.bin",
+      "kind": "lidar",
+      "frame_id": "000097"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000097_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000097"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000097_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000097"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000097_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000097"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000098.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000098"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000098.bin",
+      "kind": "lidar",
+      "frame_id": "000098"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000098_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000098"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000098_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000098"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000098_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000098"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000099_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000099"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000099_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000099"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000099_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000099"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000101.bin",
+      "kind": "lidar",
+      "frame_id": "000101"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000101_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000101"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000101_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000101"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000101_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000101"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000102.bin",
+      "kind": "lidar",
+      "frame_id": "000102"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000102_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000102"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000102_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000102"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000102_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000102"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000103.bin",
+      "kind": "lidar",
+      "frame_id": "000103"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000103_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000103"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000103_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000103"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000103_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000103"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000104.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000104"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000104.bin",
+      "kind": "lidar",
+      "frame_id": "000104"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000104_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000104"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000104_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000104"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000104_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000104"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000105.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000105"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000105_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000105"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000105_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000105"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000106.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000106"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000106_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000106"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000106_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000106"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000106_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000106"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000106_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000106"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000107.bin",
+      "kind": "lidar",
+      "frame_id": "000107"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000107_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000107"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000107_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000107"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000107_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000107"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000107_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000107"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000109.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000109"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000109_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000109"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000109_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000109"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000109_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000109"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000110.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000110"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000110.bin",
+      "kind": "lidar",
+      "frame_id": "000110"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000110_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000110"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000110_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000110"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000114.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000114"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000114.bin",
+      "kind": "lidar",
+      "frame_id": "000114"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000114_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000114"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000114_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000114"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000114_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000114"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000115.bin",
+      "kind": "lidar",
+      "frame_id": "000115"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000115_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000115"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000115_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000115"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000115_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000115"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000115_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000115"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000116.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000116"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000116.bin",
+      "kind": "lidar",
+      "frame_id": "000116"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000116_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000116"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000116_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000116"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000116_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000116"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000117.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000117"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000117_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000117"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000117_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000117"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000117_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000117"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000118.bin",
+      "kind": "lidar",
+      "frame_id": "000118"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000118_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000118"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000118_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000118"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000118_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000118"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000119.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000119"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000119_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000119"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000119_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000119"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000119_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000119"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000120.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000120"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000120.bin",
+      "kind": "lidar",
+      "frame_id": "000120"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000120_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000120"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000120_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000120"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000121.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000121"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000121_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000121"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000121_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000121"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000121_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000121"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000121_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000121"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000122.bin",
+      "kind": "lidar",
+      "frame_id": "000122"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000122_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000122"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000122_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000122"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000122_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000122"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000122_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000122"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000123.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000123"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000123_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000123"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000123_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000123"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000123_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000123"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000123_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000123"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000124.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000124"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000124_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000124"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000124_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000124"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000124_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000124"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000124_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000124"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000125.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000125"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000125_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000125"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000125_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000125"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000125_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000125"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000125_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000125"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000126.bin",
+      "kind": "lidar",
+      "frame_id": "000126"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000126_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000126"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000126_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000126"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000126_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000126"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000126_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000126"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000127.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000127"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000127_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000127"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000127_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000127"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000127_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000127"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000128.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000128"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000128_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000128"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000128_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000128"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000128_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000128"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000129.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000129"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000129.bin",
+      "kind": "lidar",
+      "frame_id": "000129"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000129_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000129"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000129_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000129"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000129_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000129"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000131_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000131"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000131_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000131"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000131_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000131"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000132.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000132"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000132.bin",
+      "kind": "lidar",
+      "frame_id": "000132"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000132_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000132"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000132_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000132"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000132_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000132"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000133.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000133"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000133.bin",
+      "kind": "lidar",
+      "frame_id": "000133"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000133_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000133"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000133_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000133"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000134.bin",
+      "kind": "lidar",
+      "frame_id": "000134"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000134_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000134"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000134_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000134"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000134_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000134"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000135.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000135"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000135.bin",
+      "kind": "lidar",
+      "frame_id": "000135"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000135_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000135"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000135_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000135"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000136.bin",
+      "kind": "lidar",
+      "frame_id": "000136"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000136_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000136"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000136_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000136"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000136_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000136"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000137.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000137"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000137.bin",
+      "kind": "lidar",
+      "frame_id": "000137"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000137_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000137"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000138.bin",
+      "kind": "lidar",
+      "frame_id": "000138"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000138_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000138"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000138_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000138"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000138_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000138"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000138_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000138"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000139.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000139"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000139.bin",
+      "kind": "lidar",
+      "frame_id": "000139"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000139_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000139"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000139_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000139"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000139_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000139"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000141.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000141"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000141_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000141"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000141_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000141"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000141_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000141"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000142.bin",
+      "kind": "lidar",
+      "frame_id": "000142"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000142_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000142"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000142_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000142"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000143.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000143"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000143.bin",
+      "kind": "lidar",
+      "frame_id": "000143"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000143_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000143"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000143_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000143"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000144.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000144"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000144_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000144"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000144_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000144"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000144_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000144"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000144_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000144"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000146.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000146"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000146.bin",
+      "kind": "lidar",
+      "frame_id": "000146"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000146_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000146"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000146_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000146"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000147.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000147"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000147.bin",
+      "kind": "lidar",
+      "frame_id": "000147"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000147_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000147"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000147_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000147"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000147_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000147"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000148.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000148"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000148_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000148"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000148_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000148"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000148_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000148"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000149_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000149"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000149_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000149"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000150.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000150"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000150_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000150"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000150_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000150"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000150_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000150"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000150_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000150"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000151.bin",
+      "kind": "lidar",
+      "frame_id": "000151"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000151_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000151"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000151_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000151"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000152.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000152"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000152_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000152"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000152_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000152"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000154.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000154"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000154.bin",
+      "kind": "lidar",
+      "frame_id": "000154"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000154_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000154"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000154_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000154"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000154_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000154"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000155.bin",
+      "kind": "lidar",
+      "frame_id": "000155"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000155_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000155"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000155_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000155"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000156.bin",
+      "kind": "lidar",
+      "frame_id": "000156"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000156_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000156"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000156_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000156"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000159.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000159"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000159.bin",
+      "kind": "lidar",
+      "frame_id": "000159"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000159_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000159"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000159_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000159"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000161.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000161"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000161.bin",
+      "kind": "lidar",
+      "frame_id": "000161"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000161_cam1.jpeg",
+      "kind": "cam1",
+      "frame_id": "000161"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000161_cam2.jpeg",
+      "kind": "cam2",
+      "frame_id": "000161"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000161_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000161"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000163.yaml",
+      "kind": "frame_metadata",
+      "frame_id": "000163"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000163.bin",
+      "kind": "lidar",
+      "frame_id": "000163"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000163_cam3.jpeg",
+      "kind": "cam3",
+      "frame_id": "000163"
+    },
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000163_cam4.jpeg",
+      "kind": "cam4",
+      "frame_id": "000163"
+    }
+  ],
+  "zero_byte_files": [
+    {
+      "relative_path": "train/2023-04-04-14-07-53_24_0/1/000035.yaml",
+      "kind": "frame_metadata",
+      "size_bytes": 0
+    },
+    {
+      "relative_path": "test/2023-04-03-18-28-32_22_0/-1/000031_cam1.jpeg",
+      "kind": "cam1",
+      "size_bytes": 0
+    }
+  ],
+  "integrity_exceptions": [
+    {
+      "selector": {
+        "split": "train",
+        "scene_id": "2023-04-04-14-07-53_24_0",
+        "agent_id": "1"
+      },
+      "classification": "recoverable acquisition defect",
+      "action": "quarantine agent sequence from every training and evaluation modality until reacquired and re-audited",
+      "reason": "YAML, LiDAR, and all four camera streams are independently incomplete across the observed 139-frame union."
+    },
+    {
+      "selector": {
+        "split": "test",
+        "scene_id": "2023-04-03-18-28-32_22_0",
+        "agent_id": "-1",
+        "frame_id": "000031"
+      },
+      "classification": "recoverable acquisition defect",
+      "action": "exclude camera/multimodal use; lidar-only use is permitted only if all non-camera integrity checks pass",
+      "reason": "Official maintained loader treats cam1 and cam2 as mandatory; cam1 is zero bytes."
+    },
+    {
+      "selector": {
+        "split": "train",
+        "scene_id": "2023-04-04-15-58-18_30_0",
+        "agent_id": "1",
+        "frame_id": "000112",
+        "asset_kind": "lidar"
+      },
+      "classification": "recoverable acquisition defect",
+      "observed_relative_path": "train/2023-04-04-15-58-18_30_0/1/000112.bin",
+      "observed_size_bytes": 3569841,
+      "observed_sha256": "c5a6af50d757e796c8d35dc604255b5c8c6544109cd403ecb5c80e33632da861",
+      "native_layout": "little-endian float32 N x 4; byte size must be divisible by 16",
+      "action": "exclude each logical protocol record whose official agent set requires agent 1; never truncate, pad, reinterpret, or repair",
+      "reason": "The verified byte size has remainder 1 modulo 16 and cannot encode the native float32 N x 4 layout."
+    }
+  ],
+  "explicit_camera_key_aliases": [
+    {
+      "selector": {
+        "split": "train",
+        "scene_id": "2023-04-04-15-58-18_30_0",
+        "agent_id": "2",
+        "frame_ids": [
+          "000142",
+          "000143"
+        ]
+      },
+      "raw_to_logical": {
+        "cam1_left": "cam1",
+        "cam2_left": "cam2",
+        "cam3_left": "cam3",
+        "cam4_left": "cam4"
+      },
+      "source_yaml_sha256": {
+        "000142": "b76a82c541a4452f7b002032eb7214a85d6e639bd3fc753a618a5804f2e4af72",
+        "000143": "b76a82c541a4452f7b002032eb7214a85d6e639bd3fc753a618a5804f2e4af72"
+      },
+      "correspondence_evidence": {
+        "payload_filenames": "both frames contain nonempty ordinary 00014N_cam1.jpeg through 00014N_cam4.jpeg payloads",
+        "calibration_schema": "each raw key contains finite cords[6], extrinsic[4,4], and intrinsic[3,3] numeric values",
+        "neighboring_frames": "frames 000141 and 000144 expose the same four logical camera slots as cam1 through cam4; numerical mounts remain observation-specific",
+        "identity": "the exact dataset/split/scenario/agent/frame path is the authoritative record identity"
+      },
+      "policy": "apply only these eight explicit raw-key mappings; retain raw keys and provenance; do not mutate YAML or strip suffixes globally; every other _left key fails closed"
+    }
+  ],
+  "mode_eligibility": {
+    "required_receiver_role": {
+      "vc": "vehicle",
+      "ic": "infrastructure",
+      "v2v": "vehicle",
+      "i2i": "infrastructure"
+    },
+    "known_mode_ineligible_sequence": {
+      "mode": "ic",
+      "split": "train",
+      "scene_id": "2023-04-03-18-08-32_2_0",
+      "frame_count": 65,
+      "classification": "mode-ineligible, not corrupted and not quarantined",
+      "reason": "The sequence has no infrastructure agent and therefore cannot supply the official IC receiver role."
+    },
+    "physical_topology_policy": "CooperativeScene.cooperation_mode describes the selected physical agents; one remaining vehicle is solo_v and one remaining infrastructure agent is solo_i even when EvaluationProtocol.protocol_name retains an official named cooperative mode."
+  },
+  "official_semantics": {
+    "lidar_binary": {
+      "dtype": "little-endian/native float32",
+      "record_shape": [
+        "N",
+        4
+      ],
+      "fields": [
+        "x",
+        "y",
+        "z",
+        "unused_non_intensity_channel"
+      ],
+      "nan_policy": "remove rows with NaN in x, y, or z",
+      "evidence": "ucla-mobility/V2X-Real pcd_utils.py and ucla-mobility/QuantV2X maintained loader"
+    },
+    "camera_loader": {
+      "mandatory": [
+        "cam1",
+        "cam2"
+      ],
+      "optional_if_present": [
+        "cam3",
+        "cam4"
+      ],
+      "conclusion": "The affected random loss of YAML, LiDAR, cam1, and cam2 is not legitimate optional-camera behavior."
+    },
+    "receiver_selection": {
+      "vc": "vehicles then infrastructure; first vehicle is receiver at evaluation",
+      "ic": "infrastructure then vehicles; first infrastructure is receiver at evaluation",
+      "v2v": "vehicles only; first vehicle is receiver at evaluation",
+      "i2i": "infrastructure only; first infrastructure is receiver at evaluation",
+      "provenance": "evaluation_protocol_derived_not_raw_folder_order",
+      "training_note": "QuantV2X may shuffle agents during training; this must not be reinterpreted as raw receiver identity."
+    },
+    "single_agent_named_protocols": {
+      "pinned_quantv2x_behavior": "after mode filtering, reinitialize skips only an empty cav_list and explicitly permits len(cav_list) >= 1",
+      "v2v_conclusion": "one-vehicle frames remain official named V2V protocol records but have canonical physical topology solo_v",
+      "separation_required": "official EvaluationProtocol.protocol_name and canonical CooperativeScene.cooperation_mode record different facts"
+    }
+  },
+  "source_evidence": [
+    {
+      "repository": "ucla-mobility/V2X-Real",
+      "commit": "2b8acd5c15b22fdb47326e30b8805e172d9b1259"
+    },
+    {
+      "repository": "ucla-mobility/QuantV2X",
+      "commit": "de0d482ac23d8dadf4ce5bc37ab47fa37f4f5aa3"
+    }
+  ]
+}

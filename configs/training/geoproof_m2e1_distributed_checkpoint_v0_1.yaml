@@ -1,0 +1,48 @@
+{
+  "config_version": "0.1.0",
+  "policy_id": "geoproof-m2e1-w24-exact-resume-v1",
+  "scope": "bounded_m2e1_checkpoint_equivalence_only",
+  "frozen_identity": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.1",
+    "world_ledger_snapshot": "0.1.1",
+    "task_head_interface": "0.1.0",
+    "objective_registry_interface": "0.1.0",
+    "training_checkpoint": "0.1.0"
+  },
+  "control": {
+    "world_size": 24,
+    "local_batch_size": 1,
+    "total_optimizer_steps": 8,
+    "checkpoint_at_completed_global_step": 4,
+    "schedule": [
+      "opv2v_multimodal_train",
+      "v2x_real_vc_train",
+      "tfd_cooperative_train",
+      "spd_multimodal_train",
+      "v2x_real_ic_train",
+      "v2x_real_vc_train",
+      "tfd_cooperative_train",
+      "opv2v_multimodal_train"
+    ]
+  },
+  "resume": {
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "different_world_size_resume_allowed": false,
+    "fresh_process_required": true,
+    "restore_model_optimizer_rng_sampler_ownership_and_world_ledger": true,
+    "immutable_rank_artifacts_before_manifest": true,
+    "manifest_published_last": true,
+    "collective_independent_reopen_required": true,
+    "exact_control_equivalence_required": true
+  },
+  "nonclaims": {
+    "pretraining_campaign_started": false,
+    "m2f_a_started": false,
+    "accepted_m2e_modified": false
+  }
+}

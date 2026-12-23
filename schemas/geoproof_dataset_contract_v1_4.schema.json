@@ -1,0 +1,3836 @@
+{
+  "$defs": {
+    "AgentAvailability": {
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "intentional_absent_modalities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SensorModality"
+          },
+          "title": "Intentional Absent Modalities",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "available",
+        "reason"
+      ],
+      "title": "AgentAvailability",
+      "type": "object"
+    },
+    "AgentFrame": {
+      "properties": {
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "agent_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Agent Timestamp"
+        },
+        "availability": {
+          "$ref": "#/$defs/AgentAvailability"
+        },
+        "is_receiver": {
+          "title": "Is Receiver",
+          "type": "boolean"
+        },
+        "local_objects": {
+          "items": {
+            "$ref": "#/$defs/LocalObjectAnnotation"
+          },
+          "title": "Local Objects",
+          "type": "array"
+        },
+        "pose_covariance": {
+          "anyOf": [
+            {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pose Covariance"
+        },
+        "pose_covariance_known": {
+          "title": "Pose Covariance Known",
+          "type": "boolean"
+        },
+        "pose_frame_id": {
+          "title": "Pose Frame Id",
+          "type": "string"
+        },
+        "pose_world": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pose World"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "role": {
+          "$ref": "#/$defs/AgentRole"
+        },
+        "sensors": {
+          "items": {
+            "$ref": "#/$defs/SensorObservation"
+          },
+          "title": "Sensors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent_id",
+        "role",
+        "is_receiver",
+        "agent_timestamp",
+        "pose_frame_id",
+        "pose_world",
+        "pose_covariance",
+        "pose_covariance_known",
+        "sensors",
+        "local_objects",
+        "availability",
+        "provenance"
+      ],
+      "title": "AgentFrame",
+      "type": "object"
+    },
+    "AgentRole": {
+      "enum": [
+        "vehicle",
+        "infrastructure"
+      ],
+      "title": "AgentRole",
+      "type": "string"
+    },
+    "AnnotationCount": {
+      "properties": {
+        "coordinate_frame_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinate Frame Id"
+        },
+        "deduplication_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deduplication Key"
+        },
+        "ground_truth_state": {
+          "$ref": "#/$defs/GroundTruthState"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        },
+        "temporal_basis": {
+          "title": "Temporal Basis",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/AnnotationUnit"
+        },
+        "value": {
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "task",
+        "scope",
+        "coordinate_frame_id",
+        "temporal_basis",
+        "supervision_origin",
+        "ground_truth_state",
+        "deduplication_key"
+      ],
+      "title": "AnnotationCount",
+      "type": "object"
+    },
+    "AnnotationPolicy": {
+      "properties": {
+        "annotation_coordinate_frame": {
+          "title": "Annotation Coordinate Frame",
+          "type": "string"
+        },
+        "camera_visible_zero_lidar_allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Camera Visible Zero Lidar Allowed"
+        },
+        "class_mapping_version": {
+          "title": "Class Mapping Version",
+          "type": "string"
+        },
+        "exhaustive_classes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exhaustive Classes",
+          "type": "array"
+        },
+        "full_orientation_annotated": {
+          "title": "Full Orientation Annotated",
+          "type": "boolean"
+        },
+        "min_lidar_points_requirement": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Lidar Points Requirement"
+        },
+        "min_visibility_requirement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Visibility Requirement"
+        },
+        "occlusion_annotated": {
+          "title": "Occlusion Annotated",
+          "type": "boolean"
+        },
+        "selection_regime": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selection Regime"
+        },
+        "truncation_annotated": {
+          "title": "Truncation Annotated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "exhaustive_classes",
+        "class_mapping_version",
+        "min_visibility_requirement",
+        "min_lidar_points_requirement",
+        "camera_visible_zero_lidar_allowed",
+        "occlusion_annotated",
+        "truncation_annotated",
+        "full_orientation_annotated",
+        "annotation_coordinate_frame",
+        "selection_regime"
+      ],
+      "title": "AnnotationPolicy",
+      "type": "object"
+    },
+    "AnnotationScope": {
+      "properties": {
+        "classes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ClassScope"
+          },
+          "title": "Classes",
+          "type": "object"
+        },
+        "ontology_version": {
+          "title": "Ontology Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "classes",
+        "ontology_version"
+      ],
+      "title": "AnnotationScope",
+      "type": "object"
+    },
+    "AnnotationUnit": {
+      "enum": [
+        "annotation_rows",
+        "boxes",
+        "unique_object_ids",
+        "unique_track_ids",
+        "trajectories",
+        "trajectory_states",
+        "scene_manifests"
+      ],
+      "title": "AnnotationUnit",
+      "type": "string"
+    },
+    "Box3D": {
+      "properties": {
+        "center_xyz": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Center Xyz",
+          "type": "array"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "orientation": {
+          "$ref": "#/$defs/Orientation3D"
+        },
+        "size_lwh": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Size Lwh",
+          "type": "array"
+        }
+      },
+      "required": [
+        "center_xyz",
+        "size_lwh",
+        "orientation",
+        "frame_id"
+      ],
+      "title": "Box3D",
+      "type": "object"
+    },
+    "CalibrationDescriptor": {
+      "properties": {
+        "calibration_id": {
+          "title": "Calibration Id",
+          "type": "string"
+        },
+        "calibration_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibration Method"
+        },
+        "calibration_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibration Timestamp"
+        },
+        "covariance_6x6": {
+          "anyOf": [
+            {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Covariance 6X6"
+        },
+        "covariance_known": {
+          "title": "Covariance Known",
+          "type": "boolean"
+        },
+        "is_static": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Is Static"
+        },
+        "nominal_accuracy": {
+          "anyOf": [
+            {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nominal Accuracy"
+        },
+        "source_frame": {
+          "title": "Source Frame",
+          "type": "string"
+        },
+        "source_reference": {
+          "$ref": "#/$defs/ProvenanceRef"
+        },
+        "target_frame": {
+          "title": "Target Frame",
+          "type": "string"
+        },
+        "transform_4x4": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Transform 4X4",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calibration_id",
+        "source_frame",
+        "target_frame",
+        "transform_4x4",
+        "calibration_method",
+        "calibration_timestamp",
+        "is_static",
+        "nominal_accuracy",
+        "covariance_6x6",
+        "covariance_known",
+        "source_reference"
+      ],
+      "title": "CalibrationDescriptor",
+      "type": "object"
+    },
+    "CapabilityMask": {
+      "properties": {
+        "can_derive_cross_agent_correspondence": {
+          "default": false,
+          "title": "Can Derive Cross Agent Correspondence",
+          "type": "boolean"
+        },
+        "can_derive_geometric_claims": {
+          "default": false,
+          "title": "Can Derive Geometric Claims",
+          "type": "boolean"
+        },
+        "can_derive_visibility": {
+          "default": false,
+          "title": "Can Derive Visibility",
+          "type": "boolean"
+        },
+        "has_3d_boxes": {
+          "default": false,
+          "title": "Has 3D Boxes",
+          "type": "boolean"
+        },
+        "has_agent_pose": {
+          "default": false,
+          "title": "Has Agent Pose",
+          "type": "boolean"
+        },
+        "has_camera": {
+          "default": false,
+          "title": "Has Camera",
+          "type": "boolean"
+        },
+        "has_camera_intrinsics": {
+          "default": false,
+          "title": "Has Camera Intrinsics",
+          "type": "boolean"
+        },
+        "has_future_trajectories": {
+          "default": false,
+          "title": "Has Future Trajectories",
+          "type": "boolean"
+        },
+        "has_language": {
+          "default": false,
+          "title": "Has Language",
+          "type": "boolean"
+        },
+        "has_lidar": {
+          "default": false,
+          "title": "Has Lidar",
+          "type": "boolean"
+        },
+        "has_local_boxes": {
+          "default": false,
+          "title": "Has Local Boxes",
+          "type": "boolean"
+        },
+        "has_persistent_dataset_object_ids": {
+          "default": false,
+          "title": "Has Persistent Dataset Object Ids",
+          "type": "boolean"
+        },
+        "has_precise_timestamps": {
+          "default": false,
+          "title": "Has Precise Timestamps",
+          "type": "boolean"
+        },
+        "has_sensor_extrinsics": {
+          "default": false,
+          "title": "Has Sensor Extrinsics",
+          "type": "boolean"
+        },
+        "has_track_ids": {
+          "default": false,
+          "title": "Has Track Ids",
+          "type": "boolean"
+        },
+        "has_traffic_signals": {
+          "default": false,
+          "title": "Has Traffic Signals",
+          "type": "boolean"
+        },
+        "has_vector_map": {
+          "default": false,
+          "title": "Has Vector Map",
+          "type": "boolean"
+        },
+        "has_velocity": {
+          "default": false,
+          "title": "Has Velocity",
+          "type": "boolean"
+        },
+        "has_world_boxes": {
+          "default": false,
+          "title": "Has World Boxes",
+          "type": "boolean"
+        },
+        "supports_i2i": {
+          "default": false,
+          "title": "Supports I2I",
+          "type": "boolean"
+        },
+        "supports_mixed_agents": {
+          "default": false,
+          "title": "Supports Mixed Agents",
+          "type": "boolean"
+        },
+        "supports_v2i": {
+          "default": false,
+          "title": "Supports V2I",
+          "type": "boolean"
+        },
+        "supports_v2v": {
+          "default": false,
+          "title": "Supports V2V",
+          "type": "boolean"
+        }
+      },
+      "title": "CapabilityMask",
+      "type": "object"
+    },
+    "ClassScope": {
+      "properties": {
+        "canonical_class": {
+          "title": "Canonical Class",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        },
+        "range_m": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Range M"
+        },
+        "status": {
+          "$ref": "#/$defs/ClassScopeStatus"
+        }
+      },
+      "required": [
+        "canonical_class",
+        "status",
+        "range_m",
+        "notes"
+      ],
+      "title": "ClassScope",
+      "type": "object"
+    },
+    "ClassScopeStatus": {
+      "enum": [
+        "exhaustive",
+        "partial",
+        "out_of_scope",
+        "unknown"
+      ],
+      "title": "ClassScopeStatus",
+      "type": "string"
+    },
+    "CooperationMode": {
+      "enum": [
+        "solo_v",
+        "solo_i",
+        "v2v",
+        "i2v",
+        "v2i",
+        "i2i",
+        "vc",
+        "ic",
+        "mixed"
+      ],
+      "title": "CooperationMode",
+      "type": "string"
+    },
+    "DatasetVariantProvenance": {
+      "properties": {
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "dataset_root_identity": {
+          "title": "Dataset Root Identity",
+          "type": "string"
+        },
+        "dataset_variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dataset Variant"
+        },
+        "dataset_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dataset Version"
+        },
+        "payload_root_overrides": {
+          "items": {
+            "$ref": "#/$defs/PayloadRootOverride"
+          },
+          "title": "Payload Root Overrides",
+          "type": "array"
+        },
+        "raw_layout_variant": {
+          "$ref": "#/$defs/RawLayoutVariant"
+        },
+        "raw_sample_id": {
+          "title": "Raw Sample Id",
+          "type": "string"
+        },
+        "raw_split": {
+          "title": "Raw Split",
+          "type": "string"
+        },
+        "release_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Release Version"
+        },
+        "sequence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sequence Id"
+        },
+        "source_family": {
+          "title": "Source Family",
+          "type": "string"
+        },
+        "split_assignment_provenance": {
+          "$ref": "#/$defs/SplitAssignmentProvenance"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "source_family",
+        "dataset_version",
+        "release_version",
+        "dataset_variant",
+        "sequence_id",
+        "raw_split",
+        "raw_sample_id",
+        "raw_layout_variant",
+        "payload_root_overrides",
+        "split_assignment_provenance",
+        "dataset_root_identity"
+      ],
+      "title": "DatasetVariantProvenance",
+      "type": "object"
+    },
+    "DerivedObservation": {
+      "properties": {
+        "coordinate_frame_id": {
+          "title": "Coordinate Frame Id",
+          "type": "string"
+        },
+        "data_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Data Ref"
+        },
+        "derivation_name": {
+          "title": "Derivation Name",
+          "type": "string"
+        },
+        "derivation_parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Derivation Parameters",
+          "type": "object"
+        },
+        "derivation_version": {
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "is_physical_agent": {
+          "const": false,
+          "default": false,
+          "title": "Is Physical Agent",
+          "type": "boolean"
+        },
+        "modality": {
+          "title": "Modality",
+          "type": "string"
+        },
+        "observation_id": {
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "parent_observation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Parent Observation Ids",
+          "type": "array"
+        },
+        "payload_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Payload Digest"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRef"
+        },
+        "reference_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Timestamp"
+        },
+        "transform_chain_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transform Chain Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "observation_id",
+        "modality",
+        "data_ref",
+        "coordinate_frame_id",
+        "reference_timestamp",
+        "parent_observation_ids",
+        "derivation_name",
+        "derivation_version",
+        "derivation_parameters",
+        "transform_chain_ids",
+        "provenance",
+        "payload_digest"
+      ],
+      "title": "DerivedObservation",
+      "type": "object"
+    },
+    "EvaluationProtocol": {
+      "properties": {
+        "evaluation_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluation Frame"
+        },
+        "evaluation_roi": {
+          "anyOf": [
+            {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluation Roi"
+        },
+        "evaluator_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluator Reference"
+        },
+        "hidden_test_gt": {
+          "title": "Hidden Test Gt",
+          "type": "boolean"
+        },
+        "model_roi": {
+          "anyOf": [
+            {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Roi"
+        },
+        "official_metric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Official Metric"
+        },
+        "output_format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Format"
+        },
+        "protocol_name": {
+          "title": "Protocol Name",
+          "type": "string"
+        },
+        "requires_external_submission": {
+          "title": "Requires External Submission",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "protocol_name",
+        "evaluation_frame",
+        "evaluation_roi",
+        "model_roi",
+        "official_metric",
+        "output_format",
+        "hidden_test_gt",
+        "requires_external_submission",
+        "evaluator_reference"
+      ],
+      "title": "EvaluationProtocol",
+      "type": "object"
+    },
+    "GroundTruthAvailability": {
+      "properties": {
+        "evaluation_route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluation Route"
+        },
+        "modalities": {
+          "items": {
+            "$ref": "#/$defs/SensorModality"
+          },
+          "title": "Modalities",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnnotationScope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_reference": {
+          "$ref": "#/$defs/ProvenanceRef"
+        },
+        "state": {
+          "$ref": "#/$defs/GroundTruthState"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "task",
+        "scope",
+        "modalities",
+        "source_reference",
+        "evaluation_route"
+      ],
+      "title": "GroundTruthAvailability",
+      "type": "object"
+    },
+    "GroundTruthState": {
+      "enum": [
+        "available",
+        "partial",
+        "hidden",
+        "unreleased",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "GroundTruthState",
+      "type": "string"
+    },
+    "IntegrityClassification": {
+      "enum": [
+        "resolved",
+        "expected release behavior",
+        "recoverable acquisition defect",
+        "quarantined",
+        "safe to mask during training",
+        "blocks training",
+        "blocks evaluation",
+        "still unresolved"
+      ],
+      "title": "IntegrityClassification",
+      "type": "string"
+    },
+    "IntegrityException": {
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "allowed_uses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Uses",
+          "type": "array"
+        },
+        "blocked_uses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocked Uses",
+          "type": "array"
+        },
+        "classification": {
+          "$ref": "#/$defs/IntegrityClassification"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "exception_id": {
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "selector": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Selector",
+          "type": "object"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes"
+        }
+      },
+      "required": [
+        "exception_id",
+        "selector",
+        "classification",
+        "evidence",
+        "rationale",
+        "allowed_uses",
+        "blocked_uses",
+        "action",
+        "review_status",
+        "supersedes"
+      ],
+      "title": "IntegrityException",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "LocalObjectAnnotation": {
+      "properties": {
+        "annotation_uid": {
+          "title": "Annotation Uid",
+          "type": "string"
+        },
+        "box3d": {
+          "$ref": "#/$defs/Box3D"
+        },
+        "canonical_class": {
+          "title": "Canonical Class",
+          "type": "string"
+        },
+        "object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Object Id"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "raw_class": {
+          "title": "Raw Class",
+          "type": "string"
+        },
+        "source_agent_id": {
+          "title": "Source Agent Id",
+          "type": "string"
+        },
+        "source_annotation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Annotation Id"
+        },
+        "source_sensor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Sensor Id"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Track Id"
+        }
+      },
+      "required": [
+        "annotation_uid",
+        "source_agent_id",
+        "object_id",
+        "track_id",
+        "raw_class",
+        "canonical_class",
+        "box3d",
+        "timestamp",
+        "source_sensor_id",
+        "source_annotation_id",
+        "supervision_origin",
+        "provenance"
+      ],
+      "title": "LocalObjectAnnotation",
+      "type": "object"
+    },
+    "ManifestRecordGranularity": {
+      "enum": [
+        "dataset",
+        "split",
+        "scene",
+        "sequence",
+        "cooperative_pair_record",
+        "logical_frame",
+        "agent_frame",
+        "sensor_observation",
+        "trajectory_scene_manifest"
+      ],
+      "title": "ManifestRecordGranularity",
+      "type": "string"
+    },
+    "MapContext": {
+      "properties": {
+        "coordinate_frame_id": {
+          "title": "Coordinate Frame Id",
+          "type": "string"
+        },
+        "crosswalks": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Crosswalks",
+          "type": "array"
+        },
+        "intersections": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Intersections",
+          "type": "array"
+        },
+        "lane_boundaries": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Lane Boundaries",
+          "type": "array"
+        },
+        "lanes": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Lanes",
+          "type": "array"
+        },
+        "map_id": {
+          "title": "Map Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "stop_lines": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Stop Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "map_id",
+        "coordinate_frame_id",
+        "lanes",
+        "lane_boundaries",
+        "crosswalks",
+        "stop_lines",
+        "intersections",
+        "provenance"
+      ],
+      "title": "MapContext",
+      "type": "object"
+    },
+    "MapFeature": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "feature_id": {
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_kind": {
+          "title": "Feature Kind",
+          "type": "string"
+        },
+        "geometry_xyz": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Geometry Xyz",
+          "type": "array"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        }
+      },
+      "required": [
+        "feature_id",
+        "feature_kind",
+        "geometry_xyz",
+        "attributes",
+        "supervision_origin",
+        "provenance"
+      ],
+      "title": "MapFeature",
+      "type": "object"
+    },
+    "MetadataEncodingDescriptor": {
+      "properties": {
+        "decoded": {
+          "title": "Decoded",
+          "type": "boolean"
+        },
+        "decoder_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decoder Id"
+        },
+        "decoder_policy_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decoder Policy Digest"
+        },
+        "decoder_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decoder Version"
+        },
+        "encoding_id": {
+          "title": "Encoding Id",
+          "type": "string"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "observed_tags_or_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Tags Or Types",
+          "type": "array"
+        },
+        "source_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Digest"
+        },
+        "unknown_tag_behavior": {
+          "const": "fail",
+          "title": "Unknown Tag Behavior",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "encoding_id",
+        "observed_tags_or_types",
+        "decoder_id",
+        "decoder_version",
+        "decoder_policy_digest",
+        "unknown_tag_behavior",
+        "source_digest",
+        "decoded"
+      ],
+      "title": "MetadataEncodingDescriptor",
+      "type": "object"
+    },
+    "MissingAssetState": {
+      "enum": [
+        "absent",
+        "zero_byte",
+        "corrupt",
+        "unreadable"
+      ],
+      "title": "MissingAssetState",
+      "type": "string"
+    },
+    "MissingRawAsset": {
+      "properties": {
+        "asset_kind": {
+          "title": "Asset Kind",
+          "type": "string"
+        },
+        "detection_method": {
+          "title": "Detection Method",
+          "type": "string"
+        },
+        "expectation_provenance": {
+          "$ref": "#/$defs/ProvenanceRef"
+        },
+        "expected_ref": {
+          "title": "Expected Ref",
+          "type": "string"
+        },
+        "integrity_exception_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Integrity Exception Id"
+        },
+        "record_selector": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Record Selector",
+          "type": "object"
+        },
+        "recovery_status": {
+          "title": "Recovery Status",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/MissingAssetState"
+        }
+      },
+      "required": [
+        "expected_ref",
+        "asset_kind",
+        "state",
+        "record_selector",
+        "expectation_provenance",
+        "detection_method",
+        "recovery_status",
+        "integrity_exception_id"
+      ],
+      "title": "MissingRawAsset",
+      "type": "object"
+    },
+    "ObjectTrajectory": {
+      "properties": {
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "entity_kind": {
+          "title": "Entity Kind",
+          "type": "string"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "future": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TrajectoryState"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Future"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/TrajectoryState"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "trajectory_id": {
+          "title": "Trajectory Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trajectory_id",
+        "entity_id",
+        "entity_kind",
+        "history",
+        "future",
+        "frame_id",
+        "supervision_origin",
+        "provenance"
+      ],
+      "title": "ObjectTrajectory",
+      "type": "object"
+    },
+    "Orientation3D": {
+      "properties": {
+        "observed_dof_mask": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Observed Dof Mask",
+          "type": "array"
+        },
+        "quaternion_xyzw": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quaternion Xyzw"
+        },
+        "roll_pitch_yaw": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Roll Pitch Yaw"
+        }
+      },
+      "required": [
+        "quaternion_xyzw",
+        "roll_pitch_yaw",
+        "observed_dof_mask"
+      ],
+      "title": "Orientation3D",
+      "type": "object"
+    },
+    "OverlayDigest": {
+      "properties": {
+        "overlay_id": {
+          "title": "Overlay Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Path"
+        }
+      },
+      "required": [
+        "overlay_id",
+        "schema_version",
+        "sha256"
+      ],
+      "title": "OverlayDigest",
+      "type": "object"
+    },
+    "PayloadRootOverride": {
+      "properties": {
+        "applies_to_split": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applies To Split"
+        },
+        "applies_to_variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applies To Variant"
+        },
+        "expected_inventory_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Inventory Digest"
+        },
+        "logical_role": {
+          "title": "Logical Role",
+          "type": "string"
+        },
+        "physical_root": {
+          "title": "Physical Root",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRef"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "logical_role",
+        "physical_root",
+        "applies_to_split",
+        "applies_to_variant",
+        "reason",
+        "priority",
+        "provenance"
+      ],
+      "title": "PayloadRootOverride",
+      "type": "object"
+    },
+    "ProvenanceRef": {
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "ProvenanceRef",
+      "type": "object"
+    },
+    "RawLayoutVariant": {
+      "properties": {
+        "authoritative_root_roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authoritative Root Roles",
+          "type": "array"
+        },
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "detector_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detector Version"
+        },
+        "layout_id": {
+          "title": "Layout Id",
+          "type": "string"
+        },
+        "native_format": {
+          "title": "Native Format",
+          "type": "string"
+        },
+        "release_id": {
+          "title": "Release Id",
+          "type": "string"
+        },
+        "source_reference": {
+          "$ref": "#/$defs/ProvenanceRef"
+        }
+      },
+      "required": [
+        "layout_id",
+        "dataset_id",
+        "release_id",
+        "description",
+        "native_format",
+        "authoritative_root_roles",
+        "detector_version",
+        "source_reference"
+      ],
+      "title": "RawLayoutVariant",
+      "type": "object"
+    },
+    "ReceiverSelectionProvenance": {
+      "properties": {
+        "cooperation_mode": {
+          "$ref": "#/$defs/CooperationMode"
+        },
+        "selector": {
+          "title": "Selector",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/ReceiverSourceKind"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenanceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_under_agent_reordering": {
+          "title": "Stable Under Agent Reordering",
+          "type": "boolean"
+        },
+        "training_receiver_randomized": {
+          "title": "Training Receiver Randomized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_kind",
+        "cooperation_mode",
+        "selector",
+        "source_reference",
+        "stable_under_agent_reordering",
+        "training_receiver_randomized"
+      ],
+      "title": "ReceiverSelectionProvenance",
+      "type": "object"
+    },
+    "ReceiverSourceKind": {
+      "enum": [
+        "native_metadata",
+        "official_evaluation_protocol",
+        "official_manifest",
+        "experimental_policy",
+        "unknown"
+      ],
+      "title": "ReceiverSourceKind",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "proposed",
+        "approved",
+        "superseded"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "SceneProvenance": {
+      "properties": {
+        "adapter_id": {
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "applied_overlays": {
+          "items": {
+            "$ref": "#/$defs/OverlayDigest"
+          },
+          "title": "Applied Overlays",
+          "type": "array"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetVariantProvenance"
+        },
+        "decoder_policy_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decoder Policy Digest"
+        },
+        "raw_record_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Raw Record Ids",
+          "type": "object"
+        },
+        "receiver_selection": {
+          "$ref": "#/$defs/ReceiverSelectionProvenance"
+        }
+      },
+      "required": [
+        "dataset",
+        "receiver_selection",
+        "applied_overlays",
+        "raw_record_ids",
+        "adapter_id",
+        "adapter_version",
+        "decoder_policy_digest"
+      ],
+      "title": "SceneProvenance",
+      "type": "object"
+    },
+    "SensorDescriptor": {
+      "properties": {
+        "calibration_quality": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Quality"
+        },
+        "horizontal_fov_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horizontal Fov Deg"
+        },
+        "image_height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Height"
+        },
+        "image_width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Width"
+        },
+        "lidar_beam_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lidar Beam Count"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manufacturer"
+        },
+        "max_range_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Range M"
+        },
+        "metadata_mask": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "title": "Metadata Mask",
+          "type": "object"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "nominal_rate_hz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nominal Rate Hz"
+        },
+        "point_feature_schema": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Feature Schema"
+        },
+        "sensor_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sensor Height M"
+        },
+        "vertical_fov_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertical Fov Deg"
+        }
+      },
+      "title": "SensorDescriptor",
+      "type": "object"
+    },
+    "SensorModality": {
+      "enum": [
+        "camera",
+        "lidar",
+        "radar",
+        "other"
+      ],
+      "title": "SensorModality",
+      "type": "string"
+    },
+    "SensorObservation": {
+      "properties": {
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "data_ref": {
+          "title": "Data Ref",
+          "type": "string"
+        },
+        "descriptor": {
+          "$ref": "#/$defs/SensorDescriptor"
+        },
+        "extrinsic_sensor_to_agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalibrationDescriptor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "intrinsic": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intrinsic"
+        },
+        "modality": {
+          "$ref": "#/$defs/SensorModality"
+        },
+        "observation_id": {
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "sensor_id": {
+          "title": "Sensor Id",
+          "type": "string"
+        },
+        "synchronization": {
+          "$ref": "#/$defs/SynchronizationDescriptor"
+        },
+        "unsafe_or_opaque_metadata_encoding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetadataEncodingDescriptor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "observation_id",
+        "sensor_id",
+        "agent_id",
+        "modality",
+        "data_ref",
+        "frame_id",
+        "synchronization",
+        "descriptor",
+        "intrinsic",
+        "extrinsic_sensor_to_agent",
+        "unsafe_or_opaque_metadata_encoding",
+        "provenance"
+      ],
+      "title": "SensorObservation",
+      "type": "object"
+    },
+    "SplitAssignmentProvenance": {
+      "properties": {
+        "assigned_split": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assigned Split"
+        },
+        "assignment_key": {
+          "title": "Assignment Key",
+          "type": "string"
+        },
+        "assignment_rule": {
+          "title": "Assignment Rule",
+          "type": "string"
+        },
+        "manifest_record_granularity": {
+          "$ref": "#/$defs/ManifestRecordGranularity"
+        },
+        "manifest_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenanceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manifest Sha256"
+        },
+        "official": {
+          "title": "Official",
+          "type": "boolean"
+        },
+        "official_subset_memberships": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Official Subset Memberships",
+          "type": "array"
+        },
+        "raw_split": {
+          "title": "Raw Split",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/SplitSourceKind"
+        }
+      },
+      "required": [
+        "assigned_split",
+        "raw_split",
+        "source_kind",
+        "manifest_ref",
+        "manifest_sha256",
+        "assignment_key",
+        "manifest_record_granularity",
+        "assignment_rule",
+        "official"
+      ],
+      "title": "SplitAssignmentProvenance",
+      "type": "object"
+    },
+    "SplitSourceKind": {
+      "enum": [
+        "download_directory",
+        "official_manifest",
+        "official_protocol",
+        "documented_experiment"
+      ],
+      "title": "SplitSourceKind",
+      "type": "string"
+    },
+    "SupervisionOrigin": {
+      "enum": [
+        "native",
+        "derived_geometry",
+        "derived_matching",
+        "synthetic_intervention",
+        "pseudo_label"
+      ],
+      "title": "SupervisionOrigin",
+      "type": "string"
+    },
+    "SynchronizationDescriptor": {
+      "properties": {
+        "annotation_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Annotation Timestamp"
+        },
+        "delta_t_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delta T Seconds"
+        },
+        "frame_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Frame Offset"
+        },
+        "hardware_synced": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hardware Synced"
+        },
+        "nominal_rate_hz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nominal Rate Hz"
+        },
+        "pairing_time_error_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pairing Time Error Seconds"
+        },
+        "posthoc_matched": {
+          "title": "Posthoc Matched",
+          "type": "boolean"
+        },
+        "reference_clock": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Clock"
+        },
+        "reference_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Timestamp"
+        },
+        "sensor_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sensor Timestamp"
+        },
+        "sync_quality": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sync Quality"
+        },
+        "temporal_regime": {
+          "$ref": "#/$defs/TemporalRegime"
+        }
+      },
+      "required": [
+        "reference_clock",
+        "temporal_regime",
+        "hardware_synced",
+        "posthoc_matched",
+        "nominal_rate_hz",
+        "sensor_timestamp",
+        "annotation_timestamp",
+        "reference_timestamp",
+        "delta_t_seconds",
+        "pairing_time_error_seconds",
+        "frame_offset",
+        "sync_quality"
+      ],
+      "title": "SynchronizationDescriptor",
+      "type": "object"
+    },
+    "TemporalRegime": {
+      "enum": [
+        "exact_simulation",
+        "clock_synchronized",
+        "nearest_match",
+        "near_synchronous_pair",
+        "asynchronous",
+        "sequential",
+        "unknown"
+      ],
+      "title": "TemporalRegime",
+      "type": "string"
+    },
+    "TrafficSignalState": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_xyz": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Position Xyz"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "signal_id",
+        "state",
+        "position_xyz",
+        "timestamp",
+        "frame_id",
+        "attributes",
+        "supervision_origin",
+        "provenance"
+      ],
+      "title": "TrafficSignalState",
+      "type": "object"
+    },
+    "TrajectoryContext": {
+      "properties": {
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "reference_timestamp": {
+          "title": "Reference Timestamp",
+          "type": "number"
+        },
+        "state_schema": {
+          "items": {
+            "type": "string"
+          },
+          "title": "State Schema",
+          "type": "array"
+        },
+        "trajectories": {
+          "items": {
+            "$ref": "#/$defs/ObjectTrajectory"
+          },
+          "title": "Trajectories",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trajectories",
+        "reference_timestamp",
+        "state_schema",
+        "frame_id",
+        "provenance"
+      ],
+      "title": "TrajectoryContext",
+      "type": "object"
+    },
+    "TrajectoryState": {
+      "properties": {
+        "acceleration": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Acceleration"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Orientation3D"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position_xyz": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position Xyz",
+          "type": "array"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "number"
+        },
+        "velocity": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Velocity"
+        }
+      },
+      "required": [
+        "timestamp",
+        "position_xyz",
+        "orientation",
+        "velocity",
+        "acceleration",
+        "attributes"
+      ],
+      "title": "TrajectoryState",
+      "type": "object"
+    },
+    "TransformEdge": {
+      "properties": {
+        "calibration": {
+          "$ref": "#/$defs/CalibrationDescriptor"
+        },
+        "edge_id": {
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "is_nominal": {
+          "title": "Is Nominal",
+          "type": "boolean"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "edge_id",
+        "calibration",
+        "timestamp",
+        "is_nominal",
+        "supervision_origin"
+      ],
+      "title": "TransformEdge",
+      "type": "object"
+    },
+    "TransformGraphSnapshot": {
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/TransformEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "frames": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Frames",
+          "type": "array"
+        }
+      },
+      "required": [
+        "frames",
+        "edges"
+      ],
+      "title": "TransformGraphSnapshot",
+      "type": "object"
+    },
+    "VisibilityState": {
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "derivation_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Derivation Method"
+        },
+        "in_fov": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Fov"
+        },
+        "lidar_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lidar Supported"
+        },
+        "occluded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occluded"
+        },
+        "point_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Count"
+        },
+        "projected_area_px": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Projected Area Px"
+        },
+        "visible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visible"
+        }
+      },
+      "title": "VisibilityState",
+      "type": "object"
+    },
+    "WorldObject": {
+      "properties": {
+        "acceleration": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Acceleration"
+        },
+        "annotation_quality": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Annotation Quality"
+        },
+        "box3d": {
+          "$ref": "#/$defs/Box3D"
+        },
+        "box_timestamp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Box Timestamp"
+        },
+        "canonical_class": {
+          "title": "Canonical Class",
+          "type": "string"
+        },
+        "canonical_parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Canonical Parent"
+        },
+        "dataset_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dataset Object Id"
+        },
+        "object_uid": {
+          "title": "Object Uid",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceRef"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "raw_class": {
+          "title": "Raw Class",
+          "type": "string"
+        },
+        "source_annotation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Annotation Id"
+        },
+        "state": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "State",
+          "type": "object"
+        },
+        "supervision_origin": {
+          "$ref": "#/$defs/SupervisionOrigin"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Track Id"
+        },
+        "velocity": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Velocity"
+        },
+        "visibility": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VisibilityState"
+          },
+          "title": "Visibility",
+          "type": "object"
+        }
+      },
+      "required": [
+        "object_uid",
+        "dataset_object_id",
+        "track_id",
+        "raw_class",
+        "canonical_class",
+        "canonical_parent",
+        "box3d",
+        "box_timestamp",
+        "velocity",
+        "acceleration",
+        "state",
+        "visibility",
+        "annotation_quality",
+        "source_annotation_id",
+        "supervision_origin",
+        "provenance"
+      ],
+      "title": "WorldObject",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "agents": {
+      "items": {
+        "$ref": "#/$defs/AgentFrame"
+      },
+      "title": "Agents",
+      "type": "array"
+    },
+    "annotation_counts": {
+      "items": {
+        "$ref": "#/$defs/AnnotationCount"
+      },
+      "title": "Annotation Counts",
+      "type": "array"
+    },
+    "annotation_policy": {
+      "$ref": "#/$defs/AnnotationPolicy"
+    },
+    "annotation_scope": {
+      "$ref": "#/$defs/AnnotationScope"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/CapabilityMask"
+    },
+    "cooperation_mode": {
+      "$ref": "#/$defs/CooperationMode"
+    },
+    "derived_observations": {
+      "items": {
+        "$ref": "#/$defs/DerivedObservation"
+      },
+      "title": "Derived Observations",
+      "type": "array"
+    },
+    "evaluation_protocol": {
+      "$ref": "#/$defs/EvaluationProtocol"
+    },
+    "frame_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Frame Index"
+    },
+    "ground_truth_availability": {
+      "items": {
+        "$ref": "#/$defs/GroundTruthAvailability"
+      },
+      "title": "Ground Truth Availability",
+      "type": "array"
+    },
+    "integrity_exceptions": {
+      "items": {
+        "$ref": "#/$defs/IntegrityException"
+      },
+      "title": "Integrity Exceptions",
+      "type": "array"
+    },
+    "map_data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MapContext"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "missing_raw_assets": {
+      "items": {
+        "$ref": "#/$defs/MissingRawAsset"
+      },
+      "title": "Missing Raw Assets",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/SceneProvenance"
+    },
+    "receiver_id": {
+      "title": "Receiver Id",
+      "type": "string"
+    },
+    "receiver_role": {
+      "$ref": "#/$defs/AgentRole"
+    },
+    "reference_timestamp": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reference Timestamp"
+    },
+    "scene_uid": {
+      "title": "Scene Uid",
+      "type": "string"
+    },
+    "sequence_uid": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sequence Uid"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Split"
+    },
+    "traffic_signals": {
+      "items": {
+        "$ref": "#/$defs/TrafficSignalState"
+      },
+      "title": "Traffic Signals",
+      "type": "array"
+    },
+    "trajectories": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TrajectoryContext"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "transform_graph": {
+      "$ref": "#/$defs/TransformGraphSnapshot"
+    },
+    "world_objects": {
+      "items": {
+        "$ref": "#/$defs/WorldObject"
+      },
+      "title": "World Objects",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scene_uid",
+    "split",
+    "sequence_uid",
+    "frame_index",
+    "reference_timestamp",
+    "receiver_id",
+    "receiver_role",
+    "cooperation_mode",
+    "agents",
+    "world_objects",
+    "transform_graph",
+    "derived_observations",
+    "map_data",
+    "traffic_signals",
+    "trajectories",
+    "annotation_scope",
+    "annotation_policy",
+    "annotation_counts",
+    "capabilities",
+    "ground_truth_availability",
+    "missing_raw_assets",
+    "integrity_exceptions",
+    "evaluation_protocol",
+    "provenance"
+  ],
+  "title": "CooperativeScene",
+  "type": "object"
+}

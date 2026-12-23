@@ -1,0 +1,59 @@
+{
+  "config_version": "0.1.0",
+  "policy_id": "geoproof-m2fa-pilot-b-periodic-exact-resume-v1",
+  "scope": "m2fa_pilot_b_multiallocation_recovery_without_cross_pilot_migration",
+  "frozen_identity": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.2",
+    "world_ledger_snapshot": "0.1.2",
+    "task_head_interface": "0.1.0",
+    "objective_registry_interface": "0.1.0",
+    "training_checkpoint": "0.1.0",
+    "distributed_training_manifest_schema": {
+      "version": "0.1.0",
+      "repository_relative_path": "schemas/geoproof_m2fa_pilot_b_training_manifest_v0_1.schema.json"
+    },
+    "distributed_checkpoint_manifest_schema": {
+      "version": "0.2.0",
+      "repository_relative_path": "schemas/geoproof_distributed_checkpoint_manifest_v0_2.schema.json"
+    },
+    "distributed_checkpoint_schema": {
+      "version": "0.1.0",
+      "repository_relative_path": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json"
+    }
+  },
+  "periodic_publication": {
+    "world_size": 24,
+    "local_batch_size": 1,
+    "total_optimizer_steps": 1000,
+    "checkpoint_interval_optimizer_steps": 20,
+    "checkpoint_completed_optimizer_steps": [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740, 760, 780, 800, 820, 840, 860, 880, 900, 920, 940, 960, 980, 1000],
+    "effective_schedule_sha256": "963081d876baef186583905d40d2d70f6af6e8697a4e582b69744da3853daa67",
+    "rank_artifacts_published_before_manifest": true,
+    "manifest_published_last": true,
+    "same_process_collective_reopen_required": true
+  },
+  "resume": {
+    "discovery_policy": "highest_completed_authenticated_manifest_then_highest_attempt_id_v1",
+    "same_git_commit_required": true,
+    "same_frozen_profile_required": true,
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "different_world_size_resume_allowed": false,
+    "cross_commit_resume_allowed": false,
+    "cross_pilot_checkpoint_migration_allowed": false,
+    "fresh_process_supported": true,
+    "restore_model_optimizer_scheduler_rng_sampler_ownership_world_ledger_and_evidence_history": true,
+    "incomplete_rank_artifacts_without_global_manifest_are_ignored": true,
+    "corrupt_or_ambiguous_published_manifest_fails_closed": true
+  },
+  "nonclaims": {
+    "pilot_c_authorized": false,
+    "full_pretraining_started": false,
+    "m2f_b_started": false,
+    "accepted_pilot_a_or_m2e1_history_modified": false
+  }
+}

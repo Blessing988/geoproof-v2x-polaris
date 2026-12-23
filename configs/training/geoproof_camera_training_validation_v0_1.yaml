@@ -1,0 +1,86 @@
+{
+  "profile_version": "0.1.0",
+  "profile_id": "geoproof-camera-training-validation-v0.1",
+  "scope": "bounded_camera_geometry_scientific_validation_only",
+  "base_runtime": {
+    "repository_relative_path": "configs/training/geoproof_distributed_training_v0_1.yaml",
+    "raw_sha256": "f3676fc2f46ab8dbfae585585b8ab6519dccabf74918cf15e1cda1d50ebe6b22",
+    "inherited_sections": [
+      "backbone",
+      "runtime",
+      "global_step_contract",
+      "persistence_stream",
+      "sampling",
+      "precision",
+      "measurement",
+      "forbidden"
+    ]
+  },
+  "scientific_stack": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.1.0",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.1",
+    "world_ledger_snapshot": "0.1.1",
+    "task_head_interface": "0.1.0",
+    "objective_registry": "0.1.0",
+    "training_interface": "0.1.0"
+  },
+  "camera_eligibility": {
+    "repository_relative_path": "configs/training/geoproof_camera_training_eligibility_v0_1.yaml",
+    "raw_sha256": "9f4bb390d35c78a3d16d75206779054ffa054bbd7de8f573b3b9ae86808c9e9f",
+    "canonical_json_sha256": "724b4bc017a5aab02cd09045a4cea6debfaa3b110410e5351ce21b1b30b2b6bb",
+    "policy_id": "geoproof-camera-training-eligibility-v0.1",
+    "preprocessing_policy_id": "geoproof-camera-rgb-letterbox-v1+camera-eligibility-v0.1"
+  },
+  "change_classification": {
+    "raw_dataset_changed": false,
+    "canonical_adapter_payload_changed": false,
+    "network_topology_changed": false,
+    "parameter_shape_changed": false,
+    "optimizer_definition_changed": false,
+    "camera_geometry_semantics_changed": true,
+    "sample_identity_changed": true,
+    "loss_and_gradient_surface_changed": true,
+    "legacy_checkpoint_resume_allowed": false,
+    "fresh_parameter_initialization_required": true
+  },
+  "acceptance": {
+    "ordered": true,
+    "full_pretraining_allowed": false,
+    "checkpoint_publication_stage": "aurora_w12_stability",
+    "stages": [
+      {
+        "stage_id": "local_cpu_forward_backward",
+        "world_size": 1,
+        "optimizer_steps_minimum": 1,
+        "optimizer_steps_maximum": 1
+      },
+      {
+        "stage_id": "aurora_w1_forward_backward",
+        "world_size": 1,
+        "optimizer_steps_minimum": 1,
+        "optimizer_steps_maximum": 3
+      },
+      {
+        "stage_id": "aurora_w2_partition_equivalence",
+        "world_size": 2,
+        "optimizer_steps_minimum": 1,
+        "optimizer_steps_maximum": 3
+      },
+      {
+        "stage_id": "aurora_w12_activation_preflight",
+        "world_size": 12,
+        "optimizer_steps_minimum": 3,
+        "optimizer_steps_maximum": 20
+      },
+      {
+        "stage_id": "aurora_w12_stability",
+        "world_size": 12,
+        "optimizer_steps_minimum": 100,
+        "optimizer_steps_maximum": 100
+      }
+    ]
+  }
+}

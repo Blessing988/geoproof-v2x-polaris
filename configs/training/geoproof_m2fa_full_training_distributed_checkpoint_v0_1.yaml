@@ -1,0 +1,13 @@
+{
+  "schema_version": "geoproof.m2fa_full_training_distributed_checkpoint.v0.1",
+  "total_optimizer_steps": 100000,
+  "bootstrap_recovery_checkpoint_steps": [10],
+  "checkpoint_interval_optimizer_steps": 250,
+  "rolling_recovery_checkpoint_count": 2,
+  "best_checkpoint_count": 1,
+  "last_checkpoint_count": 1,
+  "best_requires_authenticated_read_only_validation": true,
+  "checkpoint_payloads_copied_for_roles": false,
+  "checkpoint_payloads_rewritten_for_roles": false,
+  "resume_policy": "exact_same_commit_same_world_size_authenticated_latest_v1"
+}

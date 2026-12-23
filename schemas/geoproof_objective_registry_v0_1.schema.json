@@ -1,0 +1,169 @@
+{
+  "$id": "urn:geoproof-v2x:objective-registry:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "availability_contract": {
+    "active_supervised_term": "native availability is VALID, all target/component masks are valid, integrity is acceptable, and the orthogonal training mask permits the term",
+    "active_task_independent_term": "all declared input, native-validity, intervention, support, and component masks permit the term",
+    "native_availability_codes": [
+      "VALID",
+      "NOT_ANNOTATED",
+      "HIDDEN",
+      "UNRELEASED",
+      "NOT_APPLICABLE",
+      "QUARANTINED",
+      "UNKNOWN"
+    ],
+    "native_availability_is_orthogonal_to_training_mask": true,
+    "training_mask_codes": [
+      "UNMASKED",
+      "MASKED_FOR_PRETRAINING"
+    ],
+    "zero_valid_behavior": "connected_zero_with_denominator_zero_and_explicit_disposition"
+  },
+  "declaration_fields": {
+    "default_weight": {
+      "constraints": "finite and nonnegative",
+      "meaning": "Versioned initial study weight; never an optimality claim.",
+      "type": "number"
+    },
+    "family": {
+      "constraints": "nonempty stable identifier",
+      "type": "string"
+    },
+    "kind": {
+      "allowed": [
+        "task_independent",
+        "task_independent_auxiliary",
+        "task_independent_with_optional_gt_diagnostics",
+        "supervised"
+      ],
+      "type": "string"
+    },
+    "objective_id": {
+      "constraints": "unique stable snake-case identity",
+      "type": "string"
+    },
+    "objective_version": {
+      "constraints": "semantic version",
+      "type": "string"
+    },
+    "output_terms": {
+      "item_fields": [
+        "term",
+        "loss",
+        "target"
+      ],
+      "optional_item_fields": [
+        "weight"
+      ],
+      "type": "array"
+    },
+    "precision_requirements": {
+      "required_fields": [
+        "forward",
+        "loss",
+        "accumulation",
+        "fp32_islands"
+      ],
+      "type": "object"
+    },
+    "reduction_policy": {
+      "required_fields": [
+        "normalization_unit",
+        "within_sample",
+        "across_batch",
+        "zero_valid"
+      ],
+      "type": "object"
+    },
+    "required_input_types": {
+      "constraints": "nonempty typed interface names; dataset identities are forbidden",
+      "type": "array"
+    },
+    "required_supervision": {
+      "required_fields": [
+        "type",
+        "ground_truth_required",
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "validity_mask_source": {
+      "constraints": "nonempty explicit mask sources",
+      "type": "array"
+    }
+  },
+  "interface_version": "0.1.0",
+  "normative_rules": {
+    "accounting": "Each objective returns numerator, denominator, normalized loss, configured weight, weighted loss, valid count, disposition, finite status, and gradient-norm contribution.",
+    "dataset_independence": "Dataset or product identity may select availability, evaluator, and mixture weight but may not select neural architecture or objective implementation.",
+    "declarations": "Loss logic is registered centrally by immutable versioned declarations and is not scattered across dataset-specific scripts.",
+    "ground_truth": "Ground truth is target or offline metric only and never enters M2A, M2B, M2C, inference association, or head inference.",
+    "hidden_targets": "HIDDEN and UNRELEASED targets contribute to neither loss, model selection, nor hyperparameter tuning.",
+    "masking": "Every term has explicit native availability, component validity, integrity, and synthetic training-mask semantics.",
+    "normalization": "Every objective declares a scientific reduction unit; raw dataset record count is not an implicit loss denominator.",
+    "precision": "Numerically sensitive losses, denominators, reductions, probability normalization, covariance operations, and gradient accounting use declared FP32 islands.",
+    "registry_identity": "The exact registry bytes and SHA-256 are checkpointed and recorded in run manifests.",
+    "tracking_identity_scope": "The M2D v0.1 tracking embedding term uses only authoritative same/different identity relations inside one canonical sequence state. Duplicate current states for one sequence are forbidden, and no positive cross-time embedding-consistency claim is made without a future separately specified temporal readout contract.",
+    "unknown": "Canonical unknown class ID 0 remains a semantic class and never becomes detection background.",
+    "weights": "Default weights are initial bounded-study values and are not claimed optimal."
+  },
+  "objective_families": {
+    "required_supervised": [
+      "world_detection",
+      "semantic_classification",
+      "tracking_persistence",
+      "trajectory_forecasting"
+    ],
+    "required_task_independent": [
+      "masked_evidence_reconstruction",
+      "full_partial_world_consistency",
+      "cross_modal_local_consistency",
+      "cross_agent_world_consistency",
+      "temporal_world_prediction",
+      "world_state_denoising",
+      "evidence_support_consistency",
+      "conflict_preservation",
+      "evidence_strength_learning",
+      "learned_uncertainty_nll"
+    ]
+  },
+  "registry_document": {
+    "objective_array_name": "objectives",
+    "required_top_level_fields": [
+      "schema_version",
+      "registry_version",
+      "frozen_interfaces",
+      "supervision_boundary",
+      "availability_contract",
+      "precision_policy",
+      "loss_accounting",
+      "objectives"
+    ],
+    "schema_version": "geoproof.pretraining_objectives.v0.1"
+  },
+  "required_declaration_fields": [
+    "objective_id",
+    "objective_version",
+    "family",
+    "kind",
+    "required_input_types",
+    "required_supervision",
+    "output_terms",
+    "validity_mask_source",
+    "reduction_policy",
+    "default_weight",
+    "precision_requirements"
+  ],
+  "requires": {
+    "composed_evidence_interface_version": "0.1.0",
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.0.2",
+    "task_head_interface_version": "0.1.0",
+    "world_ledger_interface_version": "0.1.1",
+    "world_ledger_snapshot_version": "0.1.1"
+  },
+  "title": "GeoProof-V2X Objective Registry Interface v0.1.0",
+  "type": "object"
+}

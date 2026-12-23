@@ -1,0 +1,127 @@
+{
+  "config_version": "0.1.0",
+  "distributed_checkpoint_manifest": {
+    "version": "0.1.0",
+    "schema": "schemas/geoproof_distributed_checkpoint_manifest_v0_1.schema.json",
+    "format_id": "geoproof-distributed-checkpoint-manifest-canonical-json-v1",
+    "digest_scheme": "canonical_json_line_self_null_v1"
+  },
+  "distributed_checkpoint": {
+    "version": "0.1.0",
+    "schema": "schemas/geoproof_distributed_checkpoint_v0_1.schema.json",
+    "format_id": "geoproof-distributed-checkpoint-torch-weights-only-v1",
+    "rank_shard_encoding": "torch_state_dict_zip_weights_only"
+  },
+  "frozen_identity": {
+    "model_input_interface_version": "1.0.2",
+    "sha256_scheme": "sha256_raw_checkout_file_bytes_v1",
+    "training_checkpoint_identity_digest_schemes_explicitly_wrapped": true,
+    "require_all_training_checkpoint_interface_schema_digests": true,
+    "require_architecture_config_digest": true,
+    "require_objective_registry_config_digest": true,
+    "require_dataset_mixture_config_digest": true,
+    "require_distributed_training_manifest_schema_digest": true,
+    "require_distributed_training_config_digest": true,
+    "require_distributed_schema_and_config_digests": true,
+    "require_full_git_commit_and_dirty_state": true,
+    "pinned_siglip2": {
+      "model_id": "google/siglip2-so400m-patch14-384",
+      "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+      "content_sha256": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2",
+      "size_bytes": 4544143072
+    }
+  },
+  "topology": {
+    "minimum_world_size": 1,
+    "allowed_backend_device_pairs": [
+      ["gloo", "cpu"],
+      ["xccl", "xpu"]
+    ],
+    "execution_environment_policy": "xccl_xpu_requires_exact_pbs_provenance_local_gloo_uses_explicit_local_null_pbs_v1",
+    "require_pbs_job_id_for_xccl": true,
+    "require_pbs_queue_for_xccl": true,
+    "require_pbs_select_for_xccl": true,
+    "require_pbs_place_for_xccl": true,
+    "local_gloo_pbs_fields_must_be_null": true,
+    "require_exact_rank_node_local_rank_device_placement": true,
+    "require_contiguous_global_ranks": true
+  },
+  "rank_state": {
+    "required": [
+      "model_state",
+      "optimizer_state",
+      "scheduler_state",
+      "rng_state",
+      "sampler_state",
+      "ownership_state",
+      "world_ledger_snapshot_binding",
+      "world_ledger_archive_binding"
+    ],
+    "sampler_and_ownership_envelopes_bind_rank_and_world_size": true
+  },
+  "persistence_stream": {
+    "policy_id": "geoproof-m2e-component-scoped-persistent-stream-v1",
+    "key_version": "1.0.0",
+    "key_scheme": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1",
+    "key_fields": [
+      "dataset_id",
+      "product_id",
+      "split",
+      "native_sequence_uid",
+      "training_component_id",
+      "observation_profile_id"
+    ],
+    "ownership_policy_id": "sha256_persistence_stream_affinity_mod_world_size_v1",
+    "cursor_policy_id": "persistence_stream_chronological_cursor_v1",
+    "checkpoint_policy_id": "exact_same_world_size_profile_scoped_stream_state_v1",
+    "owner_assignment_digest_scheme": "canonical_json_sha256_stream_owner_rows_v1",
+    "shared_continuation_state_digest_scheme": "canonical_json_line_m2e_shared_continuation_state_v1",
+    "shared_continuation_state": {
+      "sampler_fields": "all except rank-local stream_cursors, world_ledger_snapshot_stream_order, world_ledger_snapshot_stream_bindings, and optional rank_validation_continuation",
+      "ownership_fields": "complete ownership state",
+      "cross_rank_equality_required_before_manifest_publication": true
+    },
+    "world_ledger_snapshot_order": "sorted persistence-stream canonical JSON; native snapshot sequence identity remains unchanged",
+    "world_ledger_snapshot_stream_binding_scheme": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1",
+    "world_ledger_snapshot_stream_binding_required": true,
+    "native_sequence_uid_rewritten": false,
+    "native_track_uid_rewritten": false,
+    "implicit_reset_on_component_switch": false,
+    "cross_profile_mutable_ledger_sharing": false
+  },
+  "publication": {
+    "policy_id": "immutable_rank_artifacts_then_atomic_global_manifest_v1",
+    "rank_artifacts_are_immutable": true,
+    "rank_shards_are_immutable": true,
+    "global_manifest_is_atomic_and_immutable": true,
+    "global_manifest_is_published_last": true,
+    "complete_requires_every_rank_and_referenced_artifact_hash": true,
+    "overwrite": "forbidden"
+  },
+  "resume": {
+    "policy_id": "exact_same_world_size_and_rank_v1",
+    "same_world_size_required": true,
+    "same_rank_required": true,
+    "expected_manifest_file_sha256_required": true,
+    "world_size_mismatch_fails_before_state_load_or_rng_restore": true,
+    "complete_verification": "each_rank_own_shard_collective_or_offline_all_entries_before_rng_restore_v1",
+    "xpu_rng_must_cover_rank_device_placement": true,
+    "cpu_rng_requires_empty_xpu_state_list": true,
+    "resharding_supported": false,
+    "m2e_bounded_stability_restart": {
+      "progress_journal": "rank0 compact JSONL digest chain flushed and fsynced after every completed optimizer step",
+      "checkpoint_interval_optimizer_steps": 20,
+      "checkpoint_publication": "immutable rank shards and ledger artifacts followed by atomic global manifest, then collective reload verification",
+      "retention": "latest_verified_complete_checkpoint_only",
+      "metric_ranked_best_checkpoint_retained": false,
+      "cross_allocation_restart": "same Git identity, world size, rank placement, model, optimizer, scheduler, RNG, sampler, ownership, and persistence state; PBS allocation ID may change"
+    }
+  },
+  "path_policy": {
+    "explicit_semantic_path_fields": "machine-absolute, backslash, empty-segment, dot, and traversal forms forbidden",
+    "opaque_native_identity_strings": "not interpreted as paths; frozen identities such as /p remain valid",
+    "checkpoint_artifact_paths": "checkpoint-relative POSIX only",
+    "frozen_schema_and_config_paths": "repository-relative POSIX only",
+    "traversal_or_symlink_escape": "forbidden"
+  }
+}

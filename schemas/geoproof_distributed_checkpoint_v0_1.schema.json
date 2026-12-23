@@ -1,0 +1,488 @@
+{
+  "$id": "urn:geoproof-v2x:distributed-checkpoint:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoProof-V2X Distributed Rank Checkpoint v0.1.0",
+  "description": "Enforcing schema for the mapping decoded from one weights-only distributed rank shard. Tensor-valued leaves are validated by the runtime because JSON Schema has no Torch tensor primitive; every surrounding identity, progress, RNG, sampler, ownership, and immutable-artifact envelope is closed here.",
+  "type": "object",
+  "required": [
+    "format_id",
+    "checkpoint_version",
+    "run_id",
+    "checkpoint_id",
+    "base_seed",
+    "rank",
+    "world_size",
+    "topology_sha256",
+    "frozen_identity_sha256",
+    "progress",
+    "progress_sha256",
+    "model_state",
+    "optimizer_state",
+    "scheduler_state",
+    "rng_state",
+    "sampler_state",
+    "ownership_state",
+    "world_ledger_snapshot",
+    "world_ledger_archive",
+    "determinism_policy",
+    "resume_policy"
+  ],
+  "properties": {
+    "format_id": {
+      "const": "geoproof-distributed-checkpoint-torch-weights-only-v1"
+    },
+    "checkpoint_version": {"const": "0.1.0"},
+    "run_id": {"$ref": "#/$defs/stableIdentifier"},
+    "checkpoint_id": {"$ref": "#/$defs/stableIdentifier"},
+    "base_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "rank": {"$ref": "#/$defs/nonnegativeInteger"},
+    "world_size": {"type": "integer", "minimum": 1},
+    "topology_sha256": {"$ref": "#/$defs/sha256"},
+    "frozen_identity_sha256": {"$ref": "#/$defs/sha256"},
+    "progress": {"$ref": "#/$defs/progress"},
+    "progress_sha256": {"$ref": "#/$defs/sha256"},
+    "model_state": {
+      "type": "object",
+      "description": "Portable detached CPU tensor/scalar mapping; tensor leaves are checked by the weights-only runtime."
+    },
+    "optimizer_state": {
+      "type": "object",
+      "description": "Complete portable optimizer mapping; tensor leaves are checked by the weights-only runtime."
+    },
+    "scheduler_state": {"type": "object"},
+    "rng_state": {"$ref": "#/$defs/rngState"},
+    "sampler_state": {"$ref": "#/$defs/samplerEnvelope"},
+    "ownership_state": {"$ref": "#/$defs/ownershipEnvelope"},
+    "world_ledger_snapshot": {
+      "$ref": "#/$defs/worldLedgerSnapshotBinding"
+    },
+    "world_ledger_archive": {
+      "$ref": "#/$defs/worldLedgerArchiveBinding"
+    },
+    "determinism_policy": {
+      "const": "geoproof-bounded-resume-determinism-v1"
+    },
+    "resume_policy": {"const": "exact_same_world_size_and_rank_v1"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stableIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "identityString": {"type": "string", "minLength": 1},
+    "nonnegativeInteger": {"type": "integer", "minimum": 0},
+    "positiveInteger": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "checkpointRelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![^/]*:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)(?:\\.|\\.\\.)(?:/|$))(?!.*\\/$)[^\\u0000-\\u001f]+$"
+    },
+    "progress": {
+      "type": "object",
+      "required": [
+        "global_step",
+        "optimizer_step",
+        "scheduler_step",
+        "epoch_or_pass",
+        "gradient_accumulation_position"
+      ],
+      "properties": {
+        "global_step": {"$ref": "#/$defs/nonnegativeInteger"},
+        "optimizer_step": {"$ref": "#/$defs/nonnegativeInteger"},
+        "scheduler_step": {"$ref": "#/$defs/nonnegativeInteger"},
+        "epoch_or_pass": {"$ref": "#/$defs/nonnegativeInteger"},
+        "gradient_accumulation_position": {
+          "$ref": "#/$defs/nonnegativeInteger"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pythonRngState": {
+      "type": "object",
+      "required": ["version", "internal", "gauss_next"],
+      "properties": {
+        "version": {"type": "integer"},
+        "internal": {
+          "type": "array",
+          "items": {"type": "integer"}
+        },
+        "gauss_next": {"type": ["number", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "numpyRngState": {
+      "type": "object",
+      "required": [
+        "bit_generator",
+        "keys",
+        "position",
+        "has_gauss",
+        "cached_gaussian"
+      ],
+      "properties": {
+        "bit_generator": {"type": "string", "minLength": 1},
+        "keys": {
+          "description": "Torch CPU tensor carrying the complete NumPy uint32 key array as weights-only-safe int64 values."
+        },
+        "position": {"$ref": "#/$defs/nonnegativeInteger"},
+        "has_gauss": {"type": "integer", "enum": [0, 1]},
+        "cached_gaussian": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "rngState": {
+      "type": "object",
+      "required": [
+        "format_version",
+        "determinism_policy",
+        "python_state",
+        "numpy_state",
+        "torch_cpu_state",
+        "torch_xpu_states_by_rank"
+      ],
+      "properties": {
+        "format_version": {"enum": ["0.1.0", "0.2.0"]},
+        "determinism_policy": {
+          "const": "geoproof-bounded-resume-determinism-v1"
+        },
+        "python_state": {"$ref": "#/$defs/pythonRngState"},
+        "numpy_state": {"$ref": "#/$defs/numpyRngState"},
+        "torch_cpu_state": {
+          "description": "Torch CPU uint8 RNG-state tensor validated by the runtime."
+        },
+        "torch_xpu_states_by_rank": {
+          "type": "array",
+          "items": {
+            "description": "Torch CPU tensor for one visible XPU RNG state."
+          }
+        },
+        "torch_cuda_states_by_rank": {
+          "type": "array",
+          "items": {
+            "description": "Torch CPU tensor for one visible CUDA RNG state."
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"format_version": {"const": "0.2.0"}},
+            "required": ["format_version"]
+          },
+          "then": {"required": ["torch_cuda_states_by_rank"]}
+        },
+        {
+          "if": {
+            "properties": {"format_version": {"const": "0.1.0"}},
+            "required": ["format_version"]
+          },
+          "then": {"not": {"required": ["torch_cuda_states_by_rank"]}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "persistenceStreamKey": {
+      "type": "object",
+      "required": [
+        "policy_id",
+        "key_version",
+        "key_scheme",
+        "dataset_id",
+        "product_id",
+        "split",
+        "native_sequence_uid",
+        "training_component_id",
+        "observation_profile_id"
+      ],
+      "properties": {
+        "policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "key_version": {"const": "1.0.0"},
+        "key_scheme": {
+          "const": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1"
+        },
+        "dataset_id": {"$ref": "#/$defs/identityString"},
+        "product_id": {"$ref": "#/$defs/identityString"},
+        "split": {"$ref": "#/$defs/identityString"},
+        "native_sequence_uid": {"$ref": "#/$defs/identityString"},
+        "training_component_id": {"$ref": "#/$defs/identityString"},
+        "observation_profile_id": {"$ref": "#/$defs/identityString"}
+      },
+      "additionalProperties": false
+    },
+    "persistenceStreamCursor": {
+      "type": "object",
+      "required": [
+        "cursor_policy_id",
+        "persistence_stream_key",
+        "current_cursor",
+        "last_chronological_index"
+      ],
+      "properties": {
+        "cursor_policy_id": {
+          "const": "persistence_stream_chronological_cursor_v1"
+        },
+        "persistence_stream_key": {
+          "$ref": "#/$defs/persistenceStreamKey"
+        },
+        "current_cursor": {"$ref": "#/$defs/nonnegativeInteger"},
+        "last_chronological_index": {
+          "oneOf": [
+            {"$ref": "#/$defs/nonnegativeInteger"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "snapshotStreamBinding": {
+      "type": "object",
+      "required": [
+        "persistence_stream_key",
+        "canonical_singular_snapshot_sha256",
+        "canonical_singular_snapshot_size_bytes"
+      ],
+      "properties": {
+        "persistence_stream_key": {
+          "$ref": "#/$defs/persistenceStreamKey"
+        },
+        "canonical_singular_snapshot_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_singular_snapshot_size_bytes": {
+          "$ref": "#/$defs/positiveInteger"
+        }
+      },
+      "additionalProperties": false
+    },
+    "streamOwnerRow": {
+      "type": "object",
+      "required": ["persistence_stream_key", "owner_rank"],
+      "properties": {
+        "persistence_stream_key": {
+          "$ref": "#/$defs/persistenceStreamKey"
+        },
+        "owner_rank": {"$ref": "#/$defs/nonnegativeInteger"}
+      },
+      "additionalProperties": false
+    },
+    "m2eSamplerState": {
+      "type": "object",
+      "required": [
+        "next_global_step",
+        "component_occurrences",
+        "mixture_state",
+        "persistence_stream_policy_id",
+        "cursor_policy_id",
+        "checkpoint_policy_id",
+        "stream_cursors",
+        "world_ledger_snapshot_stream_order",
+        "world_ledger_snapshot_stream_binding_scheme",
+        "world_ledger_snapshot_stream_bindings"
+      ],
+      "properties": {
+        "next_global_step": {"$ref": "#/$defs/nonnegativeInteger"},
+        "component_occurrences": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/stableIdentifier"},
+          "additionalProperties": {"$ref": "#/$defs/nonnegativeInteger"}
+        },
+        "mixture_state": {"type": "object"},
+        "persistence_stream_policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "cursor_policy_id": {
+          "const": "persistence_stream_chronological_cursor_v1"
+        },
+        "checkpoint_policy_id": {
+          "const": "exact_same_world_size_profile_scoped_stream_state_v1"
+        },
+        "stream_cursors": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/persistenceStreamCursor"}
+        },
+        "world_ledger_snapshot_stream_order": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "world_ledger_snapshot_stream_binding_scheme": {
+          "const": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1"
+        },
+        "world_ledger_snapshot_stream_bindings": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/snapshotStreamBinding"}
+        },
+        "rank_validation_continuation": {
+          "type": "object",
+          "required": [
+            "format_id",
+            "digest_scheme",
+            "payload_sha256",
+            "rank",
+            "world_size",
+            "completed_global_steps",
+            "step_records",
+            "diagnostic_state",
+            "initial_boundary"
+          ],
+          "properties": {
+            "format_id": {
+              "enum": [
+                "geoproof-m2e-rank-validation-continuation-v1",
+                "geoproof-m2e-segmented-rank-validation-continuation-v2"
+              ]
+            },
+            "digest_scheme": {"const": "canonical_compact_json_self_null_sha256_v1"},
+            "payload_sha256": {"$ref": "#/$defs/sha256"},
+            "rank": {"$ref": "#/$defs/nonnegativeInteger"},
+            "world_size": {"$ref": "#/$defs/positiveInteger"},
+            "completed_global_steps": {"$ref": "#/$defs/nonnegativeInteger"},
+            "step_records_start_optimizer_step": {
+              "$ref": "#/$defs/positiveInteger"
+            },
+            "step_records": {
+              "type": "array",
+              "items": {"type": "object"}
+            },
+            "diagnostic_state": {"type": "object"},
+            "initial_boundary": {"type": "object"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "m2eOwnershipState": {
+      "type": "object",
+      "required": [
+        "persistence_stream_policy_id",
+        "ownership_policy_id",
+        "owner_seed",
+        "order_seed",
+        "world_size",
+        "catalog_digests",
+        "stream_owners",
+        "stream_owner_assignment_digest"
+      ],
+      "properties": {
+        "persistence_stream_policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "ownership_policy_id": {
+          "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+        },
+        "owner_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "order_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "world_size": {"type": "integer", "minimum": 1},
+        "catalog_digests": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/stableIdentifier"},
+          "additionalProperties": {"$ref": "#/$defs/sha256"}
+        },
+        "stream_owners": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/streamOwnerRow"}
+        },
+        "stream_owner_assignment_digest": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "samplerEnvelope": {
+      "type": "object",
+      "required": ["rank", "world_size", "policy_id", "state"],
+      "properties": {
+        "rank": {"$ref": "#/$defs/nonnegativeInteger"},
+        "world_size": {"type": "integer", "minimum": 1},
+        "policy_id": {"$ref": "#/$defs/stableIdentifier"},
+        "state": {"type": "object"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "policy_id": {"const": "geoproof-m2e-distributed-sampling-v1"}
+            },
+            "required": ["policy_id"]
+          },
+          "then": {"properties": {"state": {"$ref": "#/$defs/m2eSamplerState"}}}
+        }
+      ]
+    },
+    "ownershipEnvelope": {
+      "type": "object",
+      "required": ["rank", "world_size", "policy_id", "state"],
+      "properties": {
+        "rank": {"$ref": "#/$defs/nonnegativeInteger"},
+        "world_size": {"type": "integer", "minimum": 1},
+        "policy_id": {"$ref": "#/$defs/stableIdentifier"},
+        "state": {"type": "object"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "policy_id": {
+                "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+              }
+            },
+            "required": ["policy_id"]
+          },
+          "then": {"properties": {"state": {"$ref": "#/$defs/m2eOwnershipState"}}}
+        }
+      ]
+    },
+    "artifactBindingBase": {
+      "type": "object",
+      "required": [
+        "kind",
+        "checkpoint_relative_path",
+        "sha256",
+        "size_bytes",
+        "encoding"
+      ],
+      "properties": {
+        "kind": {"$ref": "#/$defs/stableIdentifier"},
+        "checkpoint_relative_path": {"$ref": "#/$defs/checkpointRelativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"$ref": "#/$defs/nonnegativeInteger"},
+        "encoding": {"$ref": "#/$defs/stableIdentifier"}
+      },
+      "additionalProperties": false
+    },
+    "worldLedgerSnapshotBinding": {
+      "allOf": [
+        {"$ref": "#/$defs/artifactBindingBase"},
+        {"properties": {"kind": {"const": "world_ledger_snapshot"}}}
+      ]
+    },
+    "worldLedgerArchiveBinding": {
+      "allOf": [
+        {"$ref": "#/$defs/artifactBindingBase"},
+        {"properties": {"kind": {"const": "world_ledger_archive"}}}
+      ]
+    }
+  },
+  "x-geoproof-contract": {
+    "serialization": "torch_state_dict_zip_weights_only",
+    "publication": "durable temporary file followed by atomic exclusive publication",
+    "global_manifest_published_last": true,
+    "same_world_size_and_rank_resume_only": true,
+    "native_identity_rewrite_allowed": false,
+    "profile_switch_reset_allowed": false
+  }
+}

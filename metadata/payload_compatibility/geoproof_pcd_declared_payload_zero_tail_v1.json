@@ -1,0 +1,42 @@
+{
+  "schema_version": "geoproof.payload_compatibility_policy.v1",
+  "overlay_id": "geoproof-pcd-declared-payload-zero-tail-v1",
+  "policy_id": "geoproof-pcd-declared-payload-zero-tail-v1",
+  "status": "owner_approved",
+  "raw_dataset_mutation": false,
+  "scope": {
+    "container": "PCD",
+    "data_mode": "binary_compressed",
+    "exception": "undeclared zero-valued transport tail"
+  },
+  "requirements": {
+    "decode_only_declared_compressed_size_bytes": true,
+    "require_exact_lzf_uncompressed_size": true,
+    "require_declared_layout_and_point_count_consistency": true,
+    "accept_trailing_bytes_only_when_all_zero": true,
+    "preserve_complete_raw_file": true,
+    "preserve_complete_raw_file_sha256": true,
+    "record_tail_length_and_disposition_in_provenance": true,
+    "rewrite_cleaned_pcd": false,
+    "treat_tail_as_lidar_observation": false,
+    "generic_ignore_bytes_after_pcd": false
+  },
+  "fail_closed": [
+    "any nonzero trailing byte",
+    "invalid LZF stream",
+    "decompressed-size mismatch",
+    "malformed field layout",
+    "inconsistent WIDTH, HEIGHT, or POINTS",
+    "ambiguous or truncated declared payload boundary"
+  ],
+  "activation_evidence": {
+    "aurora_job_id": "8745906.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "census_report_sha256": "a8a4f3b6fcce2a3e5f10b41d69668d5f878481c778639601f82008811cf52c7d",
+    "population_pcd_files": 50394,
+    "exact_boundary_files": 7058,
+    "undeclared_zero_valued_transport_tail_files": 43336,
+    "nonzero_tail_files": 0,
+    "header_or_layout_failures": 0,
+    "raw_identity_changes": 0
+  }
+}

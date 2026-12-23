@@ -1,0 +1,43 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "release_ground_truth_availability_v1",
+  "raw_dataset_mutation": false,
+  "rules": [
+    {
+      "dataset_id": "DAIR-V2X",
+      "variant": "I_single_side",
+      "split": "test",
+      "payload_availability": "not included in acquired official trainval product",
+      "ground_truth_availability": "unavailable",
+      "classification": "expected release behavior",
+      "action": "retain declared official IDs as manifest-only; never fabricate payload or labels"
+    },
+    {
+      "dataset_id": "DAIR-V2X",
+      "variant": "V_single_side",
+      "split": "test",
+      "payload_availability": "not included in acquired official trainval product",
+      "ground_truth_availability": "unavailable",
+      "classification": "expected release behavior",
+      "action": "retain declared official IDs as manifest-only; never fabricate payload or labels"
+    },
+    {
+      "dataset_id": "V2X-Seq",
+      "variant": "SPD",
+      "split": "test",
+      "payload_availability": "available",
+      "ground_truth_availability": "hidden_or_unreleased",
+      "classification": "expected release behavior",
+      "action": "evaluate only through an authorized official evaluation path; absent labels are unknown, not negatives"
+    },
+    {
+      "dataset_id": "TUMTraf-V2X",
+      "variant": "full_raw_openlabel",
+      "split": "test",
+      "payload_availability": "available",
+      "ground_truth_availability": "hidden",
+      "classification": "expected release behavior",
+      "action": "export predictions to the official OpenLABEL-compatible protocol; do not compute local test metrics"
+    }
+  ]
+}

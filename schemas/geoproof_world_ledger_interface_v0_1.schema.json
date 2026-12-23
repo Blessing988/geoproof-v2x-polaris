@@ -1,0 +1,296 @@
+{
+  "$id": "urn:geoproof-v2x:world-ledger:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "codes": {
+    "assignment_route": {
+      "context_only": 5,
+      "duplicate_suppressed": 4,
+      "existing_hypothesis": 1,
+      "new_birth": 2,
+      "unmatched_dustbin": 3
+    },
+    "candidate_relation": {
+      "camera_constrains_cartesian": 3,
+      "cartesian_compatible": 1,
+      "cartesian_conflict": 2,
+      "frustum_compatible": 4,
+      "trajectory_native_identity": 5
+    },
+    "candidate_strategy": {
+      "all_type_compatible": 1,
+      "geometry_time_gated": 2,
+      "geometry_time_uncertainty_gated": 3,
+      "typed_sparse": 4
+    },
+    "conflict_state": {
+      "compatible_multi_source": 1,
+      "merged_compatible": 4,
+      "none": 0,
+      "split_alternative": 3,
+      "unresolved": 2
+    },
+    "context_kind": {
+      "map": 1,
+      "traffic_signal": 2,
+      "trajectory_scene_summary": 3
+    },
+    "evidence_origin": {
+      "sensor_observation": 1,
+      "trajectory_native": 2
+    },
+    "geometry_kind": {
+      "camera_frustum": 1,
+      "cartesian_region": 2,
+      "map_spatial_region": 5,
+      "nonmetric_unresolved": 4,
+      "reference_only_context": 7,
+      "signal_point": 6,
+      "trajectory_point_state": 3
+    },
+    "ledger_frame_source": {
+      "authoritative_global": "authoritative_global",
+      "authoritative_sequence_local": "authoritative_sequence_local_global",
+      "canonical_graph_stable": "canonical_transform_graph_stable",
+      "derived_scene_local_anchor": "derived_scene_local_anchor",
+      "trajectory_native": "trajectory_native"
+    },
+    "lifecycle": {
+      "active": 2,
+      "dormant": 4,
+      "new": 1,
+      "temporarily_unobserved": 3,
+      "terminated": 5
+    },
+    "motion_origin": {
+      "derived_finite_difference": 3,
+      "learned_model": 2,
+      "source_published": 1,
+      "unknown": 0
+    },
+    "motion_time_basis": {
+      "ordinal_steps": 2,
+      "precise_seconds": 1,
+      "unknown": 0
+    },
+    "uncertainty_kind": {
+      "camera_ray_depth": 1,
+      "cartesian_model_covariance": 2,
+      "nonmetric": 4,
+      "trajectory_state_2p5d": 3
+    },
+    "update_event": {
+      "birth": 1,
+      "context_update": 8,
+      "dormant": 6,
+      "merge": 4,
+      "missed": 5,
+      "split": 3,
+      "terminated": 7,
+      "update": 2
+    }
+  },
+  "defaults": {
+    "D_w": 512,
+    "K_h": 3,
+    "M": 512,
+    "association_normalization_dtype": "float32",
+    "candidate_strategy": "TYPED_SPARSE",
+    "hypothesis_capacity_study": [
+      1,
+      3,
+      5
+    ],
+    "semantic_dim": 256,
+    "sinkhorn_iterations": 64,
+    "sinkhorn_temperature": 0.2,
+    "slot_capacity_study": [
+      128,
+      256,
+      512
+    ]
+  },
+  "interface_version": "0.1.0",
+  "interfaces": {
+    "AlignedEvidenceSet": {
+      "geometry": [
+        "original_geometry",
+        "ledger_geometry",
+        "transform_valid"
+      ],
+      "learned": [
+        "embeddings",
+        "semantic",
+        "evidence_strength"
+      ],
+      "lineage": "one exact EvidenceLineageRecord per aligned M2B token",
+      "time": [
+        "source_time_kind",
+        "source_time_index",
+        "source_time_seconds",
+        "ledger_time_seconds",
+        "signed_time_offset_seconds",
+        "precise_offset_valid",
+        "evidence_age_steps"
+      ],
+      "uncertainty": [
+        "source_physical_known",
+        "original_source_parameters",
+        "ledger_source_parameters",
+        "original_learned_parameters",
+        "ledger_learned_parameters",
+        "alignment_covariance",
+        "alignment_covariance_known"
+      ]
+    },
+    "AssociationResult": {
+      "column_behavior": "existing-hypothesis mass <= 1; slack unbounded",
+      "diagnostics": [
+        "learned_logit",
+        "assignment_weight",
+        "selected_route",
+        "candidate_construction_latency",
+        "association_scoring_latency",
+        "sinkhorn_assignment_latency"
+      ],
+      "slack": [
+        "new_birth",
+        "unmatched_dustbin"
+      ],
+      "transport": "rectangular unbalanced FP32 Sinkhorn"
+    },
+    "CandidateGraph": {
+      "diagnostics": [
+        "candidate_relation",
+        "deterministic_cost",
+        "geometry_distance",
+        "time_delta_seconds"
+      ],
+      "inputs": [
+        "typed geometry",
+        "time",
+        "uncertainty",
+        "modality/type"
+      ],
+      "storage": "CSR evidence rows to persistent-hypothesis identities"
+    },
+    "LedgerSampleDescriptor": {
+      "frame": [
+        "ledger_frame_id",
+        "ledger_frame_source",
+        "ledger_frame_valid",
+        "frame_derivation",
+        "transforms"
+      ],
+      "identity": [
+        "sample_uid",
+        "sequence_uid",
+        "dataset_id",
+        "split"
+      ],
+      "transform_lineage": [
+        "scene_uid",
+        "time_index",
+        "source_frame_id",
+        "canonical_source_frame_id",
+        "target_frame_id",
+        "transform_4x4",
+        "covariance_6x6",
+        "covariance_known",
+        "edge_ids",
+        "derivation"
+      ]
+    },
+    "WorldLedgerState": {
+      "belief": [
+        "belief_logits",
+        "semantic",
+        "geometry",
+        "uncertainty_kind",
+        "motion",
+        "lifecycle",
+        "conflict_state"
+      ],
+      "context": "typed WorldContextMemory separate from dynamic entity slots",
+      "identity": [
+        "sequence_uid",
+        "ledger_frame_id",
+        "slot_uid_table",
+        "hypothesis_uid_table"
+      ],
+      "persistence": [
+        "last_update_time_seconds",
+        "last_update_step",
+        "age_steps",
+        "consumed_evidence_uids"
+      ],
+      "shape": {
+        "embeddings": [
+          "M",
+          "K_h",
+          "D_w"
+        ],
+        "geometry.parameters": [
+          "M",
+          "K_h",
+          "16"
+        ],
+        "hypothesis_valid": [
+          "M",
+          "K_h"
+        ],
+        "model_covariance": [
+          "M",
+          "K_h",
+          "3",
+          "3"
+        ],
+        "model_uncertainty_parameters": [
+          "M",
+          "K_h",
+          "12"
+        ],
+        "motion": [
+          "M",
+          "K_h",
+          "3"
+        ],
+        "slot_valid": [
+          "M"
+        ]
+      },
+      "structural_support": [
+        "support_count",
+        "supporting_agent_count",
+        "supporting_modality_mask",
+        "temporal_support_span_seconds",
+        "support_graph"
+      ]
+    }
+  },
+  "normative_rules": {
+    "association_inputs": "Physical association uses aligned M2B embeddings/geometry/time/type/uncertainty/source descriptors, never annotation object or track identities.",
+    "birth": "Every public birth has at least one authoritative M2B support edge; learned empty queries cannot become entities.",
+    "camera": "Camera evidence remains frustum/ray typed until metric evidence supports a Cartesian belief.",
+    "conflict": "Incompatible evidence splits, births separately, or remains unresolved; it is not blindly averaged.",
+    "context": "Map and signal evidence never occupies ordinary dynamic entity slots.",
+    "deduplication": "Stable canonical evidence identity prevents overlapping-window double counting.",
+    "device": "Portable PyTorch only; association uses native-device FP32 normalization, 3x3 covariance validation uses the equivalent symmetric Sylvester criterion, and covariance rotation uses analytic 2x2/3x3 Cholesky scalar tensor operations without backend host-fallback or CUDA-only APIs.",
+    "frame": "No public ledger without an exact stable canonical-derived frame route; receiver designation is not a persistent frame.",
+    "identity": "Array position is storage only; world identities are sequence-qualified stable strings.",
+    "overflow": "Slot or hypothesis overflow fails closed; v0.1 has no approved non-strict discard policy.",
+    "scope": "No task head, task training, VLM, language claim, or verifier is part of v0.1.0.",
+    "terminology": "belief_logit, existence score, and assignment weight are uncalibrated model quantities.",
+    "trajectory_exception": "Published TFD native track identity is allowed only for the trajectory_native route and hard-constrains continuation away from different published track identities.",
+    "uncertainty": "Learned model uncertainty and source physical covariance remain non-interchangeable; unknown physical covariance remains unknown.",
+    "untransformable_evidence": "Evidence lacking a valid ledger transform retains its exact original geometry/frame and lineage, exposes transform_valid=false plus NONMETRIC_UNRESOLVED ledger geometry, and is eligible only for unmatched_dustbin, never public birth."
+  },
+  "requires": {
+    "canonical_ledger_sample_descriptor": true,
+    "composed_evidence_interface_version": "0.1.0",
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.0.1"
+  },
+  "title": "GeoProof-V2X World Ledger Interface v0.1.0",
+  "type": "object"
+}

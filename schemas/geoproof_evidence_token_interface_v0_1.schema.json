@@ -1,0 +1,276 @@
+{
+  "$id": "urn:geoproof-v2x:evidence-token:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "EvidenceTokenSet": {
+    "source_geometry": {
+      "source_to_agent": {
+        "dtype": "float64",
+        "meaning": "source calibration transform",
+        "shape": [
+          "N_source",
+          "4",
+          "4"
+        ],
+        "validity_mask": "source_to_agent_valid"
+      },
+      "source_to_agent_valid": {
+        "dtype": "bool",
+        "meaning": "source-to-agent calibration availability",
+        "shape": [
+          "N_source"
+        ]
+      },
+      "source_to_world": {
+        "dtype": "float64",
+        "meaning": "source/world geometry reference",
+        "shape": [
+          "N_source",
+          "4",
+          "4"
+        ],
+        "validity_mask": "source_to_world_valid"
+      },
+      "source_to_world_valid": {
+        "dtype": "bool",
+        "meaning": "source-to-world geometry availability",
+        "shape": [
+          "N_source"
+        ]
+      }
+    },
+    "tables": {
+      "geometry.coordinate_frame_table": "unique exact canonical strings in Unicode code-point order",
+      "source_geometry.calibration_id_table": "exact source calibration ID or null",
+      "source_root_uid_table": "canonical roots indexed by packed sample",
+      "sources": [
+        "source_uid",
+        "canonical_source_uid",
+        "canonical_root_uid",
+        "sample_index",
+        "time_index",
+        "time_seconds",
+        "agent_index",
+        "source_record_index",
+        "observation_index",
+        "modality",
+        "availability",
+        "observation_status",
+        "coordinate_frame",
+        "provenance_index",
+        "source_element_count",
+        "encoded_element_count",
+        "selection_policy_id"
+      ],
+      "token_uid_table": "unique context-specific evidence-token identities"
+    },
+    "tensors": {
+      "agent_index": {
+        "dtype": "int64",
+        "meaning": "physical source agent or -1",
+        "shape": [
+          "N_token"
+        ],
+        "validity_mask": "agent_valid"
+      },
+      "embeddings": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "unfused learned local feature",
+        "shape": [
+          "N_token",
+          "D_e"
+        ]
+      },
+      "geometry.coordinate_frame_index": {
+        "dtype": "int64",
+        "meaning": "token to exact geometry.coordinate_frame_table",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "geometry.descriptor": {
+        "dtype": "float64",
+        "meaning": "typed spatial descriptor; invalid entries are zero storage",
+        "shape": [
+          "N_token",
+          "8"
+        ],
+        "validity_mask": "geometry.descriptor_valid"
+      },
+      "geometry.descriptor_valid": {
+        "dtype": "bool",
+        "meaning": "descriptor component availability",
+        "shape": [
+          "N_token",
+          "8"
+        ]
+      },
+      "geometry.kind": {
+        "dtype": "int8",
+        "meaning": "GeometryKindCode",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "provenance_index": {
+        "dtype": "int64",
+        "meaning": "token to retained canonical provenance table",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "sample_index": {
+        "dtype": "int64",
+        "meaning": "token to packed batch sample",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "source_availability": {
+        "dtype": "int8",
+        "meaning": "EvidenceSourceAvailabilityCode",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "source_index": {
+        "dtype": "int64",
+        "meaning": "token to source record / source geometry table",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "source_modality": {
+        "dtype": "int8",
+        "meaning": "EvidenceModalityCode",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "source_root_index": {
+        "dtype": "int64",
+        "meaning": "token to source_root_uid_table",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "support_element_index": {
+        "dtype": "int64",
+        "meaning": "source-local patch, point, or atomic-record index",
+        "shape": [
+          "N_support"
+        ]
+      },
+      "support_offsets": {
+        "dtype": "int64",
+        "meaning": "CSR offsets into source-local supporting elements",
+        "shape": [
+          "N_token+1"
+        ]
+      },
+      "time_index": {
+        "dtype": "int64",
+        "meaning": "native/model-input time index or -1",
+        "shape": [
+          "N_token"
+        ],
+        "validity_mask": "time_index_valid"
+      },
+      "time_seconds": {
+        "dtype": "float64",
+        "meaning": "authoritative source timestamp or zero storage",
+        "shape": [
+          "N_token"
+        ],
+        "validity_mask": "time_valid"
+      },
+      "token_type": {
+        "dtype": "int8",
+        "meaning": "EvidenceTokenTypeCode",
+        "shape": [
+          "N_token"
+        ]
+      },
+      "valid": {
+        "dtype": "bool",
+        "meaning": "all emitted Milestone 2A tokens are valid",
+        "shape": [
+          "N_token"
+        ]
+      }
+    }
+  },
+  "byte_serialization": {
+    "byte_order_mark": false,
+    "encoding": "UTF-8",
+    "line_ending": "CRLF"
+  },
+  "defaults": {
+    "D_e": 512,
+    "D_s": 128,
+    "N_cam_q": 32,
+    "N_lidar_q": 128,
+    "attention_ffn_dim": 2048,
+    "attention_heads": 8,
+    "camera_resampler_layers": 4,
+    "lidar_max_points_per_pillar": 32,
+    "lidar_pillar_size_xy": [
+      0.5,
+      0.5
+    ],
+    "lidar_query_layers": 4,
+    "lidar_roi_xyzxyz": [
+      -128.0,
+      -128.0,
+      -5.0,
+      128.0,
+      128.0,
+      5.0
+    ],
+    "max_nonempty_pillars": 32768
+  },
+  "geometry_kinds": {
+    "camera_image_region": 1,
+    "lidar_metric_region": 2,
+    "map_geometry_bounds": 4,
+    "map_reference_only": 5,
+    "traffic_signal_point": 6,
+    "trajectory_point_state": 3
+  },
+  "interface_version": "0.1.0",
+  "requires": {
+    "dataset_contract_version": "1.5",
+    "model_input_interface_version": "1.0.1"
+  },
+  "rules": {
+    "coordinate_frames": "Use exact authoritative model-input routes; never infer world, map, modality, dataset, agent-slot, or receiver frames.",
+    "device": "Use portable PyTorch device movement only; no CUDA-only dependency or hard-coded torch.cuda API.",
+    "lidar_native_channels": "Non-XYZ native channels retain exact field names and generic semantics; channel position is never assumed to be intensity or time.",
+    "lidar_point_cap": "The bounded per-pillar selection uses the named deterministic policy and its encoded_element_count is retained in source provenance.",
+    "lidar_point_cap_policy": "geoproof-pointpillar-source-order-pillar-cap-v1",
+    "map_reference_only": "A reference-backed map record is not fabricated as geometric map evidence.",
+    "nullable_values": "Missing native trajectory/signal values stay zero storage plus false validity masks and remain distinguishable from observed numeric zero.",
+    "provenance": "Every token resolves through source_index and provenance_index to canonical source evidence; large strings remain table-compressed.",
+    "scope": "No cross-modality/cross-agent fusion, final N_e composition, uncertainty head, world ledger, global task head, VLM, verifier, or training loop exists in v0.1.",
+    "source_identity": "canonical_source_uid is stable canonical source identity; source_uid and token_uid_table include the explicit packed-sample occurrence so duplicate batch samples cannot collide.",
+    "source_independence": "No token output may depend on an unrelated source before Milestone 2B composition/fusion."
+  },
+  "source_availability_codes": {
+    "valid": 1
+  },
+  "source_modalities": {
+    "camera": 1,
+    "lidar": 2,
+    "map": 4,
+    "traffic_signal": 5,
+    "trajectory": 3
+  },
+  "title": "GeoProof-V2X Evidence Token Interface v0.1",
+  "token_types": {
+    "camera_spatial_region": 1,
+    "lidar_bev_region": 2,
+    "map_feature": 4,
+    "traffic_signal_state": 5,
+    "trajectory_state": 3
+  },
+  "type": "object"
+}

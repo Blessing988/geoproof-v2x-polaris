@@ -1,0 +1,2263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geoproof-v2x.local/schemas/geoproof_distributed_training_manifest_v0_1.schema.json",
+  "title": "GeoProof Distributed Training Run Manifest v0.1.0",
+  "description": "Publish-last immutable identity for one bounded M2E distributed validation run. Raw materialized-file hashes and semantic canonical-JSON hashes are distinct, explicitly labeled representations.",
+  "x-geoproof-canonical-identity": {
+    "manifest_digest_scheme": "canonical_json_line_self_null_v1",
+    "manifest_digest_preimage": "Complete manifest with manifest_digest set to JSON null, serialized as sorted-key compact finite UTF-8 JSON with one final LF.",
+    "raw_checkout_sha256_scheme": "sha256_raw_checkout_file_bytes_v1",
+    "raw_artifact_sha256_scheme": "sha256_raw_artifact_file_bytes_v1",
+    "canonical_json_sha256_scheme": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1",
+    "normalization_policy": "No raw-file digest performs line-ending or other byte normalization. Canonical JSON identities are separately parsed semantic representations."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_id",
+    "manifest_version",
+    "run_id",
+    "scaling_study_id",
+    "created_utc",
+    "outcome",
+    "manifest_digest_scheme",
+    "manifest_digest",
+    "implementation",
+    "artifact_producer_identity",
+    "runner_invocation_identity",
+    "runtime",
+    "topology",
+    "conditional_scale_gate",
+    "scaling_evidence",
+    "mode_gate_evidence",
+    "mode_gate_evidence_sha256",
+    "mode_gate_evidence_sha256_scheme",
+    "measured_workload_schedule_evidence",
+    "measured_workload_schedule_evidence_sha256",
+    "measured_workload_schedule_evidence_sha256_scheme",
+    "equivalence_oracle_binding",
+    "equivalence_observed_bundle_binding",
+    "equivalence_full_scan_evidence",
+    "distributed_checkpoint_closure",
+    "persistence_stream",
+    "policies",
+    "workload",
+    "identity_files",
+    "frozen_interfaces",
+    "siglip2_identity",
+    "topology_result_artifact",
+    "result_artifacts",
+    "rank_result_artifacts",
+    "nonclaims"
+  ],
+  "properties": {
+    "format_id": {
+      "const": "geoproof-distributed-training-run-manifest-canonical-json-v1"
+    },
+    "manifest_version": {"const": "0.1.0"},
+    "run_id": {"$ref": "#/$defs/run_study_id"},
+    "scaling_study_id": {"$ref": "#/$defs/run_study_id"},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "outcome": {"enum": ["pass", "fail"]},
+    "manifest_digest_scheme": {"const": "canonical_json_line_self_null_v1"},
+    "manifest_digest": {"$ref": "#/$defs/sha256"},
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "git_commit_sha",
+        "git_dirty",
+        "changed_paths",
+        "untracked_paths",
+        "predecessor_m2d_tag",
+        "predecessor_m2d_report_commit",
+        "predecessor_m2d_implementation_commit"
+      ],
+      "properties": {
+        "git_commit_sha": {"$ref": "#/$defs/git_sha"},
+        "git_dirty": {"const": false},
+        "changed_paths": {"type": "array", "maxItems": 0},
+        "untracked_paths": {"type": "array", "maxItems": 0},
+        "predecessor_m2d_tag": {"const": "milestone-2d-training-readiness"},
+        "predecessor_m2d_report_commit": {
+          "const": "812ea6aee6db343225f189e2fc1349c856c7708d"
+        },
+        "predecessor_m2d_implementation_commit": {
+          "const": "94a8ae64bd14986bcc5c95bae2b7d268c4f9ce86"
+        }
+      }
+    },
+    "artifact_producer_identity": {"$ref": "#/$defs/producer_identity"},
+    "runner_invocation_identity": {
+      "$ref": "#/$defs/runner_invocation_identity"
+    },
+    "distributed_checkpoint_closure": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/distributed_checkpoint_closure"}
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "torch_version",
+        "torch_xpu_build",
+        "backend",
+        "device_type",
+        "launcher_runtime",
+        "launcher_policy_id",
+        "rendezvous",
+        "pbs_job_id",
+        "pbs_queue",
+        "pbs_select",
+        "pbs_place",
+        "cpu_binding",
+        "oneapi_device_selector",
+        "ze_flat_device_hierarchy"
+      ],
+      "properties": {
+        "torch_version": {"type": "string", "minLength": 1},
+        "torch_xpu_build": {"type": ["string", "null"]},
+        "backend": {"enum": ["xccl", "gloo"]},
+        "device_type": {"enum": ["xpu", "cpu"]},
+        "launcher_runtime": {"$ref": "#/$defs/stable_id"},
+        "launcher_policy_id": {"$ref": "#/$defs/stable_id"},
+        "rendezvous": {"$ref": "#/$defs/rendezvous"},
+        "pbs_job_id": {"type": ["string", "null"]},
+        "pbs_queue": {"type": ["string", "null"], "minLength": 1},
+        "pbs_select": {"type": ["string", "null"], "minLength": 1},
+        "pbs_place": {"type": ["string", "null"], "minLength": 1},
+        "cpu_binding": {"type": ["string", "null"], "minLength": 1},
+        "oneapi_device_selector": {"type": ["string", "null"]},
+        "ze_flat_device_hierarchy": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"backend": {"const": "xccl"}}},
+          "then": {
+            "properties": {
+              "pbs_job_id": {"type": "string", "minLength": 1},
+              "pbs_queue": {"type": "string", "minLength": 1},
+              "pbs_select": {"type": "string", "minLength": 1},
+              "pbs_place": {"type": "string", "minLength": 1},
+              "cpu_binding": {"type": "string", "minLength": 1},
+              "device_type": {"const": "xpu"},
+              "launcher_runtime": {"const": "pmi_mpiexec"},
+              "launcher_policy_id": {
+                "const": "mpiexec_pals_one_process_per_xpu_tile_v1"
+              },
+              "oneapi_device_selector": {"const": "level_zero:gpu"},
+              "ze_flat_device_hierarchy": {"const": "FLAT"},
+              "rendezvous": {
+                "properties": {
+                  "backend": {"const": "xccl"},
+                  "master_addr_source": {"const": "pbs_nodefile_first_hostname_v1"},
+                  "master_port_policy_id": {"const": "pbs_job_numeric_tail_plus_phase_steps_v1"}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "device_type": {"const": "cpu"},
+              "launcher_runtime": {"const": "torchrun_or_spawn"},
+              "oneapi_device_selector": {"const": null},
+              "ze_flat_device_hierarchy": {"const": null},
+              "rendezvous": {"properties": {"backend": {"const": "gloo"}}}
+            }
+          }
+        }
+      ]
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_size",
+        "node_count",
+        "processes_per_node",
+        "one_process_per_xpu",
+        "contiguous_global_ranks",
+        "unique_local_ranks",
+        "unique_device_bindings",
+        "device_binding_scope",
+        "ranks",
+        "topology_digest",
+        "topology_digest_scheme"
+      ],
+      "properties": {
+        "world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "node_count": {"type": "integer", "minimum": 1, "maximum": 8},
+        "processes_per_node": {"type": "integer", "minimum": 1, "maximum": 12},
+        "one_process_per_xpu": {"type": "boolean"},
+        "contiguous_global_ranks": {"const": true},
+        "unique_local_ranks": {"const": true},
+        "unique_device_bindings": {"const": true},
+        "device_binding_scope": {
+          "enum": ["physical_xpu_tile", "logical_cpu_process"]
+        },
+        "ranks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 96,
+          "items": {"$ref": "#/$defs/rank_topology"}
+        },
+        "topology_digest": {"$ref": "#/$defs/sha256"},
+        "topology_digest_scheme": {"const": "canonical_json_compact_utf8_v1"}
+      }
+    },
+    "conditional_scale_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "required",
+        "approved",
+        "approval_id",
+        "predecessor_world_size",
+        "predecessor_manifest_path",
+        "predecessor_manifest_raw_sha256",
+        "predecessor_manifest_raw_sha256_scheme",
+        "predecessor_manifest_digest",
+        "predecessor_scaling_evidence_sha256",
+        "predecessor_measured_interval_count",
+        "predecessor_reference_measured_interval_count",
+        "predecessor_parallel_efficiency"
+      ],
+      "properties": {
+        "policy_id": {
+          "const": "explicit_approval_after_measured_comparable_predecessor_efficiency_v1"
+        },
+        "required": {"type": "boolean"},
+        "approved": {"type": "boolean"},
+        "approval_id": {
+          "oneOf": [{"$ref": "#/$defs/stable_id"}, {"type": "null"}]
+        },
+        "predecessor_world_size": {"type": ["integer", "null"]},
+        "predecessor_manifest_path": {
+          "oneOf": [{"$ref": "#/$defs/relative_path"}, {"type": "null"}]
+        },
+        "predecessor_manifest_raw_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "predecessor_manifest_raw_sha256_scheme": {
+          "enum": ["sha256_raw_artifact_file_bytes_v1", null]
+        },
+        "predecessor_manifest_digest": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "predecessor_scaling_evidence_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "predecessor_measured_interval_count": {
+          "type": ["integer", "null"],
+          "minimum": 2
+        },
+        "predecessor_reference_measured_interval_count": {
+          "type": ["integer", "null"],
+          "minimum": 2
+        },
+        "predecessor_parallel_efficiency": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "scaling_evidence": {"$ref": "#/$defs/scaling_evidence"},
+    "mode_gate_evidence": {"$ref": "#/$defs/mode_gate_evidence"},
+    "mode_gate_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "mode_gate_evidence_sha256_scheme": {
+      "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+    },
+    "measured_workload_schedule_evidence": {
+      "$ref": "#/$defs/measured_workload_schedule_evidence"
+    },
+    "measured_workload_schedule_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "measured_workload_schedule_evidence_sha256_scheme": {
+      "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+    },
+    "equivalence_oracle_binding": {
+      "oneOf": [
+        {"$ref": "#/$defs/equivalence_bundle_binding"},
+        {"type": "null"}
+      ]
+    },
+    "equivalence_observed_bundle_binding": {
+      "oneOf": [
+        {"$ref": "#/$defs/equivalence_bundle_binding"},
+        {"type": "null"}
+      ]
+    },
+    "equivalence_full_scan_evidence": {
+      "oneOf": [
+        {"$ref": "#/$defs/equivalence_full_scan_evidence"},
+        {"type": "null"}
+      ]
+    },
+    "persistence_stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "key_version",
+        "key_scheme",
+        "key_payload_fields",
+        "native_provenance_payload_fields",
+        "ambiguous_sequence_id_field_forbidden",
+        "persistence_stream_snapshot_binding_scheme",
+        "runner_evidence",
+        "runner_evidence_sha256",
+        "runner_evidence_sha256_scheme"
+      ],
+      "properties": {
+        "policy_id": {"const": "geoproof-m2e-component-scoped-persistent-stream-v1"},
+        "key_version": {"const": "1.0.0"},
+        "key_scheme": {
+          "const": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1"
+        },
+        "key_payload_fields": {
+          "const": [
+            "policy_id",
+            "key_version",
+            "key_scheme",
+            "dataset_id",
+            "product_id",
+            "split",
+            "native_sequence_uid",
+            "training_component_id",
+            "observation_profile_id"
+          ]
+        },
+        "native_provenance_payload_fields": {
+          "const": ["dataset_id", "split", "native_sequence_uid"]
+        },
+        "ambiguous_sequence_id_field_forbidden": {"const": true},
+        "persistence_stream_snapshot_binding_scheme": {
+          "const": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1"
+        },
+        "runner_evidence": {"$ref": "#/$defs/persistence_stream_evidence"},
+        "runner_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "runner_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distributed_config_id",
+        "objective_reduction_policy",
+        "root_family_policy",
+        "mixture_draw_policy",
+        "sequence_ownership_policy",
+        "persistence_stream_policy_id",
+        "persistence_stream_cursor_policy_id",
+        "persistence_stream_checkpoint_policy_id",
+        "persistence_occurrence_reference_scheme",
+        "chronology_policy",
+        "sample_uniqueness_policy",
+        "last_batch_policy",
+        "rank_batch_cardinality_policy",
+        "checkpoint_policy",
+        "same_world_size_resume_only",
+        "learning_rate_scaling"
+      ],
+      "properties": {
+        "distributed_config_id": {
+          "const": "geoproof-m2e-ddp-xccl-persistence-stream-affine-v0.1.0"
+        },
+        "objective_reduction_policy": {
+          "const": "sum_rank_numerators_over_sum_rank_denominators_ddp_average_corrected_v1"
+        },
+        "root_family_policy": {
+          "const": "all_ranks_same_root_family_and_component_v1"
+        },
+        "mixture_draw_policy": {
+          "const": "m2d_typed_root_mixture_global_step_draw_v1"
+        },
+        "sequence_ownership_policy": {
+          "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+        },
+        "persistence_stream_policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "persistence_stream_cursor_policy_id": {
+          "const": "persistence_stream_chronological_cursor_v1"
+        },
+        "persistence_stream_checkpoint_policy_id": {
+          "const": "exact_same_world_size_profile_scoped_stream_state_v1"
+        },
+        "persistence_occurrence_reference_scheme": {
+          "const": "persistence_stream_plus_native_reference_uid_v1"
+        },
+        "chronology_policy": {"const": "strict_authoritative_sequence_order_v1"},
+        "sample_uniqueness_policy": {
+          "const": "canonical_sample_occurrence_global_unique_v1"
+        },
+        "last_batch_policy": {
+          "enum": [
+            "drop_synchronized_unique_tail_v1",
+            "error_on_incomplete_v1",
+            "exact_denominator_aware_unique_uneven_v1"
+          ]
+        },
+        "rank_batch_cardinality_policy": {
+          "enum": [
+            "fixed_world_times_microbatch_v1",
+            "exact_denominator_aware_realized_unique_samples_v1"
+          ]
+        },
+        "checkpoint_policy": {
+          "const": "immutable_rank_artifacts_then_atomic_global_manifest_v1"
+        },
+        "same_world_size_resume_only": {"const": true},
+        "learning_rate_scaling": {"const": "none_during_m2e_validation"}
+      }
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "root_family",
+        "scaling_semantics",
+        "nominal_global_batch_capacity",
+        "realized_global_batch_min",
+        "realized_global_batch_max",
+        "realized_global_batch_sizes",
+        "realized_global_batch_size_source",
+        "per_rank_microbatch_size",
+        "optimizer_steps_planned",
+        "optimizer_steps_executed",
+        "optimizer_steps_maximum",
+        "precision",
+        "backbone_candidate",
+        "resume_phase",
+        "command"
+      ],
+      "properties": {
+        "mode": {"enum": ["reference", "equivalence", "scale", "stability", "resume"]},
+        "root_family": {"enum": ["physical", "trajectory", "mixed"]},
+        "scaling_semantics": {
+          "enum": ["correctness", "strong_scaling", "scaled_batch", "bounded_stability"]
+        },
+        "nominal_global_batch_capacity": {"type": "integer", "minimum": 1},
+        "realized_global_batch_min": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "realized_global_batch_max": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "realized_global_batch_sizes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "realized_global_batch_size_source": {
+          "enum": [
+            "derived_world_times_microbatch_v1",
+            "bound_global_result_batch_cardinality_v1"
+          ]
+        },
+        "per_rank_microbatch_size": {"type": "integer", "minimum": 1},
+        "optimizer_steps_planned": {"type": "integer", "minimum": 0, "maximum": 100},
+        "optimizer_steps_executed": {"type": "integer", "minimum": 0, "maximum": 100},
+        "optimizer_steps_maximum": {"type": "integer", "minimum": 1, "maximum": 100},
+        "precision": {"enum": ["fp32", "bf16_with_declared_fp32_islands"]},
+        "backbone_candidate": {"const": "A_frozen_default"},
+        "resume_phase": {
+          "enum": ["uninterrupted", "save_half", "load_half", null]
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "identity_files": {
+      "type": "array",
+      "minItems": 21,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/file_identity"}
+    },
+    "frozen_interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_contract",
+        "model_input_interface",
+        "evidence_token_interface",
+        "composed_evidence_interface",
+        "world_ledger_interface",
+        "world_ledger_snapshot",
+        "task_head_interface",
+        "objective_registry",
+        "training_checkpoint"
+      ],
+      "properties": {
+        "dataset_contract": {
+          "$ref": "#/$defs/frozen_dataset_contract"
+        },
+        "model_input_interface": {
+          "$ref": "#/$defs/frozen_model_input"
+        },
+        "evidence_token_interface": {
+          "$ref": "#/$defs/frozen_evidence_token"
+        },
+        "composed_evidence_interface": {
+          "$ref": "#/$defs/frozen_composed_evidence"
+        },
+        "world_ledger_interface": {
+          "$ref": "#/$defs/frozen_world_ledger"
+        },
+        "world_ledger_snapshot": {
+          "$ref": "#/$defs/frozen_world_ledger_snapshot"
+        },
+        "task_head_interface": {"$ref": "#/$defs/frozen_task_head"},
+        "objective_registry": {"$ref": "#/$defs/frozen_objective_registry"},
+        "training_checkpoint": {"$ref": "#/$defs/frozen_training_checkpoint"}
+      }
+    },
+    "siglip2_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "revision",
+        "weight_sha256",
+        "weight_sha256_scheme",
+        "weight_size_bytes",
+        "frozen"
+      ],
+      "properties": {
+        "model_id": {"const": "google/siglip2-so400m-patch14-384"},
+        "revision": {"const": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f"},
+        "weight_sha256": {
+          "const": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2"
+        },
+        "weight_sha256_scheme": {"const": "sha256_raw_model_weight_file_bytes_v1"},
+        "weight_size_bytes": {"const": 4544143072},
+        "frozen": {"const": true}
+      }
+    },
+    "topology_result_artifact": {
+      "allOf": [
+        {"$ref": "#/$defs/artifact_identity"},
+        {"properties": {"artifact_kind": {"const": "topology_result"}}}
+      ]
+    },
+    "result_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/artifact_identity"},
+          {"properties": {"artifact_kind": {"const": "global_result"}}}
+        ]
+      }
+    },
+    "rank_result_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 96,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/rank_artifact_identity"}
+    },
+    "nonclaims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full_pretraining_campaign",
+        "foundation_model_accuracy",
+        "benchmark_results",
+        "vlm_or_language_integration",
+        "verifier_work",
+        "fsdp_default",
+        "dataset_mutation"
+      ],
+      "properties": {
+        "full_pretraining_campaign": {"const": false},
+        "foundation_model_accuracy": {"const": false},
+        "benchmark_results": {"const": false},
+        "vlm_or_language_integration": {"const": false},
+        "verifier_work": {"const": false},
+        "fsdp_default": {"const": false},
+        "dataset_mutation": {"const": false}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"runtime": {"properties": {"backend": {"const": "xccl"}}}}
+      },
+      "then": {
+        "properties": {
+          "topology": {
+            "properties": {
+              "one_process_per_xpu": {"const": true},
+              "device_binding_scope": {"const": "physical_xpu_tile"},
+              "ranks": {
+                "items": {
+                  "properties": {
+                    "backend": {"const": "xccl"},
+                    "device_type": {"const": "xpu"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "topology": {
+            "properties": {
+              "one_process_per_xpu": {"const": false},
+              "device_binding_scope": {"const": "logical_cpu_process"},
+              "ranks": {
+                "items": {
+                  "properties": {
+                    "backend": {"const": "gloo"},
+                    "device_type": {"const": "cpu"},
+                    "device_index": {"const": null}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"topology": {"properties": {"world_size": {"const": 48}}}}
+      },
+      "then": {
+        "properties": {
+          "conditional_scale_gate": {
+            "properties": {
+              "required": {"const": true},
+              "approved": {"const": true},
+              "approval_id": {"$ref": "#/$defs/stable_id"},
+              "predecessor_world_size": {"const": 24},
+              "predecessor_manifest_path": {"$ref": "#/$defs/relative_path"},
+              "predecessor_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+              "predecessor_manifest_raw_sha256_scheme": {
+                "const": "sha256_raw_artifact_file_bytes_v1"
+              },
+              "predecessor_manifest_digest": {"$ref": "#/$defs/sha256"},
+              "predecessor_scaling_evidence_sha256": {"$ref": "#/$defs/sha256"},
+              "predecessor_measured_interval_count": {"type": "integer", "minimum": 2},
+              "predecessor_reference_measured_interval_count": {"type": "integer", "minimum": 2},
+              "predecessor_parallel_efficiency": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"topology": {"properties": {"world_size": {"const": 96}}}}
+      },
+      "then": {
+        "properties": {
+          "conditional_scale_gate": {
+            "properties": {
+              "required": {"const": true},
+              "approved": {"const": true},
+              "approval_id": {"$ref": "#/$defs/stable_id"},
+              "predecessor_world_size": {"const": 48},
+              "predecessor_manifest_path": {"$ref": "#/$defs/relative_path"},
+              "predecessor_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+              "predecessor_manifest_raw_sha256_scheme": {
+                "const": "sha256_raw_artifact_file_bytes_v1"
+              },
+              "predecessor_manifest_digest": {"$ref": "#/$defs/sha256"},
+              "predecessor_scaling_evidence_sha256": {"$ref": "#/$defs/sha256"},
+              "predecessor_measured_interval_count": {"type": "integer", "minimum": 2},
+              "predecessor_reference_measured_interval_count": {"type": "integer", "minimum": 2},
+              "predecessor_parallel_efficiency": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "topology": {
+            "properties": {"world_size": {"enum": [1, 2, 12, 24]}}
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "conditional_scale_gate": {
+            "properties": {
+              "required": {"const": false},
+              "approved": {"const": false},
+              "approval_id": {"const": null},
+              "predecessor_world_size": {"const": null},
+              "predecessor_manifest_path": {"const": null},
+              "predecessor_manifest_raw_sha256": {"const": null},
+              "predecessor_manifest_raw_sha256_scheme": {"const": null},
+              "predecessor_manifest_digest": {"const": null},
+              "predecessor_scaling_evidence_sha256": {"const": null},
+              "predecessor_measured_interval_count": {"const": null},
+              "predecessor_reference_measured_interval_count": {"const": null},
+              "predecessor_parallel_efficiency": {"const": null}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workload": {"properties": {"mode": {"const": "resume"}}}
+        }
+      },
+      "then": {
+        "properties": {
+          "workload": {
+            "properties": {
+              "resume_phase": {"enum": ["uninterrupted", "save_half", "load_half"]}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "workload": {"properties": {"resume_phase": {"const": null}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"workload": {"properties": {"mode": {"const": "resume"}}}}},
+      "then": {"properties": {
+        "topology": {"properties": {"world_size": {"enum": [1, 2, 12]}}}
+      }}
+    },
+    {
+      "if": {"properties": {"workload": {"properties": {"mode": {"const": "reference"}}}}},
+      "then": {"properties": {
+        "topology": {"properties": {"world_size": {"const": 1}}},
+        "workload": {"properties": {
+          "scaling_semantics": {"const": "strong_scaling"},
+          "per_rank_microbatch_size": {"const": 2},
+          "optimizer_steps_planned": {"const": 1},
+          "optimizer_steps_executed": {"const": 1}
+        }},
+        "mode_gate_evidence": {"properties": {"gate_kind": {"const": "none"}}},
+        "equivalence_oracle_binding": {
+          "$ref": "#/$defs/equivalence_w1_bundle_binding"
+        },
+        "equivalence_observed_bundle_binding": {"const": null},
+        "equivalence_full_scan_evidence": {"const": null}
+      }}
+    },
+    {
+      "if": {"properties": {"workload": {"properties": {"mode": {"const": "equivalence"}}}}},
+      "then": {"properties": {
+        "topology": {"properties": {"world_size": {"const": 2}}},
+        "workload": {"properties": {
+          "scaling_semantics": {"const": "strong_scaling"},
+          "per_rank_microbatch_size": {"const": 1},
+          "optimizer_steps_planned": {"const": 1},
+          "optimizer_steps_executed": {"const": 1}
+        }},
+        "mode_gate_evidence": {"properties": {"gate_kind": {"const": "equivalence_reference"}}},
+        "equivalence_oracle_binding": {
+          "$ref": "#/$defs/equivalence_w1_bundle_binding"
+        },
+        "equivalence_observed_bundle_binding": {
+          "$ref": "#/$defs/equivalence_w2_bundle_binding"
+        },
+        "equivalence_full_scan_evidence": {
+          "$ref": "#/$defs/equivalence_full_scan_evidence"
+        }
+      }}
+    },
+    {
+      "if": {
+        "properties": {
+          "workload": {
+            "properties": {
+              "mode": {
+                "not": {"enum": ["reference", "equivalence"]}
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "equivalence_oracle_binding": {"const": null},
+          "equivalence_observed_bundle_binding": {"const": null},
+          "equivalence_full_scan_evidence": {"const": null}
+        }
+      }
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "resume"}, "resume_phase": {"enum": ["save_half", "load_half"]}}}
+      }},
+      "then": {"properties": {
+        "distributed_checkpoint_closure": {"$ref": "#/$defs/distributed_checkpoint_closure"}
+      }},
+      "else": {"properties": {"distributed_checkpoint_closure": {"const": null}}}
+    },
+    {
+      "if": {"properties": {"workload": {"properties": {"mode": {"const": "stability"}}}}},
+      "then": {"properties": {
+        "topology": {"properties": {"world_size": {"const": 12}}},
+        "workload": {"properties": {
+          "root_family": {"const": "mixed"},
+          "scaling_semantics": {"const": "bounded_stability"},
+          "per_rank_microbatch_size": {"const": 1},
+          "optimizer_steps_planned": {"minimum": 3},
+          "optimizer_steps_executed": {"minimum": 3}
+        }},
+        "mode_gate_evidence": {"properties": {"gate_kind": {"const": "stability_correctness"}}}
+      }}
+    },
+    {
+      "if": {"properties": {"workload": {"properties": {"mode": {"const": "scale"}}}}},
+      "then": {"properties": {"workload": {"properties": {
+        "optimizer_steps_planned": {"minimum": 3},
+        "optimizer_steps_executed": {"minimum": 3}
+      }}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "scale"}}},
+        "topology": {"properties": {"world_size": {"const": 1}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {
+        "gate_kind": {"const": "scale_stage_predecessor"},
+        "reference_manifests": {"prefixItems": [{"properties": {"role": {"const": "scale_w1_reference_predecessor"}}}]},
+        "reference_global_results": {"prefixItems": [{"properties": {"role": {"const": "scale_w1_reference_predecessor"}}}]}
+      }}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "scale"}}},
+        "topology": {"properties": {"world_size": {"enum": [2, 12]}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {
+        "gate_kind": {"const": "scale_stage_predecessor"},
+        "reference_manifests": {"prefixItems": [{"properties": {"role": {"const": "scale_w2_equivalence_predecessor"}}}]},
+        "reference_global_results": {"prefixItems": [{"properties": {"role": {"const": "scale_w2_equivalence_predecessor"}}}]}
+      }}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "scale"}}},
+        "topology": {"properties": {"world_size": {"enum": [24, 48, 96]}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {
+        "gate_kind": {"const": "scale_stage_predecessor"},
+        "reference_manifests": {"prefixItems": [{"properties": {"role": {"const": "scale_lower_world_reference"}}}]},
+        "reference_global_results": {"prefixItems": [{"properties": {"role": {"const": "scale_lower_world_reference"}}}]}
+      }}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "resume"}, "resume_phase": {"const": "uninterrupted"}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {"gate_kind": {"const": "resume_uninterrupted"}}}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "resume"}, "resume_phase": {"const": "save_half"}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {"gate_kind": {"const": "resume_save_half"}}}}}
+    },
+    {
+      "if": {"properties": {
+        "workload": {"properties": {"mode": {"const": "resume"}, "resume_phase": {"const": "load_half"}}}
+      }},
+      "then": {"properties": {"mode_gate_evidence": {"properties": {"gate_kind": {"const": "resume_load_half"}}}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "workload": {"properties": {"mode": {"const": "scale"}}},
+          "topology": {"properties": {"world_size": {"enum": [24, 48, 96]}}}
+        }
+      },
+      "then": {
+        "properties": {
+          "scaling_evidence": {
+            "properties": {
+              "comparison_required": {"const": true},
+              "comparable": {"const": true},
+              "reference_manifest_path": {"$ref": "#/$defs/relative_path"},
+              "reference_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+              "reference_manifest_raw_sha256_scheme": {
+                "const": "sha256_raw_artifact_file_bytes_v1"
+              },
+              "reference_manifest_digest": {"$ref": "#/$defs/sha256"},
+              "current_measurement": {"$ref": "#/$defs/scaling_measurement"},
+              "reference_measurement": {"$ref": "#/$defs/scaling_measurement"},
+              "speedup": {"type": "number", "exclusiveMinimum": 0},
+              "parallel_efficiency": {"type": "number", "exclusiveMinimum": 0},
+              "comparability": {"$ref": "#/$defs/scaling_comparability"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "policies": {
+            "properties": {
+              "last_batch_policy": {
+                "const": "exact_denominator_aware_unique_uneven_v1"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "policies": {
+            "properties": {
+              "rank_batch_cardinality_policy": {
+                "const": "exact_denominator_aware_realized_unique_samples_v1"
+              }
+            }
+          },
+          "workload": {
+            "properties": {
+              "realized_global_batch_size_source": {
+                "const": "bound_global_result_batch_cardinality_v1"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "policies": {
+            "properties": {
+              "rank_batch_cardinality_policy": {
+                "const": "fixed_world_times_microbatch_v1"
+              }
+            }
+          },
+          "workload": {
+            "properties": {
+              "realized_global_batch_size_source": {
+                "const": "derived_world_times_microbatch_v1"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "git_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "stable_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]*$"
+    },
+    "run_study_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)(?:\\.|\\.\\.)(?:/|$))(?!.*\\/$)[^\\u0000-\\u001f]+$"
+    },
+    "producer_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_identity", "git_commit_sha", "git_dirty"],
+      "properties": {
+        "repository_identity": {"const": "GeoProof-V2X"},
+        "git_commit_sha": {"$ref": "#/$defs/git_sha"},
+        "git_dirty": {"const": false}
+      }
+    },
+    "runner_invocation_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "argv_sha256", "argument_count"],
+      "properties": {
+        "scheme": {
+          "const": "canonical_compact_json_runner_sys_argv_tail_sha256_v1"
+        },
+        "argv_sha256": {"$ref": "#/$defs/sha256"},
+        "argument_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "artifact_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "scaling_study_id",
+        "mode",
+        "root_family",
+        "scaling_semantics",
+        "world_size",
+        "optimizer_steps",
+        "per_rank_microbatch_size",
+        "device_type",
+        "backend",
+        "precision",
+        "resume_phase",
+        "conditional_scale_approval_id",
+        "persistence_stream_policy_id",
+        "persistence_stream_key_version",
+        "persistence_stream_key_scheme",
+        "sequence_ownership_policy_id",
+        "persistence_stream_cursor_policy_id",
+        "persistence_stream_checkpoint_policy_id",
+        "persistence_occurrence_reference_scheme",
+        "objective_reduction_policy_id"
+      ],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/run_study_id"},
+        "scaling_study_id": {"$ref": "#/$defs/run_study_id"},
+        "mode": {
+          "enum": ["reference", "equivalence", "scale", "stability", "resume"]
+        },
+        "root_family": {"enum": ["physical", "trajectory", "mixed"]},
+        "scaling_semantics": {
+          "enum": ["strong_scaling", "scaled_batch", "bounded_stability"]
+        },
+        "world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "optimizer_steps": {"type": "integer", "minimum": 1, "maximum": 100},
+        "per_rank_microbatch_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "device_type": {"enum": ["xpu", "cpu"]},
+        "backend": {"enum": ["xccl", "gloo"]},
+        "precision": {"enum": ["bf16", "fp32"]},
+        "resume_phase": {
+          "enum": ["uninterrupted", "save_half", "load_half", null]
+        },
+        "conditional_scale_approval_id": {
+          "oneOf": [{"$ref": "#/$defs/stable_id"}, {"type": "null"}]
+        },
+        "persistence_stream_policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "persistence_stream_key_version": {"const": "1.0.0"},
+        "persistence_stream_key_scheme": {
+          "const": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1"
+        },
+        "sequence_ownership_policy_id": {
+          "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+        },
+        "persistence_stream_cursor_policy_id": {
+          "const": "persistence_stream_chronological_cursor_v1"
+        },
+        "persistence_stream_checkpoint_policy_id": {
+          "const": "exact_same_world_size_profile_scoped_stream_state_v1"
+        },
+        "persistence_occurrence_reference_scheme": {
+          "const": "persistence_stream_plus_native_reference_uid_v1"
+        },
+        "objective_reduction_policy_id": {
+          "const": "sum_rank_numerators_over_sum_rank_denominators_ddp_average_corrected_v1"
+        }
+      }
+    },
+    "equivalence_siglip2_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "revision", "weight_sha256", "weight_size_bytes"],
+      "properties": {
+        "model_id": {"const": "google/siglip2-so400m-patch14-384"},
+        "revision": {"const": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f"},
+        "weight_sha256": {
+          "const": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2"
+        },
+        "weight_size_bytes": {"const": 4544143072}
+      }
+    },
+    "equivalence_bundle_surface_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tensor_count", "element_count"],
+      "properties": {
+        "tensor_count": {"type": "integer", "minimum": 0},
+        "element_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "equivalence_bundle_surface_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predictions", "gradients", "parameters", "optimizer"],
+      "properties": {
+        "predictions": {"$ref": "#/$defs/equivalence_bundle_surface_count"},
+        "gradients": {"$ref": "#/$defs/equivalence_bundle_surface_count"},
+        "parameters": {"$ref": "#/$defs/equivalence_bundle_surface_count"},
+        "optimizer": {"$ref": "#/$defs/equivalence_bundle_surface_count"}
+      }
+    },
+    "equivalence_bundle_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format_id",
+        "policy_id",
+        "run_id",
+        "scaling_study_id",
+        "bundle_role",
+        "producer_identity",
+        "artifact_contract",
+        "producer_tool_repository_relative_path",
+        "world_size",
+        "optimizer_steps",
+        "captured_global_steps",
+        "repository_relative_index_path",
+        "index_size_bytes",
+        "index_raw_sha256",
+        "index_raw_sha256_scheme",
+        "index_canonical_sha256",
+        "index_canonical_sha256_scheme",
+        "member_count",
+        "member_element_count",
+        "member_total_size_bytes",
+        "member_inventory_canonical_sha256",
+        "member_inventory_canonical_sha256_scheme",
+        "surface_counts",
+        "loader_policy_id",
+        "raw_tensor_encoding_scheme",
+        "frozen_siglip2_excluded",
+        "siglip2_identity"
+      ],
+      "properties": {
+        "format_id": {"const": "geoproof.m2e.full_tensor_equivalence_oracle.v1"},
+        "policy_id": {
+          "const": "full_elementwise_w1_b2_vs_w2_b1_equivalence_v1"
+        },
+        "run_id": {"$ref": "#/$defs/run_study_id"},
+        "scaling_study_id": {"$ref": "#/$defs/run_study_id"},
+        "bundle_role": {"enum": ["w1_reference", "w2_observed"]},
+        "producer_identity": {"$ref": "#/$defs/producer_identity"},
+        "artifact_contract": {"$ref": "#/$defs/artifact_contract"},
+        "producer_tool_repository_relative_path": {
+          "const": "tools/validate_m2e_distributed_training.py"
+        },
+        "world_size": {"enum": [1, 2]},
+        "optimizer_steps": {"const": 1},
+        "captured_global_steps": {"const": [0]},
+        "repository_relative_index_path": {"$ref": "#/$defs/relative_path"},
+        "index_size_bytes": {"type": "integer", "minimum": 1},
+        "index_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "index_raw_sha256_scheme": {
+          "const": "sha256_raw_equivalence_tensor_bundle_index_file_bytes_v1"
+        },
+        "index_canonical_sha256": {"$ref": "#/$defs/sha256"},
+        "index_canonical_sha256_scheme": {
+          "const": "canonical_json_compact_utf8_v1"
+        },
+        "member_count": {"type": "integer", "minimum": 1},
+        "member_element_count": {"type": "integer", "minimum": 0},
+        "member_total_size_bytes": {"type": "integer", "minimum": 0},
+        "member_inventory_canonical_sha256": {"$ref": "#/$defs/sha256"},
+        "member_inventory_canonical_sha256_scheme": {
+          "const": "canonical_json_compact_utf8_v1"
+        },
+        "surface_counts": {"$ref": "#/$defs/equivalence_bundle_surface_counts"},
+        "loader_policy_id": {
+          "const": "canonical_json_index_raw_tensor_members_no_pickle_v1"
+        },
+        "raw_tensor_encoding_scheme": {
+          "const": "torch_dtype_shape_c_contiguous_little_endian_bytes_v1"
+        },
+        "frozen_siglip2_excluded": {"const": true},
+        "siglip2_identity": {"$ref": "#/$defs/equivalence_siglip2_identity"}
+      }
+    },
+    "equivalence_w1_bundle_binding": {
+      "allOf": [
+        {"$ref": "#/$defs/equivalence_bundle_binding"},
+        {
+          "properties": {
+            "bundle_role": {"const": "w1_reference"},
+            "world_size": {"const": 1},
+            "artifact_contract": {
+              "properties": {
+                "mode": {"const": "reference"},
+                "world_size": {"const": 1},
+                "optimizer_steps": {"const": 1},
+                "per_rank_microbatch_size": {"const": 2}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "equivalence_w2_bundle_binding": {
+      "allOf": [
+        {"$ref": "#/$defs/equivalence_bundle_binding"},
+        {
+          "properties": {
+            "bundle_role": {"const": "w2_observed"},
+            "world_size": {"const": 2},
+            "artifact_contract": {
+              "properties": {
+                "mode": {"const": "equivalence"},
+                "world_size": {"const": 2},
+                "optimizer_steps": {"const": 1},
+                "per_rank_microbatch_size": {"const": 1}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "equivalence_scan_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_tensor_count",
+        "reference_element_count",
+        "observed_tensor_count",
+        "observed_element_count",
+        "comparison_tensor_count",
+        "comparison_element_count",
+        "violation_count",
+        "maximum_absolute_error",
+        "maximum_relative_error",
+        "passed"
+      ],
+      "properties": {
+        "reference_tensor_count": {"type": "integer", "minimum": 0},
+        "reference_element_count": {"type": "integer", "minimum": 0},
+        "observed_tensor_count": {"type": "integer", "minimum": 0},
+        "observed_element_count": {"type": "integer", "minimum": 0},
+        "comparison_tensor_count": {"type": "integer", "minimum": 0},
+        "comparison_element_count": {"type": "integer", "minimum": 0},
+        "violation_count": {"const": 0},
+        "maximum_absolute_error": {"type": "number", "minimum": 0},
+        "maximum_relative_error": {"type": "number", "minimum": 0},
+        "passed": {"const": true}
+      }
+    },
+    "equivalence_full_scan_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "status",
+        "reference_index_raw_sha256",
+        "observed_index_raw_sha256",
+        "full_tensor_scan_performed",
+        "logical_tensor_coverage_exact",
+        "shared_tensor_rank_coverage_exact",
+        "shared_tensor_rank_consensus",
+        "prediction_global_sample_coverage_exact",
+        "prediction_identity_equal",
+        "prediction_capture_phase",
+        "optimizer_structure_equal",
+        "gradient_presence_equal",
+        "frozen_siglip2_excluded",
+        "raw_tensor_encoding_scheme",
+        "comparison_chunk_element_maximum",
+        "absolute_tolerance",
+        "relative_tolerance",
+        "relative_denominator_epsilon",
+        "relative_denominator_policy",
+        "element_pass_policy",
+        "surfaces",
+        "total_comparison_tensor_count",
+        "total_comparison_element_count",
+        "total_violation_count"
+      ],
+      "properties": {
+        "policy_id": {
+          "const": "full_elementwise_w1_b2_vs_w2_b1_equivalence_v1"
+        },
+        "status": {"const": "pass"},
+        "reference_index_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_index_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "full_tensor_scan_performed": {"const": true},
+        "logical_tensor_coverage_exact": {"const": true},
+        "shared_tensor_rank_coverage_exact": {"const": true},
+        "shared_tensor_rank_consensus": {"const": true},
+        "prediction_global_sample_coverage_exact": {"const": true},
+        "prediction_identity_equal": {"const": true},
+        "prediction_capture_phase": {
+          "const": "post_optimizer_step_no_grad_eval_with_rng_and_buffers_restored_v1"
+        },
+        "optimizer_structure_equal": {"const": true},
+        "gradient_presence_equal": {"const": true},
+        "frozen_siglip2_excluded": {"const": true},
+        "raw_tensor_encoding_scheme": {
+          "const": "torch_dtype_shape_c_contiguous_little_endian_bytes_v1"
+        },
+        "comparison_chunk_element_maximum": {"const": 1048576},
+        "absolute_tolerance": {"const": 0.00001},
+        "relative_tolerance": {"const": 0.00005},
+        "relative_denominator_epsilon": {"const": 1e-12},
+        "relative_denominator_policy": {
+          "const": "max_abs_expected_observed_or_epsilon_v1"
+        },
+        "element_pass_policy": {
+          "const": "absolute_within_tolerance_or_relative_within_tolerance_v1"
+        },
+        "surfaces": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["predictions", "gradients", "parameters", "optimizer"],
+          "properties": {
+            "predictions": {"$ref": "#/$defs/equivalence_scan_surface"},
+            "gradients": {"$ref": "#/$defs/equivalence_scan_surface"},
+            "parameters": {"$ref": "#/$defs/equivalence_scan_surface"},
+            "optimizer": {"$ref": "#/$defs/equivalence_scan_surface"}
+          }
+        },
+        "total_comparison_tensor_count": {"type": "integer", "minimum": 0},
+        "total_comparison_element_count": {"type": "integer", "minimum": 0},
+        "total_violation_count": {"const": 0}
+      }
+    },
+    "measured_workload_schedule_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "measured_interval_count",
+        "ordered_intervals",
+        "canonical_json_sha256"
+      ],
+      "properties": {
+        "scheme": {
+          "const": "ordered_post_warmup_measured_component_root_intervals_v1"
+        },
+        "measured_interval_count": {"type": "integer", "minimum": 0},
+        "ordered_intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["global_step", "component_id", "root_type"],
+            "properties": {
+              "global_step": {"type": "integer", "minimum": 0},
+              "component_id": {"$ref": "#/$defs/stable_id"},
+              "root_type": {
+                "enum": ["cooperative_physical", "trajectory_native"]
+              }
+            }
+          }
+        },
+        "canonical_json_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "mode_reference_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role", "path", "size_bytes", "raw_artifact_sha256",
+        "raw_artifact_sha256_scheme", "manifest_digest",
+        "manifest_digest_scheme", "run_id", "scaling_study_id",
+        "world_size", "mode", "resume_phase"
+      ],
+      "properties": {
+        "role": {"$ref": "#/$defs/stable_id"},
+        "path": {"$ref": "#/$defs/relative_path"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "raw_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_artifact_sha256_scheme": {
+          "const": "sha256_raw_artifact_file_bytes_v1"
+        },
+        "manifest_digest": {"$ref": "#/$defs/sha256"},
+        "manifest_digest_scheme": {"const": "canonical_json_line_self_null_v1"},
+        "run_id": {"$ref": "#/$defs/run_study_id"},
+        "scaling_study_id": {"$ref": "#/$defs/run_study_id"},
+        "world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "mode": {"enum": ["reference", "equivalence", "scale", "stability", "resume"]},
+        "resume_phase": {"enum": ["uninterrupted", "save_half", "load_half", null]}
+      }
+    },
+    "mode_reference_global_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role", "path", "payload_schema_id", "artifact_kind", "size_bytes",
+        "raw_artifact_sha256", "raw_artifact_sha256_scheme",
+        "canonical_json_sha256", "canonical_json_sha256_scheme", "run_id",
+        "scaling_study_id", "world_size", "mode", "resume_phase"
+      ],
+      "properties": {
+        "role": {"$ref": "#/$defs/stable_id"},
+        "path": {"$ref": "#/$defs/relative_path"},
+        "payload_schema_id": {"$ref": "#/$defs/stable_id"},
+        "artifact_kind": {"const": "global_result"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "raw_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_artifact_sha256_scheme": {
+          "const": "sha256_raw_artifact_file_bytes_v1"
+        },
+        "canonical_json_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_json_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "run_id": {"$ref": "#/$defs/run_study_id"},
+        "scaling_study_id": {"$ref": "#/$defs/run_study_id"},
+        "world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "mode": {"enum": ["reference", "equivalence", "scale", "stability", "resume"]},
+        "resume_phase": {"enum": ["uninterrupted", "save_half", "load_half", null]}
+      }
+    },
+    "mode_checkpoint_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_relative_path", "size_bytes", "raw_artifact_sha256",
+        "raw_artifact_sha256_scheme", "manifest_digest",
+        "manifest_digest_scheme", "checkpoint_id"
+      ],
+      "properties": {
+        "repository_relative_path": {"$ref": "#/$defs/relative_path"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "raw_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_artifact_sha256_scheme": {
+          "const": "sha256_raw_distributed_checkpoint_manifest_file_bytes_v1"
+        },
+        "manifest_digest": {"$ref": "#/$defs/sha256"},
+        "manifest_digest_scheme": {"const": "canonical_json_line_self_null_v1"},
+        "checkpoint_id": {"$ref": "#/$defs/stable_id"}
+      }
+    },
+    "mode_gate_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_kind", "required", "artifact_closure_reverified",
+        "reference_manifests", "reference_global_results", "checkpoint_binding"
+      ],
+      "properties": {
+        "gate_kind": {
+          "enum": [
+            "none", "equivalence_reference", "resume_uninterrupted",
+            "resume_save_half", "resume_load_half", "stability_correctness",
+            "scale_stage_predecessor"
+          ]
+        },
+        "required": {"type": "boolean"},
+        "artifact_closure_reverified": {"type": "boolean"},
+        "reference_manifests": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/mode_reference_manifest"}
+        },
+        "reference_global_results": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/mode_reference_global_result"}
+        },
+        "checkpoint_binding": {
+          "oneOf": [{"$ref": "#/$defs/mode_checkpoint_binding"}, {"type": "null"}]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"gate_kind": {"const": "none"}}},
+          "then": {"properties": {
+            "required": {"const": false},
+            "artifact_closure_reverified": {"const": false},
+            "reference_manifests": {"maxItems": 0},
+            "reference_global_results": {"maxItems": 0},
+            "checkpoint_binding": {"const": null}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "resume_uninterrupted"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"enum": ["resume_w1_reference_predecessor", "resume_w2_equivalence_predecessor", "resume_w12_physical_correctness_predecessor"]}}}]},
+            "reference_global_results": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"enum": ["resume_w1_reference_predecessor", "resume_w2_equivalence_predecessor", "resume_w12_physical_correctness_predecessor"]}}}]},
+            "checkpoint_binding": {"const": null}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "equivalence_reference"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"const": "equivalence_w1_reference"}}}]},
+            "reference_global_results": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"const": "equivalence_w1_reference"}}}]},
+            "checkpoint_binding": {"const": null}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "scale_stage_predecessor"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"enum": ["scale_w1_reference_predecessor", "scale_w2_equivalence_predecessor", "scale_lower_world_reference"]}}}]},
+            "reference_global_results": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"enum": ["scale_w1_reference_predecessor", "scale_w2_equivalence_predecessor", "scale_lower_world_reference"]}}}]},
+            "checkpoint_binding": {"const": null}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "stability_correctness"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 2, "maxItems": 2, "prefixItems": [
+              {"properties": {"role": {"const": "stability_w12_physical_correctness_predecessor"}}},
+              {"properties": {"role": {"const": "stability_w12_trajectory_correctness_predecessor"}}}
+            ]},
+            "reference_global_results": {"minItems": 2, "maxItems": 2, "prefixItems": [
+              {"properties": {"role": {"const": "stability_w12_physical_correctness_predecessor"}}},
+              {"properties": {"role": {"const": "stability_w12_trajectory_correctness_predecessor"}}}
+            ]},
+            "checkpoint_binding": {"const": null}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "resume_save_half"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"const": "resume_uninterrupted_reference"}}}]},
+            "reference_global_results": {"minItems": 1, "maxItems": 1, "prefixItems": [{"properties": {"role": {"const": "resume_uninterrupted_reference"}}}]},
+            "checkpoint_binding": {"$ref": "#/$defs/mode_checkpoint_binding"}
+          }}
+        },
+        {
+          "if": {"properties": {"gate_kind": {"const": "resume_load_half"}}},
+          "then": {"properties": {
+            "required": {"const": true},
+            "artifact_closure_reverified": {"const": true},
+            "reference_manifests": {"minItems": 2, "maxItems": 2, "prefixItems": [
+              {"properties": {"role": {"const": "resume_uninterrupted_reference"}}},
+              {"properties": {"role": {"const": "resume_save_half_predecessor"}}}
+            ]},
+            "reference_global_results": {"minItems": 2, "maxItems": 2, "prefixItems": [
+              {"properties": {"role": {"const": "resume_uninterrupted_reference"}}},
+              {"properties": {"role": {"const": "resume_save_half_predecessor"}}}
+            ]},
+            "checkpoint_binding": {"$ref": "#/$defs/mode_checkpoint_binding"}
+          }}
+        }
+      ]
+    },
+    "rendezvous": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "init_method",
+        "master_addr",
+        "master_port",
+        "master_addr_source",
+        "master_port_policy_id"
+      ],
+      "properties": {
+        "backend": {"enum": ["xccl", "gloo"]},
+        "init_method": {"const": "env://"},
+        "master_addr": {"type": "string", "minLength": 1},
+        "master_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "master_addr_source": {"$ref": "#/$defs/stable_id"},
+        "master_port_policy_id": {"$ref": "#/$defs/stable_id"}
+      }
+    },
+    "scaling_measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured_interval_count",
+        "realized_sample_count",
+        "measured_seconds",
+        "samples_per_second"
+      ],
+      "properties": {
+        "measured_interval_count": {"type": "integer", "minimum": 0},
+        "realized_sample_count": {"type": "integer", "minimum": 0},
+        "measured_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "samples_per_second": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "scaling_comparability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "git_commit_sha",
+        "root_family",
+        "scaling_semantics",
+        "per_rank_microbatch_size",
+        "precision",
+        "backbone_candidate",
+        "last_batch_policy",
+        "persistence_stream_policy_id",
+        "objective_reduction_policy_id",
+        "optimizer_steps_executed",
+        "measured_interval_count",
+        "measured_workload_schedule_sha256"
+      ],
+      "properties": {
+        "git_commit_sha": {"$ref": "#/$defs/git_sha"},
+        "root_family": {"enum": ["physical", "trajectory", "mixed"]},
+        "scaling_semantics": {"const": "scaled_batch"},
+        "per_rank_microbatch_size": {"type": "integer", "minimum": 1},
+        "precision": {"const": "bf16_with_declared_fp32_islands"},
+        "backbone_candidate": {"const": "A_frozen_default"},
+        "last_batch_policy": {
+          "enum": [
+            "drop_synchronized_unique_tail_v1",
+            "error_on_incomplete_v1",
+            "exact_denominator_aware_unique_uneven_v1"
+          ]
+        },
+        "persistence_stream_policy_id": {
+          "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+        },
+        "objective_reduction_policy_id": {
+          "const": "sum_rank_numerators_over_sum_rank_denominators_ddp_average_corrected_v1"
+        },
+        "optimizer_steps_executed": {"type": "integer", "minimum": 1},
+        "measured_interval_count": {"type": "integer", "minimum": 2},
+        "measured_workload_schedule_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "scaling_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison_required",
+        "comparable",
+        "measurement_policy_id",
+        "minimum_measured_intervals",
+        "current_world_size",
+        "reference_world_size",
+        "reference_manifest_path",
+        "reference_manifest_raw_sha256",
+        "reference_manifest_raw_sha256_scheme",
+        "reference_manifest_digest",
+        "current_measurement",
+        "reference_measurement",
+        "current_measured_workload_schedule_sha256",
+        "reference_measured_workload_schedule_sha256",
+        "measured_workload_schedule_equal",
+        "speedup",
+        "parallel_efficiency",
+        "comparability"
+      ],
+      "properties": {
+        "comparison_required": {"type": "boolean"},
+        "comparable": {"type": "boolean"},
+        "measurement_policy_id": {
+          "const": "aggregate_realized_samples_over_primary_synchronized_measured_intervals_v1"
+        },
+        "minimum_measured_intervals": {"const": 2},
+        "current_world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "reference_world_size": {"type": ["integer", "null"]},
+        "reference_manifest_path": {
+          "oneOf": [{"$ref": "#/$defs/relative_path"}, {"type": "null"}]
+        },
+        "reference_manifest_raw_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "reference_manifest_raw_sha256_scheme": {
+          "enum": ["sha256_raw_artifact_file_bytes_v1", null]
+        },
+        "reference_manifest_digest": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "current_measurement": {
+          "oneOf": [{"$ref": "#/$defs/scaling_measurement"}, {"type": "null"}]
+        },
+        "reference_measurement": {
+          "oneOf": [{"$ref": "#/$defs/scaling_measurement"}, {"type": "null"}]
+        },
+        "current_measured_workload_schedule_sha256": {"$ref": "#/$defs/sha256"},
+        "reference_measured_workload_schedule_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "measured_workload_schedule_equal": {"type": "boolean"},
+        "speedup": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "parallel_efficiency": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "comparability": {
+          "oneOf": [{"$ref": "#/$defs/scaling_comparability"}, {"type": "null"}]
+        }
+      }
+    },
+    "persistence_stream_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "key_version",
+        "key_scheme",
+        "key_fields",
+        "native_sequence_identity_fields",
+        "ambiguous_sequence_id_field_present",
+        "native_sequence_uid_rewritten",
+        "component_profile_bindings",
+        "component_profile_binding_sha256",
+        "complete_collision_census",
+        "selected_catalog_collision_audit",
+        "schedule_preflight_by_rank",
+        "schedule_preflight_by_rank_sha256",
+        "sequence_ownership_policy_id",
+        "ownership_state_sha256",
+        "cursor_policy_id",
+        "checkpoint_policy_id",
+        "persistence_stream_snapshot_binding_scheme",
+        "state_cache_policy_id",
+        "occurrence_reference_scheme",
+        "objective_temporal_transition_policy_id",
+        "objective_reduction_policy_id",
+        "consumed_evidence_scope_policy_id",
+        "same_model_parameters_shared_across_streams",
+        "persistence_stream_key_enters_neural_input",
+        "implicit_profile_switch_reset",
+        "cross_profile_mutable_ledger_sharing"
+      ],
+      "properties": {
+        "policy_id": {"const": "geoproof-m2e-component-scoped-persistent-stream-v1"},
+        "key_version": {"const": "1.0.0"},
+        "key_scheme": {
+          "const": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1"
+        },
+        "key_fields": {
+          "const": [
+            "dataset_id",
+            "product_id",
+            "split",
+            "native_sequence_uid",
+            "training_component_id",
+            "observation_profile_id"
+          ]
+        },
+        "native_sequence_identity_fields": {
+          "const": ["dataset_id", "split", "native_sequence_uid"]
+        },
+        "ambiguous_sequence_id_field_present": {"const": false},
+        "native_sequence_uid_rewritten": {"const": false},
+        "component_profile_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "training_component_id",
+              "dataset_id",
+              "product_id",
+              "split",
+              "observation_profile_id",
+              "sequence_capable"
+            ],
+            "properties": {
+              "training_component_id": {"$ref": "#/$defs/stable_id"},
+              "dataset_id": {"type": "string", "minLength": 1},
+              "product_id": {"type": "string", "minLength": 1},
+              "split": {"const": "train"},
+              "observation_profile_id": {"type": "string", "minLength": 1},
+              "sequence_capable": {"type": "boolean"}
+            }
+          }
+        },
+        "component_profile_binding_sha256": {"$ref": "#/$defs/sha256"},
+        "complete_collision_census": {
+          "type": "object",
+          "required": [
+            "persistence_stream_policy_id",
+            "component_count",
+            "owner_review_collision_count",
+            "safe_for_training",
+            "ambiguous_sequence_id_field_present"
+          ],
+          "properties": {
+            "persistence_stream_policy_id": {
+              "const": "geoproof-m2e-component-scoped-persistent-stream-v1"
+            },
+            "component_count": {"const": 17},
+            "owner_review_collision_count": {"const": 0},
+            "safe_for_training": {"const": true},
+            "ambiguous_sequence_id_field_present": {"const": false}
+          }
+        },
+        "selected_catalog_collision_audit": {
+          "type": "object",
+          "required": [
+            "native_sequence_uid_rewritten",
+            "all_selected_native_collisions_have_distinct_streams",
+            "safe_for_component_profile_scoped_state_cache",
+            "owner_policy_review_required"
+          ],
+          "properties": {
+            "native_sequence_uid_rewritten": {"const": false},
+            "all_selected_native_collisions_have_distinct_streams": {"const": true},
+            "safe_for_component_profile_scoped_state_cache": {"const": true},
+            "owner_policy_review_required": {"const": false}
+          }
+        },
+        "schedule_preflight_by_rank": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 96,
+          "items": {
+            "type": "object",
+            "required": [
+              "guard_policy_id",
+              "all_stateful_schedule_transitions_resolve_exactly_one_stream",
+              "prior_current_persistence_stream_mismatch_count",
+              "profile_switch_causes_implicit_reset",
+              "neural_input_contains_persistence_stream_key"
+            ],
+            "properties": {
+              "guard_policy_id": {
+                "const": "fail_closed_exact_persistence_stream_transition_preflight_v1"
+              },
+              "all_stateful_schedule_transitions_resolve_exactly_one_stream": {"const": true},
+              "prior_current_persistence_stream_mismatch_count": {"const": 0},
+              "profile_switch_causes_implicit_reset": {"const": false},
+              "neural_input_contains_persistence_stream_key": {"const": false}
+            }
+          }
+        },
+        "schedule_preflight_by_rank_sha256": {"$ref": "#/$defs/sha256"},
+        "sequence_ownership_policy_id": {
+          "const": "sha256_persistence_stream_affinity_mod_world_size_v1"
+        },
+        "ownership_state_sha256": {"$ref": "#/$defs/sha256"},
+        "cursor_policy_id": {"const": "persistence_stream_chronological_cursor_v1"},
+        "checkpoint_policy_id": {
+          "const": "exact_same_world_size_profile_scoped_stream_state_v1"
+        },
+        "persistence_stream_snapshot_binding_scheme": {
+          "const": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1"
+        },
+        "state_cache_policy_id": {
+          "const": "resident_host_canonical_snapshot_per_persistence_stream_v1"
+        },
+        "occurrence_reference_scheme": {
+          "const": "persistence_stream_plus_native_reference_uid_v1"
+        },
+        "objective_temporal_transition_policy_id": {
+          "const": "same_persistence_stream_only_fail_closed_v1"
+        },
+        "objective_reduction_policy_id": {
+          "const": "sum_rank_numerators_over_sum_rank_denominators_ddp_average_corrected_v1"
+        },
+        "consumed_evidence_scope_policy_id": {
+          "const": "generation_safe_dedup_within_one_persistence_stream_v1"
+        },
+        "same_model_parameters_shared_across_streams": {"const": true},
+        "persistence_stream_key_enters_neural_input": {"const": false},
+        "implicit_profile_switch_reset": {"const": false},
+        "cross_profile_mutable_ledger_sharing": {"const": false}
+      }
+    },
+    "file_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "size_bytes",
+        "content_kind",
+        "raw_checkout_sha256",
+        "raw_checkout_sha256_scheme",
+        "canonical_json_sha256",
+        "canonical_json_sha256_scheme"
+      ],
+      "properties": {
+        "path": {"$ref": "#/$defs/relative_path"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "content_kind": {"enum": ["canonical_json", "opaque_file"]},
+        "raw_checkout_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_checkout_sha256_scheme": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "canonical_json_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "canonical_json_sha256_scheme": {
+          "enum": [
+            "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"content_kind": {"const": "canonical_json"}}},
+          "then": {
+            "properties": {
+              "canonical_json_sha256": {"$ref": "#/$defs/sha256"},
+              "canonical_json_sha256_scheme": {
+                "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "canonical_json_sha256": {"const": null},
+              "canonical_json_sha256_scheme": {"const": null}
+            }
+          }
+        }
+      ]
+    },
+    "artifact_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "payload_schema_id",
+        "artifact_kind",
+        "artifact_contract_sha256",
+        "artifact_contract_sha256_scheme",
+        "resume_phase",
+        "persistence_stream_evidence_sha256",
+        "persistence_stream_evidence_sha256_scheme",
+        "producer_identity_sha256",
+        "producer_identity_sha256_scheme",
+        "mode_gate_evidence_sha256",
+        "mode_gate_evidence_sha256_scheme",
+        "measured_workload_schedule_evidence_sha256",
+        "measured_workload_schedule_evidence_sha256_scheme",
+        "size_bytes",
+        "raw_artifact_sha256",
+        "raw_artifact_sha256_scheme",
+        "canonical_json_sha256",
+        "canonical_json_sha256_scheme"
+      ],
+      "properties": {
+        "path": {"$ref": "#/$defs/relative_path"},
+        "payload_schema_id": {"$ref": "#/$defs/stable_id"},
+        "artifact_kind": {"enum": ["topology_result", "global_result"]},
+        "artifact_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "artifact_contract_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "resume_phase": {
+          "enum": ["uninterrupted", "save_half", "load_half", null]
+        },
+        "persistence_stream_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "persistence_stream_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "producer_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "producer_identity_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "mode_gate_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "mode_gate_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "measured_workload_schedule_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "measured_workload_schedule_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "raw_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_artifact_sha256_scheme": {
+          "const": "sha256_raw_artifact_file_bytes_v1"
+        },
+        "canonical_json_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_json_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        }
+      }
+    },
+    "rank_artifact_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "path",
+        "payload_schema_id",
+        "artifact_kind",
+        "artifact_contract_sha256",
+        "artifact_contract_sha256_scheme",
+        "resume_phase",
+        "persistence_stream_evidence_sha256",
+        "persistence_stream_evidence_sha256_scheme",
+        "producer_identity_sha256",
+        "producer_identity_sha256_scheme",
+        "mode_gate_evidence_sha256",
+        "mode_gate_evidence_sha256_scheme",
+        "measured_workload_schedule_evidence_sha256",
+        "measured_workload_schedule_evidence_sha256_scheme",
+        "size_bytes",
+        "raw_artifact_sha256",
+        "raw_artifact_sha256_scheme",
+        "canonical_json_sha256",
+        "canonical_json_sha256_scheme"
+      ],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 0, "maximum": 95},
+        "path": {"$ref": "#/$defs/relative_path"},
+        "payload_schema_id": {"$ref": "#/$defs/stable_id"},
+        "artifact_kind": {"const": "rank_result"},
+        "artifact_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "artifact_contract_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "resume_phase": {
+          "enum": ["uninterrupted", "save_half", "load_half", null]
+        },
+        "persistence_stream_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "persistence_stream_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "producer_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "producer_identity_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "mode_gate_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "mode_gate_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "measured_workload_schedule_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "measured_workload_schedule_evidence_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        },
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "raw_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_artifact_sha256_scheme": {
+          "const": "sha256_raw_artifact_file_bytes_v1"
+        },
+        "canonical_json_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_json_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        }
+      }
+    },
+    "rank_topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_version",
+        "topology_policy_id",
+        "rank",
+        "world_size",
+        "local_rank",
+        "local_world_size",
+        "hostname",
+        "backend",
+        "device_type",
+        "device_index",
+        "device_name",
+        "device_uuid",
+        "ze_flat_device_hierarchy",
+        "oneapi_device_selector"
+      ],
+      "properties": {
+        "runtime_version": {"const": "0.1.0"},
+        "topology_policy_id": {
+          "const": "geoproof-m2e-contiguous-ranks-one-process-per-device-v1"
+        },
+        "rank": {"type": "integer", "minimum": 0, "maximum": 95},
+        "world_size": {"enum": [1, 2, 12, 24, 48, 96]},
+        "local_rank": {"type": "integer", "minimum": 0, "maximum": 11},
+        "local_world_size": {"type": "integer", "minimum": 1, "maximum": 12},
+        "hostname": {"type": "string", "minLength": 1},
+        "backend": {"enum": ["xccl", "gloo"]},
+        "device_type": {"enum": ["xpu", "cpu"]},
+        "device_index": {"type": ["integer", "null"]},
+        "device_name": {"type": "string"},
+        "device_uuid": {"type": ["string", "null"]},
+        "ze_flat_device_hierarchy": {"type": ["string", "null"]},
+        "oneapi_device_selector": {"type": ["string", "null"]}
+      }
+    },
+    "frozen_interface_base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "path",
+        "raw_checkout_sha256",
+        "raw_checkout_sha256_scheme",
+        "canonical_json_sha256",
+        "canonical_json_sha256_scheme"
+      ],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "path": {"$ref": "#/$defs/relative_path"},
+        "raw_checkout_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_checkout_sha256_scheme": {
+          "const": "sha256_raw_checkout_file_bytes_v1"
+        },
+        "canonical_json_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_json_sha256_scheme": {
+          "const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"
+        }
+      }
+    },
+    "frozen_dataset_contract": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "1.5"},
+          "path": {"const": "schemas/geoproof_dataset_contract_v1_5.schema.json"},
+          "canonical_json_sha256": {"const": "384954a32f0e153952eabc5938e241c1a9cbaca43509edbe9185f49b2262f149"}
+        }}
+      ]
+    },
+    "frozen_model_input": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "1.0.2"},
+          "path": {"const": "schemas/geoproof_model_input_v1_0_2.schema.json"},
+          "canonical_json_sha256": {"const": "8eb54338a820f97ca60f1cc1196bc0f3f62782a4862407f2f4f235f37fac4504"}
+        }}
+      ]
+    },
+    "frozen_evidence_token": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.1"},
+          "path": {"const": "schemas/geoproof_evidence_token_interface_v0_1_1.schema.json"},
+          "canonical_json_sha256": {"const": "4a113e78c160b1760a75822e03fb33b3d2f455160bed2476e006f33221aadc71"}
+        }}
+      ]
+    },
+    "frozen_composed_evidence": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.0"},
+          "path": {"const": "schemas/geoproof_composed_evidence_interface_v0_1.schema.json"},
+          "canonical_json_sha256": {"const": "8556b9ec7993b924926f278ad2d3ed18ef690399cb293623b36cba896c021e74"}
+        }}
+      ]
+    },
+    "frozen_world_ledger": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.1"},
+          "path": {"const": "schemas/geoproof_world_ledger_interface_v0_1_1.schema.json"},
+          "canonical_json_sha256": {"const": "2dc2e6df81765ebfce60da2f92f514df8ba5d5c24566444751b553bbf944e784"}
+        }}
+      ]
+    },
+    "frozen_world_ledger_snapshot": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.1"},
+          "path": {"const": "schemas/geoproof_world_ledger_snapshot_v0_1_1.schema.json"},
+          "canonical_json_sha256": {"const": "6c5b7e25b25a50fb37bc25f8aecc4b5eedcf9383b2aea03e096f92e5e731a287"}
+        }}
+      ]
+    },
+    "frozen_task_head": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.0"},
+          "path": {"const": "schemas/geoproof_task_head_interface_v0_1.schema.json"},
+          "canonical_json_sha256": {"const": "a2c625ad2f7bf5b6a1e273a1596ec6c26f7f3caa3a328c52fdd940f725342981"}
+        }}
+      ]
+    },
+    "frozen_objective_registry": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.0"},
+          "path": {"const": "schemas/geoproof_objective_registry_v0_1.schema.json"},
+          "canonical_json_sha256": {"const": "268c990eb8dfc6ad74eb9746eb3df70ffed1f65641c22e08485676620580659c"}
+        }}
+      ]
+    },
+    "distributed_checkpoint_closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id", "checkpoint_id", "manifest_repository_relative_path",
+        "manifest_size_bytes", "manifest_raw_sha256", "manifest_digest",
+        "world_size", "rank_closure",
+        "all_rank_shards_and_referenced_artifacts_offline_verified",
+        "snapshot_archive_raw_bytes_identical_all_ranks",
+        "state_binding_verified_all_ranks", "closure_digest_scheme",
+        "closure_digest"
+      ],
+      "properties": {
+        "policy_id": {"const": "complete_offline_distributed_checkpoint_artifact_closure_v1"},
+        "checkpoint_id": {"$ref": "#/$defs/stable_id"},
+        "manifest_repository_relative_path": {"$ref": "#/$defs/relative_path"},
+        "manifest_size_bytes": {"type": "integer", "minimum": 1},
+        "manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "manifest_digest": {"$ref": "#/$defs/sha256"},
+        "world_size": {"enum": [1, 2, 12]},
+        "rank_closure": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {"$ref": "#/$defs/distributed_checkpoint_rank_closure"}
+        },
+        "all_rank_shards_and_referenced_artifacts_offline_verified": {"const": true},
+        "snapshot_archive_raw_bytes_identical_all_ranks": {"const": true},
+        "state_binding_verified_all_ranks": {"const": true},
+        "closure_digest_scheme": {"const": "sha256_canonical_json_utf8_sorted_keys_compact_no_final_lf_v1"},
+        "closure_digest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "distributed_checkpoint_rank_closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank", "rank_shard_path", "rank_shard_size_bytes",
+        "rank_shard_raw_sha256", "snapshot_path", "snapshot_size_bytes",
+        "snapshot_raw_sha256", "archive_path", "archive_size_bytes",
+        "archive_raw_sha256", "snapshot_archive_raw_bytes_identical",
+        "decoded_persistence_stream_count",
+        "decoded_persistence_stream_key_sha256", "rank_state_bound_to_result"
+      ],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 0, "maximum": 95},
+        "rank_shard_path": {"$ref": "#/$defs/relative_path"},
+        "rank_shard_size_bytes": {"type": "integer", "minimum": 1},
+        "rank_shard_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "snapshot_path": {"$ref": "#/$defs/relative_path"},
+        "snapshot_size_bytes": {"type": "integer", "minimum": 1},
+        "snapshot_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "archive_path": {"$ref": "#/$defs/relative_path"},
+        "archive_size_bytes": {"type": "integer", "minimum": 1},
+        "archive_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "snapshot_archive_raw_bytes_identical": {"const": true},
+        "decoded_persistence_stream_count": {"type": "integer", "minimum": 1},
+        "decoded_persistence_stream_key_sha256": {"$ref": "#/$defs/sha256"},
+        "rank_state_bound_to_result": {"const": true}
+      }
+    },
+    "frozen_training_checkpoint": {
+      "allOf": [
+        {"$ref": "#/$defs/frozen_interface_base"},
+        {"properties": {
+          "version": {"const": "0.1.0"},
+          "path": {"const": "schemas/geoproof_training_checkpoint_v0_1.schema.json"},
+          "canonical_json_sha256": {"const": "da91a3cfcfc3b113cfbc008d6ab6b3967a49bbbcc4e098ca4d2e7d24b1a00cf0"}
+        }}
+      ]
+    }
+  }
+}

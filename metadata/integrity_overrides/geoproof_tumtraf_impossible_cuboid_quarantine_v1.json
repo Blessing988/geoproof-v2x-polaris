@@ -1,0 +1,106 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "geoproof-tumtraf-impossible-cuboid-quarantine-v1",
+  "policy_id": "geoproof-tumtraf-impossible-cuboid-quarantine-v1",
+  "implementation_version": "1.0.0",
+  "status": "owner_approved",
+  "dataset_id": "TUMTraf-V2X",
+  "release_id": "R4",
+  "variant": "full_raw_openlabel",
+  "adapter_id": "geoproof.adapters.tumtraf_v2x.TUMTrafV2XAdapter",
+  "minimum_adapter_version": "1.3.0",
+  "raw_dataset_mutation": false,
+  "selector": {
+    "match_semantics": "exact conjunction of source artifact, raw-file SHA-256, OpenLABEL frame key, native object key, native class, native name, and all ten native cuboid values",
+    "rows": [
+      {
+        "dataset_root_relative_source_artifact": "train/labels_point_clouds/s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered/1688626046_047552884_s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered.json",
+        "raw_file_sha256": "a9c67b4aef0cd2bea136f027c5b4961b15a5498d58c91fcaa1831d981cb82c25",
+        "openlabel_frame_key": "0",
+        "native_object_map_key_exact_lexeme": "b9ad18be-ef11-406e-b9b0-f21bdae0ba95",
+        "native_class": "TRAILER",
+        "native_name": "TRAILER_b9ad18be",
+        "native_cuboid_val": [
+          30.994583488943846,
+          -44.48804341342995,
+          -42161.55170829992,
+          0,
+          0,
+          -0.6131168519734338,
+          0.7899922314973651,
+          5.53,
+          2.06,
+          1.85
+        ]
+      },
+      {
+        "dataset_root_relative_source_artifact": "train/labels_point_clouds/s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered/1688626890_140238582_s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered.json",
+        "raw_file_sha256": "ed2b0242a449f305ec1ee104555f03116787dd3993dd0db653605c5836a7fed1",
+        "openlabel_frame_key": "1",
+        "native_object_map_key_exact_lexeme": "f431be72-83ee-49d5-bb53-6131074b622b",
+        "native_class": "TRAILER",
+        "native_name": "TRAILER_f431be72",
+        "native_cuboid_val": [
+          19.295567574220524,
+          52.08625734061135,
+          -27012.081887149154,
+          0,
+          0,
+          -0.9966256565032349,
+          0.08208106236822245,
+          8.63,
+          3.0918586254119873,
+          2.6549556255340576
+        ]
+      },
+      {
+        "dataset_root_relative_source_artifact": "train/labels_point_clouds/s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered/1688626890_140238582_s110_lidar_ouster_south_and_vehicle_lidar_robosense_registered.json",
+        "raw_file_sha256": "ed2b0242a449f305ec1ee104555f03116787dd3993dd0db653605c5836a7fed1",
+        "openlabel_frame_key": "1",
+        "native_object_map_key_exact_lexeme": "e7c2037d-2d39-40ad-b956-e9bae67a2ed5",
+        "native_class": "VAN",
+        "native_name": "VAN_e7c2037d",
+        "native_cuboid_val": [
+          19.171565832987163,
+          50.161264922232064,
+          -9382.821562635958,
+          0,
+          0,
+          -0.7446431199708593,
+          0.6674628258413081,
+          4.19,
+          2.36,
+          2.88
+        ]
+      }
+    ]
+  },
+  "canonical_action": {
+    "invalid_row_disposition": "emit one exact row-level IntegrityException and omit the row from canonical WorldObject geometry",
+    "scene_disposition": "retain the scene, every sensor payload, all poses and transforms, and every independently valid annotation row",
+    "training_disposition": "exclude the exact row from detection, semantic, tracking, matching, uncertainty NLL, masked reconstruction, denoising, and evaluation targets",
+    "forbidden_repairs": [
+      "clamp",
+      "replace",
+      "synthesize",
+      "reinterpret the cuboid coordinate frame",
+      "mutate the raw OpenLABEL artifact"
+    ]
+  },
+  "fail_closed": [
+    "a listed source path with a different raw-file SHA-256",
+    "a listed object path whose frame, key, class, name, or cuboid differs",
+    "any future spatial anomaly not separately authenticated and reviewed"
+  ],
+  "discovery_evidence": {
+    "aurora_forensic_job_id": "8815816.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov",
+    "exact_log_sha256": "cc0a1b3c6f0653f37e826a78d2bf333d191f90ff7d39d4d714df50bfbd7f7a3f",
+    "forensic_json_sha256": "e2fd08bb0b20d1708299dcc3751d482966eac8b9436926d4932868a4b17c42cc",
+    "forensic_payload_sha256": "4ffbb5a6e30dacc60d07253c83b5306bfdd4bb3bc31a3bd8a1cc70e6cc8fba6b",
+    "forward_backward_passes": 8,
+    "optimizer_steps": 0,
+    "scheduler_steps": 0,
+    "raw_rows_authenticated": 3,
+    "finding": "the three finite, unit-quaternion, positive-size cuboids have physically impossible z coordinates and dominated forced matching and learned-uncertainty NLL"
+  }
+}

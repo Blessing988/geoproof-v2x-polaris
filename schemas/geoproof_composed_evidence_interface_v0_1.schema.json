@@ -1,0 +1,337 @@
+{
+  "$id": "urn:geoproof-v2x:composed-evidence:0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "ComposedEvidenceSet": {
+    "tables": {
+      "geometry.composition_frame_table": "exact source or explicit model-space destination identities",
+      "token_uid_table": "unique deterministic composed-token identities",
+      "upstream_set_names": "stable M2A family names",
+      "upstream_sets": "complete frozen EvidenceTokenSet v0.1.1 values; source support is not copied or collapsed"
+    },
+    "tensors": {
+      "agreement_score": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "bounded learned local agreement score; uncalibrated",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "attention_weight": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "last-layer learned diagnostic only; never provenance",
+        "shape": [
+          "N_support"
+        ],
+        "validity_mask": "attention_weight_valid"
+      },
+      "conflict_score": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "bounded learned local conflict score; uncalibrated",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "embeddings": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "learned composed feature; never the sole semantic representation",
+        "shape": [
+          "N_valid",
+          "D_e"
+        ]
+      },
+      "evidence_strength": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "bounded learned score; not a calibrated probability",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "evidence_type": {
+        "dtype": "int8",
+        "meaning": "ComposedEvidenceTypeCode",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "geometry.composition_frame_index": {
+        "dtype": "int64",
+        "meaning": "route to exact composition-frame table",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "geometry.kind": {
+        "dtype": "int8",
+        "meaning": "typed geometry belief; no forced common 3D point",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "geometry.parameters": {
+        "dtype": "float64",
+        "meaning": "kind-specific explicit geometry parameters",
+        "shape": [
+          "N_valid",
+          "16"
+        ],
+        "validity_mask": "geometry.parameter_valid"
+      },
+      "geometry.transformed_to_composition_frame": {
+        "dtype": "bool",
+        "meaning": "true only when an authoritative valid route was applied",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "physical_agent_index": {
+        "dtype": "int64",
+        "meaning": "physical agent slot or -1",
+        "shape": [
+          "N_valid"
+        ],
+        "validity_mask": "physical_agent_valid"
+      },
+      "root_index": {
+        "dtype": "int64",
+        "meaning": "route to typed agent/context/track/scene root",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "semantic": {
+        "dtype": "float32_or_bfloat16",
+        "meaning": "open-vocabulary semantic feature",
+        "shape": [
+          "N_valid",
+          "semantic_dim"
+        ]
+      },
+      "source_diversity": {
+        "dtype": "int64",
+        "meaning": "distinct M2A canonical-source occurrence count",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "source_modality_mask": {
+        "dtype": "int16",
+        "meaning": "bit mask recomputed from complete upstream M2A support",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "support_count": {
+        "dtype": "int64",
+        "meaning": "complete M2A leaf support cardinality",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "support_offsets": {
+        "dtype": "int64",
+        "meaning": "CSR offsets into complete M2A token support",
+        "shape": [
+          "N_valid+1"
+        ]
+      },
+      "support_relation": {
+        "dtype": "int8",
+        "meaning": "exact, conservative-geometric, or transitive support relation",
+        "shape": [
+          "N_support"
+        ]
+      },
+      "support_set_index": {
+        "dtype": "int16",
+        "meaning": "route to frozen upstream EvidenceTokenSet",
+        "shape": [
+          "N_support"
+        ]
+      },
+      "support_token_index": {
+        "dtype": "int64",
+        "meaning": "route to frozen M2A token and its direct/effective support",
+        "shape": [
+          "N_support"
+        ]
+      },
+      "time_index": {
+        "dtype": "int64",
+        "meaning": "native/model-input time index or -1",
+        "shape": [
+          "N_valid"
+        ],
+        "validity_mask": "time_index_valid"
+      },
+      "time_kind": {
+        "dtype": "int8",
+        "meaning": "precise seconds, ordinal-only, or missing",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "time_seconds": {
+        "dtype": "float64",
+        "meaning": "authoritative SI time or zero storage",
+        "shape": [
+          "N_valid"
+        ],
+        "validity_mask": "time_valid"
+      },
+      "uncertainty.kind": {
+        "dtype": "int8",
+        "meaning": "typed uncertainty semantics",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "uncertainty.learned_parameters": {
+        "dtype": "float32",
+        "meaning": "separate learned residual/epistemic parameterization",
+        "shape": [
+          "N_valid",
+          "12"
+        ],
+        "validity_mask": "uncertainty.learned_parameter_valid"
+      },
+      "uncertainty.source_parameters": {
+        "dtype": "float32",
+        "meaning": "source-published uncertainty only; unknown is never zero certainty",
+        "shape": [
+          "N_valid",
+          "12"
+        ],
+        "validity_mask": "uncertainty.source_parameter_valid"
+      },
+      "uncertainty.source_physical_known": {
+        "dtype": "bool",
+        "meaning": "whether source-published physical uncertainty parameters are actually known",
+        "shape": [
+          "N_valid"
+        ]
+      },
+      "valid": {
+        "dtype": "bool",
+        "meaning": "packed output contains supported valid tokens only",
+        "shape": [
+          "N_valid"
+        ]
+      }
+    }
+  },
+  "byte_serialization": {
+    "byte_order_mark": false,
+    "encoding": "UTF-8",
+    "line_ending": "CRLF"
+  },
+  "codes": {
+    "candidate_routing_strategy": {
+      "all_local": 1,
+      "geometry_gated": 2,
+      "geometry_gated_topk_augmented": 3
+    },
+    "candidate_support_relation": {
+      "conservative_geometric_candidate": 2,
+      "exact_routed_candidate": 1,
+      "transitive_exact_computational": 3
+    },
+    "evidence_type": {
+      "camera_observation": 1,
+      "lidar_observation": 2,
+      "map_context": 4,
+      "mixed_context": 6,
+      "multimodal_observation": 3,
+      "signal_context": 5,
+      "track_temporal": 7,
+      "trajectory_scene": 8
+    },
+    "geometry_kind": {
+      "camera_frustum": 1,
+      "cartesian_region": 2,
+      "map_spatial_region": 4,
+      "reference_only_context": 6,
+      "signal_point": 5,
+      "trajectory_point_state": 3
+    },
+    "time_kind": {
+      "missing": 3,
+      "ordinal_only": 2,
+      "precise_seconds": 1
+    },
+    "uncertainty_kind": {
+      "camera_ray_depth": 1,
+      "cartesian_gaussian_3d": 2,
+      "context_no_metric_geometry": 6,
+      "signal_point_2p5d": 5,
+      "spatial_region": 4,
+      "trajectory_state_2p5d": 3
+    }
+  },
+  "defaults": {
+    "D_e": 512,
+    "N_e_physical": 128,
+    "N_e_trajectory": 256,
+    "attention_dropout": 0.1,
+    "attention_ffn_dim": 2048,
+    "attention_heads": 8,
+    "covariance_epsilon": 0.0001,
+    "geometry_parameter_width": 16,
+    "local_transformer_layers": 6,
+    "max_signal_segments": 2,
+    "max_track_segments": 4,
+    "physical_capacity_study": [
+      64,
+      128,
+      256
+    ],
+    "routed_optional_topk": 64,
+    "routing_strategy": "GEOMETRY_GATED",
+    "semantic_dim": 256,
+    "trajectory_capacity_study": [
+      128,
+      256,
+      512
+    ],
+    "trajectory_transformer_layers": 2,
+    "uncertainty_parameter_width": 12
+  },
+  "interface_version": "0.1.0",
+  "requires": {
+    "dataset_contract_version": "1.5",
+    "evidence_token_interface_version": "0.1.1",
+    "model_input_interface_version": "1.0.1"
+  },
+  "root_forms": {
+    "AgentEvidenceSet": {
+      "agent_evidence": "camera/LiDAR only; no cross-agent candidates",
+      "agent_roots": "one bounded root for every valid physical batch/time/agent",
+      "context_evidence": "typed contextual evidence without fabricated sensor identity",
+      "context_roots": "separate non-agent scene/time map/signal roots"
+    },
+    "TrajectoryEvidenceSet": {
+      "context_roots": "signal-identity temporal roots and typed map roots",
+      "scene_evidence": "transitive complete M2A leaf support for every final token",
+      "scene_intermediate_support": "exact CSR from final scene token to track/context intermediate candidates and diagnostic attention",
+      "scene_roots": "bounded trajectory-scene roots; no physical agent",
+      "track_evidence": "bounded contiguous native-state segments",
+      "track_roots": "authoritative native-track-first temporal roots"
+    }
+  },
+  "rules": {
+    "attention": "Attention weights are model diagnostics, not provenance and not the definition of source support.",
+    "causal_readiness": "Removing any source observation, modality, camera, LiDAR, map, signal, or native track remains resolvable through indexed support routes.",
+    "context_scope": "Map/signal context remains non-agent evidence unless canonical semantics explicitly associate it with an agent.",
+    "dataset_independence": "Dataset identity remains provenance only and cannot select M2B architecture branches.",
+    "geometry": "Camera regions remain ray/frustum beliefs; LiDAR metric regions transform only through valid source-to-agent routes; identity never substitutes for an unknown transform.",
+    "physical_scope": "Physical candidates share exact sample, model-input time index, and physical agent. Cross-agent access is forbidden.",
+    "scope_stop": "No cross-agent attention, communication, association, world slot, ledger, task head, VLM, verifier, or training campaign is part of v0.1.0.",
+    "source_covariance_boundary": "Frozen Model Input v1.0.1/Evidence Token v0.1.1 do not tensorize source covariance values. Current audited sources therefore remain explicitly unknown; a future published covariance requires fail-closed predecessor interface extension.",
+    "support": "Deterministic candidates are constructed before learned weighting. CSR retains every M2A token capable of influencing a final token and every upstream effective-support scope remains available.",
+    "time": "Precise SI time, ordinal-only time, and missing time remain distinct. Ordinal values are never converted to fictitious seconds.",
+    "trajectory": "Native states compose only within exact native track before any scene interaction. No cadence, receiver, sensor, or physical agent is fabricated.",
+    "uncertainty": "Source-known, source-unknown, and learned uncertainty are separate. Cholesky covariance construction uses FP32 and positive softplus diagonals.",
+    "valid_queries": "A learned slot with no authoritative effective support is omitted; query-only state is never evidence."
+  },
+  "title": "GeoProof-V2X Composed Evidence Interface v0.1.0",
+  "type": "object"
+}

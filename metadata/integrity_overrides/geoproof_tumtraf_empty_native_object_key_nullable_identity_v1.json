@@ -1,0 +1,74 @@
+{
+  "schema_version": "geoproof.integrity_override.v1",
+  "overlay_id": "geoproof-tumtraf-empty-native-object-key-nullable-identity-v1",
+  "policy_id": "geoproof-tumtraf-empty-native-object-key-nullable-identity-v1",
+  "implementation_version": "1.0.0",
+  "status": "owner_approved",
+  "dataset_id": "TUMTraf-V2X",
+  "release_id": "R4",
+  "variant": "full_raw_openlabel",
+  "adapter_id": "geoproof.adapters.tumtraf_v2x.TUMTrafV2XAdapter",
+  "minimum_adapter_version": "1.1.0",
+  "raw_dataset_mutation": false,
+  "selector": {
+    "native_object_map_key_exact_lexeme": "",
+    "requires_independently_valid_10_value_cuboid": true,
+    "requires_native_class": true
+  },
+  "canonical_action": {
+    "dataset_object_id": null,
+    "track_id": null,
+    "source_annotation_id": null,
+    "retain_detection_geometry": true,
+    "retain_semantic_class": true,
+    "canonical_bookkeeping_uid": {
+      "native": false,
+      "scope": "scene-local",
+      "persistent": false,
+      "is_track_id": false,
+      "is_dataset_object_id": false,
+      "derivation_inputs": [
+        "dataset/release/variant identity",
+        "scene UID",
+        "dataset-root-relative source artifact",
+        "complete raw-file SHA-256",
+        "RFC 6901 URI-fragment JSON Pointer",
+        "exact raw native object-map key lexeme"
+      ],
+      "opaque_addressing_semantics": "scene UID, source-artifact and member-pointer strings are hashed opaquely; embedded timestamp-looking lexemes are not parsed and no chronological or neighboring-time relation is used",
+      "forbidden_derivation_inputs": [
+        "decoded identity inferred from the empty native key lexeme",
+        "geometry or cuboid values",
+        "parsed timestamp values, neighboring-frame time relations or chronology",
+        "native class or native name",
+        "LiDAR support, point count or appearance",
+        "model prediction"
+      ]
+    }
+  },
+  "provenance_requirements": [
+    "exact raw key lexeme",
+    "dataset-root-relative source artifact",
+    "complete raw-file SHA-256",
+    "OpenLABEL frame key",
+    "RFC 6901 URI-fragment JSON Pointer",
+    "complete native object member including cuboid and attributes",
+    "policy ID and implementation version"
+  ],
+  "supervision_semantics": {
+    "detection_and_semantic": "retained when independently valid",
+    "tracking_identity_and_persistence": "masked for this row only",
+    "bookkeeping_uid_promotion_to_native_identity": false
+  },
+  "discovery_evidence": {
+    "historical_census_sha256": "882aac9deab315990908e770757f6eaef6afde98b992d2bcfb8cb780c61f8dac",
+    "train_affected_frames": 156,
+    "validation_affected_frames": 20,
+    "empty_key_rows": 176,
+    "maximum_empty_key_rows_per_affected_frame": 1,
+    "class_counts": {
+      "CAR": 97,
+      "VAN": 79
+    }
+  }
+}

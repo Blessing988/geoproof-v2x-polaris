@@ -1,0 +1,433 @@
+"""Exact structural validation for frozen Model Input v1.0.x batches.
+
+The active validator is intentionally stricter because Model Input v1.1 adds
+authenticated camera geometry and distortion bindings.  Historical milestone
+tools must opt into this module through an explicit interface version; the
+active validation default never falls back to these rules.
+"""
+
+from __future__ import annotations
+
+import torch
+
+from geoproof.model_input.types import (
+    CooperativeBatch,
+    ObservationStatus,
+    PCD_EXACT_BOUNDARY_DISPOSITION,
+    PCD_ZERO_TAIL_DISPOSITION,
+    PCD_ZERO_TAIL_POLICY_ID,
+    TrajectoryBatch,
+)
+
+
+TRANSFORM_ATOL = 1.0e-7
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        from geoproof.exceptions import ContractValidationError
+
+        raise ContractValidationError(message)
+
+
+def _indices_in_range(
+    values: torch.Tensor, upper: int, *, allow_negative: bool = False
+) -> bool:
+    if values.numel() == 0:
+        return True
+    lower = -1 if allow_negative else 0
+    return bool(((values >= lower) & (values < upper)).all().item())
+
+
+def _validate_coordinate_frame_indices(
+    values: torch.Tensor,
+    *,
+    row_count: int,
+    table_size: int,
+    label: str,
+) -> None:
+    _require(
+        values.dtype == torch.int64,
+        f"{label} coordinate-frame index must be int64",
+    )
+    _require(
+        values.shape == (row_count,),
+        f"{label} coordinate-frame index must have shape [{row_count}]",
+    )
+    _require(
+        _indices_in_range(values, table_size),
+        f"{label} coordinate-frame index is out of range",
+    )
+
+
+def validate_frozen_cooperative_batch(
+    batch: CooperativeBatch, *, interface_version: str
+) -> None:
+    """Apply the pre-v1.1 cooperative tensor checks without v1.1 sidecars."""
+
+    batch_size = len(batch.identity.sample_uids)
+    _require(batch_size > 0, "Batch identity cannot be empty")
+    _require(
+        batch.identity.interface_version == interface_version,
+        "Batch identity does not match the requested frozen model-input interface",
+    )
+    _require(
+        batch.temporal.valid.ndim == 2,
+        "Temporal validity must have shape [B,T]",
+    )
+    _require(batch.temporal.valid.shape[0] == batch_size, "Temporal B mismatch")
+    time_size = batch.temporal.valid.shape[1]
+    _require(
+        batch.agents.valid.ndim == 3
+        and batch.agents.valid.shape[:2] == (batch_size, time_size),
+        "Agent validity must have shape [B,T,A]",
+    )
+    agent_size = batch.agents.valid.shape[2]
+    _require(
+        batch.agents.receiver.shape == batch.agents.valid.shape,
+        "Receiver mask shape mismatch",
+    )
+    _require(
+        batch.agents.physical.shape == batch.agents.valid.shape,
+        "Physical-agent mask shape mismatch",
+    )
+    _require(
+        bool((batch.agents.valid <= batch.agents.physical).all().item()),
+        "A valid agent must be a physical canonical agent",
+    )
+    for batch_index in range(batch_size):
+        for time_index in range(time_size):
+            if batch.temporal.valid[batch_index, time_index]:
+                _require(
+                    int(
+                        batch.agents.receiver[batch_index, time_index]
+                        .sum()
+                        .item()
+                    )
+                    == 1,
+                    "Every real cooperative time step requires one canonical receiver",
+                )
+            else:
+                _require(
+                    not bool(
+                        batch.agents.valid[batch_index, time_index].any().item()
+                    ),
+                    "Padded time steps cannot contain agents",
+                )
+
+    expected_transform_shape = (batch_size, time_size, agent_size, 4, 4)
+    _require(
+        tuple(batch.transforms.agent_to_world.shape) == expected_transform_shape,
+        "agent_to_world shape mismatch",
+    )
+    _require(
+        tuple(batch.transforms.pairwise_transform.shape)
+        == (batch_size, time_size, agent_size, agent_size, 4, 4),
+        "pairwise transform shape mismatch",
+    )
+    identity = torch.eye(
+        4,
+        dtype=torch.float64,
+        device=batch.transforms.agent_to_world.device,
+    )
+    for batch_index, time_index, agent_index in torch.nonzero(
+        batch.transforms.agent_to_world_valid, as_tuple=False
+    ).tolist():
+        product = (
+            batch.transforms.world_to_agent[batch_index, time_index, agent_index]
+            @ batch.transforms.agent_to_world[
+                batch_index, time_index, agent_index
+            ]
+        )
+        _require(
+            torch.allclose(product, identity, rtol=0.0, atol=TRANSFORM_ATOL),
+            "agent_to_world/world_to_agent inverse consistency failed",
+        )
+    for batch_index, time_index, source, target in torch.nonzero(
+        batch.transforms.pairwise_transform_valid, as_tuple=False
+    ).tolist():
+        expected = (
+            batch.transforms.world_to_agent[batch_index, time_index, target]
+            @ batch.transforms.agent_to_world[batch_index, time_index, source]
+        )
+        actual = batch.transforms.pairwise_transform[
+            batch_index, time_index, source, target
+        ]
+        _require(
+            torch.allclose(actual, expected, rtol=0.0, atol=TRANSFORM_ATOL),
+            "Pairwise source-to-target direction is inconsistent",
+        )
+
+    camera_count = len(batch.cameras.records)
+    _require(batch.cameras.images.shape[0] == camera_count, "Camera row mismatch")
+    _require(
+        batch.cameras.index.shape == (camera_count, 4),
+        "Camera index mismatch",
+    )
+    _require(
+        batch.cameras.raw_intrinsics.shape == (camera_count, 3, 3)
+        and batch.cameras.model_intrinsics.shape == (camera_count, 3, 3),
+        "Camera intrinsic shape mismatch",
+    )
+    lidar_count = len(batch.lidars.records)
+    _require(
+        batch.lidars.observation_index.shape == (lidar_count, 4),
+        "LiDAR observation index mismatch",
+    )
+    _require(
+        batch.lidars.xyz.shape[0]
+        == batch.lidars.point_valid.shape[0]
+        == batch.lidars.point_observation_index.shape[0],
+        "LiDAR packed point arrays disagree",
+    )
+    _require(
+        _indices_in_range(batch.lidars.point_observation_index, lidar_count),
+        "LiDAR point observation index is out of range",
+    )
+    _require(
+        batch.lidars.native_feature_values.numel()
+        == batch.lidars.native_feature_point_index.numel()
+        == batch.lidars.native_feature_name_index.numel(),
+        "Native LiDAR feature coordinate arrays disagree",
+    )
+    _require(
+        _indices_in_range(
+            batch.lidars.native_feature_point_index,
+            batch.lidars.xyz.shape[0],
+        ),
+        "Native LiDAR feature point index is out of range",
+    )
+    _require(
+        _indices_in_range(
+            batch.lidars.native_feature_name_index,
+            len(batch.lidars.native_feature_name_table),
+        ),
+        "Native LiDAR feature name index is out of range",
+    )
+    for record in batch.cameras.records:
+        _require(
+            0 <= record.observation_index < len(batch.observations),
+            "Camera record observation route is invalid",
+        )
+        observation = batch.observations[record.observation_index]
+        _require(
+            observation.status is ObservationStatus.VALID
+            and observation.modality == "camera",
+            "Camera record must route to a valid camera observation",
+        )
+    for record in batch.lidars.records:
+        _require(
+            0 <= record.observation_index < len(batch.observations),
+            "LiDAR record observation route is invalid",
+        )
+        observation = batch.observations[record.observation_index]
+        _require(
+            observation.status is ObservationStatus.VALID
+            and observation.modality == "lidar",
+            "LiDAR record must route to a valid LiDAR observation",
+        )
+        _require(
+            0 <= observation.provenance_index < len(batch.provenance.records),
+            "LiDAR observation provenance route is invalid",
+        )
+        provenance = batch.provenance.records[observation.provenance_index]
+        compatibility = provenance.payload_compatibility
+        if compatibility is not None:
+            _require(
+                compatibility.policy_id == PCD_ZERO_TAIL_POLICY_ID,
+                "LiDAR compatibility policy is unknown",
+            )
+            _require(
+                compatibility.raw_data_ref == observation.data_ref
+                and compatibility.raw_sha256 == observation.raw_sha256,
+                "LiDAR compatibility provenance does not identify the raw observation",
+            )
+            expected_disposition = (
+                PCD_EXACT_BOUNDARY_DISPOSITION
+                if compatibility.tail_length == 0
+                else PCD_ZERO_TAIL_DISPOSITION
+            )
+            _require(
+                compatibility.disposition == expected_disposition,
+                "LiDAR compatibility disposition disagrees with the verified tail",
+            )
+
+    provenance_size = len(batch.provenance.records)
+    object_count = int(batch.objects.boxes_center_size_quaternion.shape[0])
+    _require(
+        batch.objects.boxes_center_size_quaternion.shape == (object_count, 10)
+        and batch.objects.valid.shape == (object_count,)
+        and batch.objects.index.shape == (object_count, 4),
+        "Object tensor rows do not align",
+    )
+    _validate_coordinate_frame_indices(
+        batch.objects.coordinate_frame_index,
+        row_count=object_count,
+        table_size=len(batch.coordinate_frames.frame_ids),
+        label="Object",
+    )
+    signal_count = len(batch.signals.records)
+    _require(
+        batch.signals.position_xyz.shape == (signal_count, 3),
+        "Signal position row mismatch",
+    )
+    _validate_coordinate_frame_indices(
+        batch.signals.coordinate_frame_index,
+        row_count=signal_count,
+        table_size=len(batch.coordinate_frames.frame_ids),
+        label="Signal",
+    )
+    for record in batch.observations:
+        _require(
+            0 <= record.provenance_index < provenance_size,
+            "Observation provenance route is invalid",
+        )
+    for tensor in (
+        batch.objects.provenance_index,
+        torch.tensor(
+            [record.provenance_index for record in batch.maps.records],
+            dtype=torch.int64,
+        ),
+        torch.tensor(
+            [record.provenance_index for record in batch.signals.records],
+            dtype=torch.int64,
+        ),
+    ):
+        _require(
+            _indices_in_range(tensor, provenance_size),
+            "Major tensor row has an invalid provenance route",
+        )
+    _require(
+        _indices_in_range(
+            batch.objects.class_mapping_index,
+            len(batch.ontology.observed_mappings),
+        ),
+        "Object class mapping index is invalid",
+    )
+
+
+def validate_frozen_trajectory_batch(
+    batch: TrajectoryBatch, *, interface_version: str
+) -> None:
+    """Apply the pre-v1.1 trajectory tensor checks."""
+
+    batch_size = len(batch.identity.sample_uids)
+    _require(
+        batch.identity.interface_version == interface_version,
+        "Batch identity does not match the requested frozen model-input interface",
+    )
+    trajectories = batch.trajectories
+    state_count = trajectories.xy.shape[0]
+    _require(
+        trajectories.scene_offsets.shape == (batch_size + 1,),
+        "Trajectory scene offsets must have shape [B+1]",
+    )
+    _require(
+        int(trajectories.scene_offsets[-1].item()) == state_count,
+        "Trajectory scene offsets do not cover all states",
+    )
+    _require(
+        trajectories.timestamp_axis_offsets.shape == (batch_size + 1,),
+        "Trajectory timestamp offsets must have shape [B+1]",
+    )
+    aligned = (
+        trajectories.state_scene_index,
+        trajectories.state_track_index,
+        trajectories.state_timestamp_index,
+        trajectories.state_timestamp_seconds,
+        trajectories.coordinate_frame_index,
+        trajectories.z,
+        trajectories.z_valid,
+        trajectories.dimensions_valid,
+        trajectories.heading,
+        trajectories.heading_valid,
+        trajectories.velocity_valid,
+        trajectories.acceleration_valid,
+        trajectories.model_class_id,
+        trajectories.class_mapping_index,
+        trajectories.provenance_index,
+        trajectories.source_row_number,
+    )
+    _require(
+        all(tensor.shape[0] == state_count for tensor in aligned),
+        "Trajectory state tensors do not align",
+    )
+    _require(
+        trajectories.xy.shape == (state_count, 2),
+        "Trajectory xy shape mismatch",
+    )
+    _require(
+        trajectories.dimensions_lwh.shape == (state_count, 3),
+        "Trajectory dimension shape mismatch",
+    )
+    _require(
+        trajectories.velocity_xy.shape == (state_count, 2),
+        "Trajectory velocity shape mismatch",
+    )
+    _require(
+        trajectories.acceleration_xyz.shape == (state_count, 3),
+        "Trajectory acceleration shape mismatch",
+    )
+    for values, valid in (
+        (trajectories.z, trajectories.z_valid),
+        (trajectories.dimensions_lwh, trajectories.dimensions_valid),
+        (trajectories.heading, trajectories.heading_valid),
+        (trajectories.velocity_xy, trajectories.velocity_valid),
+        (trajectories.acceleration_xyz, trajectories.acceleration_valid),
+    ):
+        missing = ~valid
+        if missing.any():
+            _require(
+                bool((values[missing] == 0).all().item()),
+                "Nullable trajectory placeholders must be zero and masked invalid",
+            )
+    _require(
+        _indices_in_range(trajectories.state_scene_index, batch_size),
+        "Trajectory scene index is out of range",
+    )
+    _validate_coordinate_frame_indices(
+        trajectories.coordinate_frame_index,
+        row_count=state_count,
+        table_size=len(batch.coordinate_frames.frame_ids),
+        label="Trajectory state",
+    )
+    _require(
+        _indices_in_range(
+            trajectories.provenance_index,
+            len(batch.provenance.records),
+        ),
+        "Trajectory provenance index is out of range",
+    )
+    _require(
+        _indices_in_range(
+            trajectories.class_mapping_index,
+            len(batch.ontology.observed_mappings),
+        ),
+        "Trajectory class mapping index is invalid",
+    )
+    _require(
+        len(trajectories.native_sub_type_table) == state_count,
+        "Trajectory native subtype table must align with states",
+    )
+    signal_count = len(batch.signals.records)
+    _require(
+        batch.signals.position_xyz.shape == (signal_count, 3),
+        "Signal position row mismatch",
+    )
+    _validate_coordinate_frame_indices(
+        batch.signals.coordinate_frame_index,
+        row_count=signal_count,
+        table_size=len(batch.coordinate_frames.frame_ids),
+        label="Signal",
+    )
+    for record in batch.maps.records + batch.signals.records:
+        _require(
+            0 <= record.provenance_index < len(batch.provenance.records),
+            "Trajectory context provenance route is invalid",
+        )
+
+
+__all__ = [
+    "validate_frozen_cooperative_batch",
+    "validate_frozen_trajectory_batch",
+]

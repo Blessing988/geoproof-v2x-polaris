@@ -1,0 +1,207 @@
+{
+  "distributed_training_version": "0.1.0",
+  "policy_id": "geoproof-m2e-ddp-xccl-persistence-stream-affine-v0.1.0",
+  "scope": "bounded_distributed_training_system_and_scaling_validation_only",
+  "predecessor": {
+    "closure_tag": "milestone-2d-training-readiness",
+    "report_commit": "812ea6aee6db343225f189e2fc1349c856c7708d",
+    "implementation_commit": "94a8ae64bd14986bcc5c95bae2b7d268c4f9ce86"
+  },
+  "frozen_science": {
+    "dataset_contract": "1.5",
+    "model_input_interface": "1.0.2",
+    "evidence_token_interface": "0.1.1",
+    "composed_evidence_interface": "0.1.0",
+    "world_ledger_interface": "0.1.1",
+    "world_ledger_snapshot": "0.1.1",
+    "task_head_interface": "0.1.0",
+    "objective_registry": "0.1.0",
+    "objective_count": 14,
+    "world_slot_capacity": 512,
+    "hypotheses_per_entity": 3,
+    "world_embedding_dimension": 512,
+    "target_free_inference": true,
+    "ground_truth_target_side_only": true
+  },
+  "backbone": {
+    "candidate": "A_frozen_default",
+    "model_id": "google/siglip2-so400m-patch14-384",
+    "trainable": false,
+    "full_unfreeze_allowed": false,
+    "parameter_efficient_adaptation_allowed": false
+  },
+  "runtime": {
+    "strategy": "torch_distributed_data_parallel",
+    "aurora_backend": "xccl",
+    "cpu_test_backend": "gloo",
+    "aurora_launcher_policy_id": "mpiexec_pals_one_process_per_xpu_tile_v1",
+    "runner_launcher_runtime_required": true,
+    "rendezvous_policy": {
+      "backend_binding": "same_as_distributed_run_backend",
+      "init_method": "env://",
+      "master_addr_source": "pbs_nodefile_first_hostname_v1",
+      "master_port_policy_id": "pbs_job_numeric_tail_plus_phase_steps_v1",
+      "exact_runtime_values_required_in_artifacts": true
+    },
+    "processes_per_xpu_tile": 1,
+    "xpu_tiles_per_node": 12,
+    "ze_flat_device_hierarchy": "FLAT",
+    "oneapi_device_selector": "level_zero:gpu",
+    "find_unused_parameters": true,
+    "gradient_as_bucket_view": true,
+    "broadcast_buffers": true,
+    "static_graph": false,
+    "gradient_accumulation": false,
+    "fsdp_enabled": false
+  },
+  "global_step_contract": {
+    "root_family_policy": "all_ranks_same_root_family_and_component_v1",
+    "component_draw_policy": "m2d_typed_root_mixture_global_step_draw_v1",
+    "objective_reduction_policy": "sum_rank_numerators_over_sum_rank_denominators_ddp_average_corrected_v1",
+    "zero_global_denominator_policy": "differentiably_connected_zero_v1",
+    "per_term_semantics": "preserve_each_frozen_m2d_objective_result_without_cross_term_recombination",
+    "learning_rate_scaling": "none_during_m2e_validation"
+  },
+  "persistence_stream": {
+    "policy_id": "geoproof-m2e-component-scoped-persistent-stream-v1",
+    "key_version": "1.0.0",
+    "key_scheme": "canonical_json_sha256_dataset_product_split_native_sequence_component_profile_v1",
+    "key_payload_fields": [
+      "policy_id",
+      "key_version",
+      "key_scheme",
+      "dataset_id",
+      "product_id",
+      "split",
+      "native_sequence_uid",
+      "training_component_id",
+      "observation_profile_id"
+    ],
+    "native_provenance_payload_fields": [
+      "dataset_id",
+      "split",
+      "native_sequence_uid"
+    ],
+    "component_profile_binding_fields": [
+      "training_component_id",
+      "dataset_id",
+      "product_id",
+      "split",
+      "observation_profile_id",
+      "sequence_capable"
+    ],
+    "ambiguous_sequence_id_field_forbidden": true,
+    "ledger_state_scope": "persistence_stream_key",
+    "component_profile_streams_independent": true,
+    "profile_switch_implicit_reset_allowed": false,
+    "cross_profile_mutable_ledger_sharing_allowed": false,
+    "cursor_policy_id": "persistence_stream_chronological_cursor_v1",
+    "checkpoint_policy_id": "exact_same_world_size_profile_scoped_stream_state_v1",
+    "persistence_stream_snapshot_binding_scheme": "persistence_stream_key_plus_canonical_singular_world_ledger_snapshot_sha256_size_v1",
+    "occurrence_reference_scheme": "persistence_stream_plus_native_reference_uid_v1",
+    "consumed_evidence_scope": "persistence_stream_key",
+    "temporal_objective_transition_scope": "same_persistence_stream_only_fail_closed_v1"
+  },
+  "sampling": {
+    "ownership_policy": "sha256_persistence_stream_affinity_mod_world_size_v1",
+    "owner_seed": 8102026,
+    "order_seed": 8112026,
+    "mixture_seed": 2026,
+    "chronology_policy": "strict_authoritative_sequence_order_v1",
+    "sample_uniqueness_policy": "canonical_sample_occurrence_global_unique_v1",
+    "last_batch_policy_selection": "explicit_per_run_manifest_v1",
+    "default_last_batch_policy": "drop_synchronized_unique_tail_v1",
+    "authorized_last_batch_policies": [
+      "drop_synchronized_unique_tail_v1",
+      "error_on_incomplete_v1",
+      "exact_denominator_aware_unique_uneven_v1"
+    ],
+    "uneven_rank_policy": {
+      "last_batch_policy": "exact_denominator_aware_unique_uneven_v1",
+      "synchronized_occurrence_count": "maximum_rank_candidate_batch_count",
+      "exhausted_rank_action": "explicit_empty_rank_local_batch",
+      "sample_padding_repetition_or_migration_allowed": false,
+      "objective_reduction": "exact_global_numerator_over_global_denominator",
+      "nominal_and_realized_global_batch_sizes_recorded_separately": true
+    },
+    "padding_or_repetition_allowed": false,
+    "hidden_or_unreleased_supervision_allowed": false,
+    "world_size_change_resume_allowed": false
+  },
+  "checkpoint": {
+    "policy_config": "configs/training/geoproof_distributed_checkpoint_v0_1.yaml",
+    "persistence_stream_checkpoint_policy_id": "exact_same_world_size_profile_scoped_stream_state_v1",
+    "same_world_size_exact_resume_required": true,
+    "authorized_resume_world_sizes": [1, 2, 12],
+    "w24_resume_excluded_by_complete_opv2v_owner_census": true,
+    "uninterrupted_resume_correctness_predecessor_required": true,
+    "uninterrupted_resume_predecessor_roles_by_world_size": {
+      "1": "resume_w1_reference_predecessor",
+      "2": "resume_w2_equivalence_predecessor",
+      "12": "resume_w12_physical_correctness_predecessor"
+    },
+    "publish_global_manifest_last": true,
+    "rank_zero_only_state_ownership_allowed": false
+  },
+  "precision": {
+    "general_compute": "bf16_on_xpu_fp32_on_cpu",
+    "sensitive_islands": "fp32",
+    "global_objective_reduction": "fp32"
+  },
+  "validation_bounds": {
+    "authorized_world_sizes": [1, 2, 12, 24, 48, 96],
+    "conditional_world_sizes": [48, 96],
+    "maximum_world_size": 96,
+    "correctness_optimizer_steps_maximum": 10,
+    "stability_optimizer_steps_maximum": 100,
+    "large_scale_pretraining": false,
+    "true_pretraining_step_schedule_allowed": false,
+    "conditional_scale_policy": {
+      "policy_id": "explicit_approval_after_measured_comparable_predecessor_efficiency_v1",
+      "minimum_measured_intervals_per_run": 2,
+      "measurement_policy_id": "aggregate_realized_samples_over_primary_synchronized_measured_intervals_v1",
+      "explicit_approval_id_required_for_world_sizes": [48, 96],
+      "automatic_approval_from_world_size_forbidden": true,
+      "positive_finite_parallel_efficiency_required": true,
+      "comparable_fields": [
+        "git_commit_sha",
+        "root_family",
+        "scaling_semantics",
+        "per_rank_microbatch_size",
+        "precision",
+        "backbone_candidate",
+        "last_batch_policy",
+        "persistence_stream_policy_id",
+        "objective_reduction_policy_id",
+        "optimizer_steps_executed",
+        "measured_interval_count",
+        "measured_workload_schedule_sha256"
+      ]
+    }
+  },
+  "measurement": {
+    "separate_physical_and_trajectory_routes": true,
+    "strong_and_scaled_batch_labels_required": true,
+    "per_rank_timing_required": true,
+    "collective_timing_required": true,
+    "input_pipeline_timing_required": true,
+    "dataset_and_objective_exposure_required": true,
+    "acos_fallback_accounting_required": true
+  },
+  "official_primary_guidance": {
+    "alcf_pytorch_aurora": "https://docs.alcf.anl.gov/aurora/data-science/frameworks/pytorch/",
+    "pytorch_distributed": "https://docs.pytorch.org/docs/stable/distributed.html",
+    "pytorch_ddp": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html",
+    "reviewed_utc_date": "2026-08-11"
+  },
+  "forbidden": {
+    "cuda": true,
+    "nccl": true,
+    "deepspeed": true,
+    "megatron": true,
+    "full_pretraining": true,
+    "vlm_or_language_integration": true,
+    "verifier_work": true,
+    "world_size_above_96": true
+  }
+}

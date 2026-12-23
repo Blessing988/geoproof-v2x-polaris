@@ -1,0 +1,146 @@
+"""Milestone 2D objective, task-training, and reproducibility infrastructure."""
+
+from geoproof.training.types import *  # noqa: F403
+from geoproof.training.types import __all__ as _types_all
+from geoproof.training.objectives import ObjectiveRegistry
+from geoproof.training.model import GeoProofFoundationModel
+from geoproof.training.accounting import (
+    build_training_accounting,
+    measure_objective_gradient_norms,
+)
+from geoproof.training.availability import resolve_objective_masks
+from geoproof.training.camera_eligibility import (
+    CAMERA_TRAINING_ELIGIBILITY_CANONICAL_JSON_SHA256,
+    CAMERA_TRAINING_ELIGIBILITY_POLICY_ID,
+    CAMERA_TRAINING_PREPROCESSING_POLICY_ID,
+    build_camera_eligible_cooperative_batch,
+    camera_training_component_policy,
+    camera_training_eligible_component_ids,
+    prepare_camera_eligible_training_component,
+)
+from geoproof.training.camera_validation import (
+    CAMERA_TRAINING_VALIDATION_CANONICAL_JSON_SHA256,
+    CAMERA_TRAINING_VALIDATION_PROFILE_ID,
+    CAMERA_TRAINING_VALIDATION_PROFILE_VERSION,
+    load_camera_training_validation_profile,
+)
+from geoproof.training.checkpoint import (
+    TrainingCheckpointIdentity,
+    load_training_checkpoint,
+    save_training_checkpoint,
+)
+from geoproof.training.evaluation import (
+    evaluate_authoritative_tracking,
+    evaluate_forecasting,
+    export_canonical_detections,
+)
+from geoproof.training.distributed import (
+    CanonicalMicrobatchForward,
+    SequentialCanonicalMicrobatchForward,
+    FOUNDATION_OBJECTIVE_IDS,
+    PREDICTION_TENSOR_DIGEST_SCHEME,
+    DetachedDistributedAccounting,
+    DetachedForwardCollectiveAccounting,
+    DetachedObjectiveAccounting,
+    DetachedPredictionSummary,
+    DetachedPredictionTensorSummary,
+    DistributedGradientDiagnostics,
+    DistributedLossResult,
+    DistributedObjectiveModel,
+    DistributedObjectiveResult,
+    EmptyLocalRankForward,
+    build_empty_local_objective_results,
+    detach_distributed_accounting,
+    distributed_gradient_diagnostics,
+    empty_local_rank_world_state,
+    objective_ddp_kwargs,
+    reduce_objective_results,
+    summarize_prediction_tensors,
+    synchronize_root_family,
+)
+from geoproof.training.mixture import TypedRootMixtureScheduler
+from geoproof.training.optimizer import build_adamw
+from geoproof.training.persistence_stream import (
+    PERSISTENCE_STREAM_CHECKPOINT_POLICY_ID,
+    PERSISTENCE_STREAM_CURSOR_POLICY_ID,
+    PERSISTENCE_STREAM_KEY_SCHEME,
+    PERSISTENCE_STREAM_KEY_VERSION,
+    PERSISTENCE_STREAM_POLICY_ID,
+    ComponentPersistenceInventory,
+    NativeSequenceKey,
+    PersistenceCollisionCensus,
+    PersistenceOccurrenceRef,
+    PersistenceReferenceKind,
+    PersistenceStreamCursor,
+    PersistenceStreamKey,
+    assert_same_persistence_stream,
+    audit_component_persistence_collisions,
+)
+from geoproof.training.schedule import WarmupCosineScheduler
+from geoproof.training.smoke import run_bounded_optimizer_smoke
+
+__all__ = [
+    *_types_all,
+    "GeoProofFoundationModel",
+    "ObjectiveRegistry",
+    "FOUNDATION_OBJECTIVE_IDS",
+    "PREDICTION_TENSOR_DIGEST_SCHEME",
+    "PERSISTENCE_STREAM_CHECKPOINT_POLICY_ID",
+    "PERSISTENCE_STREAM_CURSOR_POLICY_ID",
+    "PERSISTENCE_STREAM_KEY_SCHEME",
+    "PERSISTENCE_STREAM_KEY_VERSION",
+    "PERSISTENCE_STREAM_POLICY_ID",
+    "CAMERA_TRAINING_ELIGIBILITY_POLICY_ID",
+    "CAMERA_TRAINING_ELIGIBILITY_CANONICAL_JSON_SHA256",
+    "CAMERA_TRAINING_PREPROCESSING_POLICY_ID",
+    "CAMERA_TRAINING_VALIDATION_CANONICAL_JSON_SHA256",
+    "CAMERA_TRAINING_VALIDATION_PROFILE_ID",
+    "CAMERA_TRAINING_VALIDATION_PROFILE_VERSION",
+    "ComponentPersistenceInventory",
+    "CanonicalMicrobatchForward",
+    "SequentialCanonicalMicrobatchForward",
+    "DetachedDistributedAccounting",
+    "DetachedForwardCollectiveAccounting",
+    "DetachedObjectiveAccounting",
+    "DetachedPredictionSummary",
+    "DetachedPredictionTensorSummary",
+    "DistributedGradientDiagnostics",
+    "DistributedLossResult",
+    "DistributedObjectiveModel",
+    "DistributedObjectiveResult",
+    "EmptyLocalRankForward",
+    "NativeSequenceKey",
+    "PersistenceCollisionCensus",
+    "PersistenceOccurrenceRef",
+    "PersistenceReferenceKind",
+    "PersistenceStreamCursor",
+    "PersistenceStreamKey",
+    "TrainingCheckpointIdentity",
+    "TypedRootMixtureScheduler",
+    "WarmupCosineScheduler",
+    "build_adamw",
+    "build_camera_eligible_cooperative_batch",
+    "build_empty_local_objective_results",
+    "build_training_accounting",
+    "camera_training_component_policy",
+    "camera_training_eligible_component_ids",
+    "assert_same_persistence_stream",
+    "audit_component_persistence_collisions",
+    "detach_distributed_accounting",
+    "distributed_gradient_diagnostics",
+    "empty_local_rank_world_state",
+    "evaluate_authoritative_tracking",
+    "evaluate_forecasting",
+    "export_canonical_detections",
+    "load_training_checkpoint",
+    "load_camera_training_validation_profile",
+    "measure_objective_gradient_norms",
+    "objective_ddp_kwargs",
+    "prepare_camera_eligible_training_component",
+    "reduce_objective_results",
+    "resolve_objective_masks",
+    "run_bounded_optimizer_smoke",
+    "save_training_checkpoint",
+    "summarize_prediction_tensors",
+    "synchronize_root_family",
+]
