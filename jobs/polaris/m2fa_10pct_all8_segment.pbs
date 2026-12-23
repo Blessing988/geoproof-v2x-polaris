@@ -247,6 +247,11 @@ else
   export FI_CXI_DEFAULT_CQ_SIZE=131072
 fi
 
+if ! python environment/check.py --expect-gpus "${local_world_size}" --all-packages > "${job_root}/environment.json"; then
+  cat "${job_root}/environment.json" >&2
+  exit 2
+fi
+
 python tools/validate_ccast_tumtraf_reference.py \
   --reference-root "${reference_root}" \
   --receipt "${job_root}/tumtraf-reference-receipt.json" \

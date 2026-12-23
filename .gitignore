@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 cluster.local.json
 *.local.json
+*.local.txt
 logs/
 results/
 datasets/

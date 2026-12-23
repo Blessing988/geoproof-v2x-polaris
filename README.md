@@ -6,6 +6,33 @@ This repository runs the GeoProof-V2X training stress tests on Polaris. The test
 
 Use a Polaris allocation with the NVIDIA A100 environment. The default module is `conda/2026-10-01`, the module recorded for the original runs. The two-node tests use the original Polaris MPI/PALS and NCCL setup. Run the commands from a clean Git checkout on a filesystem that the compute nodes can read.
 
+## Set up and verify the environment
+
+From the repository on a Polaris login node, load the same environment used for the original runs:
+
+```bash
+module use /soft/modulefiles
+module load conda/2026-10-01
+conda activate base
+python environment/check.py
+```
+
+The checker verifies the training imports and PyTorch's CUDA and NCCL support. PBS activates the environment again at job start and checks GPU visibility and BF16 support on the first allocated node. Keep `conda_module` and `conda_env` in `cluster.local.json` set to the environment you verified.
+
+To create a team-managed copy and record its package versions:
+
+```bash
+benchmark_env=/path/to/shared/envs/geoproof-v2x-polaris
+conda create --prefix "$benchmark_env" --clone base
+conda activate "$benchmark_env"
+python environment/check.py --all-packages > geoproof-environment.local.json
+conda list --explicit > geoproof-conda-explicit.local.txt
+```
+
+Use a writable directory visible from the compute nodes. Set `conda_env` to the cloned environment's absolute path. The JSON records Python package versions and the Conda export records package builds. [Environment setup details](environment/README.md)
+
+## Data and model files
+
 The cluster configuration points to these assets:
 
 | Setting | What to provide |
@@ -48,7 +75,7 @@ The third command checks the input paths, selection files, and Git checkout and 
 
 Under `output_root`, the launcher creates a directory for the pool, GPU configuration, PBS job ID, and attempt number. Inspect `attempt.json` for job settings, `job.log` for training output, and `terminal-receipt.json` for the result. A completed 20-update run records `segment_pass`. A detected CUDA out-of-memory limit records `memory_limit` and can have a successful PBS exit code. For an interrupted job, check the PBS accounting record and any remaining per-process logs. Scheduler termination can leave the job without a terminal receipt.
 
-GPU CSV logs report utilization, memory, power, temperature, and clock readings. Per-process JSONL logs report training timing. Checkpoint manifests and payloads are written under the shared output directory.
+GPU CSV logs report utilization, memory, power, temperature, and clock readings. Per-process JSONL logs report training timing. The `environment.json` record reports the Python packages, CUDA build, NCCL version, and GPUs visible on the first allocated node. Checkpoint manifests and payloads are written under the shared output directory.
 
 ## Version and checks
 
